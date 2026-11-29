@@ -562,7 +562,10 @@ export async function Evaluate (offset = 0, reset) {
 
     // Parse opening hours value
     let crashed = false;
-    const value = document.forms.check.elements['expression'].value;
+    const expressionInput = document.forms.check.elements['expression'];
+    expressionInput.style.height = 'auto';
+    expressionInput.style.height = `${expressionInput.scrollHeight}px`;
+    const value = expressionInput.value;
     const diffValue = document.forms.check.elements['diff_value'].value;
     const mode = parseInt(document.getElementById('mode').selectedIndex);
     let oh;

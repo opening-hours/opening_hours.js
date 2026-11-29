@@ -217,7 +217,7 @@ function setupEventListeners() {
     const main = document.getElementById('user');
 
     // Input field listeners
-    document.getElementById('expression').addEventListener('keyup', () => Evaluate());
+    document.getElementById('expression').addEventListener('input', () => Evaluate());
     document.getElementById('expression').addEventListener('blur', () => Evaluate());
     document.getElementById('diff_value').addEventListener('keyup', () => Evaluate());
     document.getElementById('diff_value').addEventListener('blur', () => Evaluate());
