@@ -1236,6 +1236,24 @@ test.addTest('Variable days: Italian public holidays', [
     ], 1000 * 60 * 60 * 24 * 13, 0, false, nominatim_by_loc.it, 'not last test');
 /* }}} */
 
+/* France {{{ */
+test.addTest('Variable days: French public holidays (metropolitan France)', [
+        'PH',
+    ], '2026-01-01 0:00', '2026-12-31 23:59', [
+        [ '2026-01-01 00:00', '2026-01-02 00:00', false, 'Nouvel An' ],
+        [ '2026-04-06 00:00', '2026-04-07 00:00', false, 'Lundi de Pâques' ],
+        [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'Fête du travail' ],
+        [ '2026-05-08 00:00', '2026-05-09 00:00', false, 'Fête de la Victoire 1945' ],
+        [ '2026-05-14 00:00', '2026-05-15 00:00', false, 'Ascension' ],
+        [ '2026-05-25 00:00', '2026-05-26 00:00', false, 'Lundi de Pentecôte' ],
+        [ '2026-07-14 00:00', '2026-07-15 00:00', false, 'Fête Nationale de la France' ],
+        [ '2026-08-15 00:00', '2026-08-16 00:00', false, 'Assomption' ],
+        [ '2026-11-01 00:00', '2026-11-02 00:00', false, 'Toussaint' ],
+        [ '2026-11-11 00:00', '2026-11-12 00:00', false, 'Armistice 1918' ],
+        [ '2026-12-25 00:00', '2026-12-26 00:00', false, 'Noël' ],
+    ], 1000 * 60 * 60 * 24 * 11, 0, false, nominatim_by_loc.fr, 'not last test');
+/* }}} */
+
 /* Romania {{{ */
 test.addTest('SH for Romania', [
     'SH',
