@@ -493,17 +493,17 @@ function generateValueTooLongFragment(prettified, value) {
  * @returns {Promise<void>}
  */
 export async function Evaluate (offset = 0, reset) {
-    if (document.forms.check.elements['lat'].value !== string_lat || document.forms.check.elements['lon'].value !== string_lon) {
-        string_lat = document.forms.check.elements['lat'].value;
-        string_lon = document.forms.check.elements['lon'].value;
+    if (document.getElementById('lat').value !== string_lat || document.getElementById('lon').value !== string_lon) {
+        string_lat = document.getElementById('lat').value;
+        string_lon = document.getElementById('lon').value;
         lat = parseFloat(string_lat);
         lon = parseFloat(string_lon);
         if (typeof lat !== 'number' || typeof lon !== 'number') {
             if (typeof lat !== 'number') {
-                document.forms.check.elements['lat'].value = window.default_lat;
+                document.getElementById('lat').value = window.default_lat;
             }
             if (typeof lon !== 'number') {
-                document.forms.check.elements['lon'].value = window.default_lon;
+                document.getElementById('lon').value = window.default_lon;
             }
             console.log('Please enter numbers for latitude and longitude.');
             return;
@@ -514,16 +514,16 @@ export async function Evaluate (offset = 0, reset) {
                 lon,
                 mapCountryToLanguage(i18next.language)
             );
-            document.forms.check.elements['cc'].value = nominatim.address.country_code;
-            document.forms.check.elements['state'].value = nominatim.address.state;
+            document.getElementById('cc').value = nominatim.address.country_code;
+            document.getElementById('state').value = nominatim.address.state;
             Evaluate();
         } catch (error) {
             /* Set fallback Nominatim answer to allow using the evaluation tool even without Nominatim. */
             console.error('Reverse geocoding failed:', error);
             alert('Reverse geocoding of the coordinates using Nominatim was not successful. The evaluation of features of the opening_hours specification which depend this information will be unreliable. Otherwise, this tool will work as expected using a fallback answer. You might want to check your browser settings to fix this.');
             nominatim = {'place_id':'44651229','licence':'Data \u00a9 OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright','osm_type':'way','osm_id':'36248375','lat':'49.5400039','lon':'9.7937133','display_name':'K 2847, Lauda-K\u00f6nigshofen, Main-Tauber-Kreis, Regierungsbezirk Stuttgart, Baden-W\u00fcrttemberg, Germany, European Union','address':{'road':'K 2847','city':'Lauda-K\u00f6nigshofen','county':'Main-Tauber-Kreis','state_district':'Regierungsbezirk Stuttgart','state':'Baden-W\u00fcrttemberg','country':'Germany','country_code':'de','continent':'European Union'}};
-            document.forms.check.elements['cc'].value = nominatim.address.country_code;
-            document.forms.check.elements['state'].value = nominatim.address.state;
+            document.getElementById('cc').value = nominatim.address.country_code;
+            document.getElementById('state').value = nominatim.address.state;
             Evaluate();
         }
         return;
@@ -562,11 +562,11 @@ export async function Evaluate (offset = 0, reset) {
 
     // Parse opening hours value
     let crashed = false;
-    const expressionInput = document.forms.check.elements['expression'];
+    const expressionInput = document.getElementById('expression');
     expressionInput.style.height = 'auto';
     expressionInput.style.height = `${expressionInput.scrollHeight}px`;
     const value = expressionInput.value;
-    const diffValue = document.forms.check.elements['diff_value'].value;
+    const diffValue = document.getElementById('diff_value').value;
     const mode = parseInt(document.getElementById('mode').selectedIndex);
     let oh;
     let it;
@@ -646,7 +646,7 @@ export function EX (element) {
  * @returns {void}
  */
 export function newValue(value) {
-    document.forms.check.elements['expression'].value = value;
+    document.getElementById('expression').value = value;
     Evaluate();
 }
 
@@ -698,19 +698,19 @@ window.onload = function () {
     const customCoords = params.has('lat') || params.has('lon');
 
     if (params.has('EXP')) {
-        document.forms.check.elements['expression'].value = params.get('EXP');
+        document.getElementById('expression').value = params.get('EXP');
     }
     if (params.has('diff_value')) {
-        document.forms.check.elements['diff_value'].value = params.get('diff_value');
+        document.getElementById('diff_value').value = params.get('diff_value');
     }
     if (params.has('lat')) {
-        document.forms.check.elements['lat'].value = params.get('lat');
+        document.getElementById('lat').value = params.get('lat');
     }
     if (params.has('lon')) {
-        document.forms.check.elements['lon'].value = params.get('lon');
+        document.getElementById('lon').value = params.get('lon');
     }
     if (params.has('mode')) {
-        document.forms.check.elements['mode'].value = params.get('mode');
+        document.getElementById('mode').value = params.get('mode');
     }
     if (params.has('DATE')) {
         try {
