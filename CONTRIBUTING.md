@@ -94,7 +94,7 @@ check the [Nominatim cache fixtures][ohlib.docs.nominatim-cache].
 Please consider adding a test (with a time range of one year for example) to see if everything works as expected and to ensure that it will stay that way.
 See under [testing][ohlib.testing].
 
-In case your holiday definition does only change the `holiday_definitions` variable (and not core code) it is also ok to test the definition using the `scripts/PH_SH_exporter.mjs` script. In that case writing a test is not required but still appreciated. Example: `node ./scripts/PH_SH_exporter.mjs --verbose --from=2026 --to=2026 --public-holidays --country dk --state dk /tmp/dk_holidays.txt`
+For changes limited to holiday definitions, run `make check-holidays` as a broad smoke test. It checks that public holidays can be evaluated for every cached Nominatim location in the current and next year, but does not verify that the holiday dates are correct.
 
 ## Core Code Contributions
 
