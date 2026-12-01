@@ -687,7 +687,7 @@ h3 {
     font-family: 'Courier New', monospace;
     font-size: 0.9rem;
     line-height: 1.4;
-    resize: none;
+    resize: vertical;
     background-color: var(--bg-input);
     color: var(--text-primary);
     box-shadow: 0 2px 10px var(--shadow-md);
