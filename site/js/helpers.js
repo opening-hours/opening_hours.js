@@ -566,7 +566,7 @@ export async function Evaluate (offset = 0, reset) {
     expressionInput.style.height = `${expressionInput.scrollHeight}px`;
     const value = expressionInput.value;
     const diffValue = document.getElementById('diff_value').value;
-    const mode = parseInt(document.getElementById('mode').selectedIndex);
+    const mode = document.getElementById('mode').selectedIndex;
     let oh;
     let it;
 
@@ -626,7 +626,7 @@ export async function Evaluate (offset = 0, reset) {
         showTimeTable.innerHTML = OpeningHoursTable.drawTableAndComments(oh, it, date, warnings, publicHolidayContext);
     }
 
-    updatePermalinkHref();
+    updatePermalinkHref(value, latInput.value, lonInput.value, mode, diffValue);
 }
 
 /**
@@ -649,15 +649,14 @@ export function newValue(value) {
     Evaluate();
 }
 
-function updatePermalinkHref() {
+function updatePermalinkHref(expression, lat, lon, mode, diffValue) {
     const params = new URLSearchParams({
-        EXP: document.getElementById('expression').value,
-        lat: document.getElementById('lat').value,
-        lon: document.getElementById('lon').value,
-        mode: document.getElementById('mode').selectedIndex
+        EXP: expression,
+        lat,
+        lon,
+        mode
     });
 
-    const diffValue = document.getElementById('diff_value').value;
     if (diffValue !== '') {
         params.set('diff_value', diffValue);
     }
