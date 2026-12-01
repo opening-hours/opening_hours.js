@@ -143,7 +143,8 @@ export function copyToClipboard(text) {
 }
 
 // Internal state for geocoding and date
-let lat, lon, string_lat, string_lon, nominatim;
+let coordinates;
+let nominatim;
 let date;
 
 /* Helper functions for Evaluate {{{ */
@@ -493,40 +494,38 @@ function generateValueTooLongFragment(prettified, value) {
  * @returns {Promise<void>}
  */
 export async function Evaluate (offset = 0, reset) {
-    if (document.getElementById('lat').value !== string_lat || document.getElementById('lon').value !== string_lon) {
-        string_lat = document.getElementById('lat').value;
-        string_lon = document.getElementById('lon').value;
-        lat = parseFloat(string_lat);
-        lon = parseFloat(string_lon);
-        if (typeof lat !== 'number' || typeof lon !== 'number') {
-            if (typeof lat !== 'number') {
-                document.getElementById('lat').value = window.default_lat;
-            }
-            if (typeof lon !== 'number') {
-                document.getElementById('lon').value = window.default_lon;
-            }
-            console.log('Please enter numbers for latitude and longitude.');
-            return;
+    const latInput = document.getElementById('lat');
+    const lonInput = document.getElementById('lon');
+    const latitude = parseFloat(latInput.value);
+    const longitude = parseFloat(lonInput.value);
+
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+        if (!Number.isFinite(latitude)) {
+            latInput.value = window.default_lat;
         }
+        if (!Number.isFinite(longitude)) {
+            lonInput.value = window.default_lon;
+        }
+        console.log('Please enter numbers for latitude and longitude.');
+        return;
+    }
+
+    if (latitude !== coordinates?.latitude || longitude !== coordinates?.longitude) {
+        coordinates = { latitude, longitude };
         try {
             nominatim = await reverseGeocodeLocation(
-                lat,
-                lon,
+                latitude,
+                longitude,
                 mapCountryToLanguage(i18next.language)
             );
-            document.getElementById('cc').value = nominatim.address.country_code;
-            document.getElementById('state').value = nominatim.address.state;
-            Evaluate();
         } catch (error) {
             /* Set fallback Nominatim answer to allow using the evaluation tool even without Nominatim. */
             console.error('Reverse geocoding failed:', error);
             alert('Reverse geocoding of the coordinates using Nominatim was not successful. The evaluation of features of the opening_hours specification which depend this information will be unreliable. Otherwise, this tool will work as expected using a fallback answer. You might want to check your browser settings to fix this.');
             nominatim = {'place_id':'44651229','licence':'Data \u00a9 OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright','osm_type':'way','osm_id':'36248375','lat':'49.5400039','lon':'9.7937133','display_name':'K 2847, Lauda-K\u00f6nigshofen, Main-Tauber-Kreis, Regierungsbezirk Stuttgart, Baden-W\u00fcrttemberg, Germany, European Union','address':{'road':'K 2847','city':'Lauda-K\u00f6nigshofen','county':'Main-Tauber-Kreis','state_district':'Regierungsbezirk Stuttgart','state':'Baden-W\u00fcrttemberg','country':'Germany','country_code':'de','continent':'European Union'}};
-            document.getElementById('cc').value = nominatim.address.country_code;
-            document.getElementById('state').value = nominatim.address.state;
-            Evaluate();
         }
-        return;
+        document.getElementById('cc').value = nominatim.address.country_code;
+        document.getElementById('state').value = nominatim.address.state;
     }
 
     date = reset
