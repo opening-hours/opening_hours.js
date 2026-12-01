@@ -8,8 +8,7 @@
 _nominatim_url: "https://nominatim.openstreetmap.org/reverse?format=json&lat=46.60333&lon=1.88920&zoom=18&addressdetails=1&accept-language=fr,en"
 
 PH:
-  - {name: Jour de l'an, fixed_date: [1, 1], only_states: [Nouvelle-Calédonie]}
-  - {name: Nouvel An, fixed_date: [1, 1], only_states: [Bas-Rhin, Guadeloupe, Guyane, Haut-Rhin, La Réunion, Martinique, Mayotte, Moselle, Polynésie française, Saint-Barthélemy, Saint-Martin, Wallis-et-Futuna]}
+  - {name: Nouvel An, fixed_date: [1, 1]}
   - {name: Arrivée de l’Évangile, fixed_date: [3, 5], only_states: [Polynésie française]}
   - {name: Vendredi saint, variable_date: easter, offset: -2, only_states: [Bas-Rhin, Guadeloupe, Haut-Rhin, Martinique, Moselle, Polynésie française, Saint-Barthélemy]}
   - {name: Lundi de Pâques, variable_date: easter, offset: 1}
