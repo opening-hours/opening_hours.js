@@ -75,6 +75,7 @@ const resolver_layers = /** @type {ResolverLayers} */ (/** @type {unknown} */ (r
  */
 
 const TOKENIZER_WORD_REGEX = /^([^\s\d\p{P}\p{S}\p{C}]{2,})(?=\s|$|[\s\d\p{P}\p{S}\p{C}])((?:[.]| before| after)?)/iu;
+const MONTH_DAY_ORDINAL_REGEX = /^(\d+)(st|nd|rd|th)\b/iu;
 const NUMERIC_DAY_OFFSET_PATTERN = String.raw`\d+\s*days?(?!\s*(?:a|\/)\s*week)\b`;
 const ERROR_TOLERANCE_ALTERNATIVES = [
     String.raw`&|_|→|‐|‑|‒|–|−|—|ー|=|·`,
@@ -478,6 +479,14 @@ export function tokenize(value, context) {
                 if (typeof tmp[2] === 'string' && tmp[2] !== '') {
                     parsing_warnings.push([ -1, value.length, 'omit_ko', t('omit ko', {'ko': tmp[2]})]);
                 }
+            } else if ((tmp = value.match(MONTH_DAY_ORDINAL_REGEX))) {
+                // Read "25th" before the plain number branch so "th" is not tokenized as Thursday.
+                /** @type {import('./parser-token-types.d.ts').NumberParserToken} */
+                const numberToken = [Number(tmp[1]), 'number', value.length];
+                numberToken.single_digit_lexeme = tmp[1].length === 1;
+                numberToken.monthDayOrdinal = tmp[0];
+                curr_rule_tokens.push(numberToken);
+                value = value.slice(tmp[0].length);
             } else if ((tmp = value.match(/^(\d+)(?:([.])([^\d]))?/))) {
                 // number
                 if (Number(tmp[1]) > 1900) { // Assumed to be a year number.
