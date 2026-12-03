@@ -475,6 +475,15 @@ export default function(value, nominatim_object, optional_conf_parm) {
 
             continue_at = parseGroup(tokens[nrule][0], continue_at, rule, nrule);
 
+            const ruleTokens = tokens[nrule][0];
+            const ruleEnd = continue_at || ruleTokens.length;
+            for (let tokenIndex = rule.build_from_token_rule[1]; tokenIndex < ruleEnd; tokenIndex++) {
+                const token = ruleTokens[tokenIndex];
+                if ('monthDayOrdinal' in token) {
+                    throw formatWarnErrorMessage(nrule, tokenIndex, t('unexpected token', { token: token.monthDayOrdinal }));
+                }
+            }
+
             // console.log('Current tokens: ' + JSON.stringify(tokens[nrule], null, '    '));
 
             new_tokens.push(
@@ -1619,9 +1628,10 @@ export default function(value, nominatim_object, optional_conf_parm) {
      * @param {number} day Day of the month.
      * @param {number} nrule Rule number, starting with zero.
      * @param {number} at Position at which the matching should begin.
+     * @param {ParserToken} [otherEndpoint] Token at the other end of a date or time range.
      * @returns {void} Throws an exception when the date is invalid.
      */
-    function checkIfDateIsValid(month, day, nrule, at) {
+    function checkIfDateIsValid(month, day, nrule, at, otherEndpoint) {
         // May use this instead. The problem is that this does not give feedback as precise as the code which is used in this function.
         // let testDate = new Date(year, month, day);
         // if (testDate.getDate() !== day || testDate.getMonth() !== month || testDate.getFullYear() !== year) {
@@ -1636,6 +1646,27 @@ export default function(value, nominatim_object, optional_conf_parm) {
         } else if (month === 1 && day === 30) {
             throw formatWarnErrorMessage(nrule, at, t('month feb', {'month': months[month]}));
         }
+
+        const token = tokens[nrule][0][at];
+        if ('monthDayOrdinal' in token && token.monthDayOrdinal !== undefined) {
+            if (token.meridian !== undefined || otherEndpoint?.meridian !== undefined
+                    || !token.monthDayOrdinal.toLowerCase().endsWith(getMonthDayOrdinalSuffix(day))) {
+                throw formatWarnErrorMessage(nrule, at, t('unexpected token', { token: token.monthDayOrdinal }));
+            }
+            delete token.monthDayOrdinal;
+        }
+    }
+
+    /**
+     * Return the English ordinal suffix for a calendar month day.
+     * @param {number} day Day of the month, from 1 to 31.
+     * @returns {'st'|'nd'|'rd'|'th'} Expected suffix for the day.
+     */
+    function getMonthDayOrdinalSuffix(day) {
+        if ([1, 21, 31].includes(day)) return 'st';
+        if ([2, 22].includes(day)) return 'nd';
+        if ([3, 23].includes(day)) return 'rd';
+        return 'th';
     }
     /* }}} */
     /* }}} */
@@ -3351,8 +3382,10 @@ export default function(value, nominatim_object, optional_conf_parm) {
             if (rangeTo < rangeFrom)
                 throw formatWarnErrorMessage(nrule, at + yearOffset + 3, t('day range reverse'));
 
-            checkIfDateIsValid(month, rangeFrom, nrule, at + 1 + yearOffset);
-            checkIfDateIsValid(month, rangeTo - 1, nrule, rangeToPosition);
+            checkIfDateIsValid(month, rangeFrom, nrule, at + 1 + yearOffset, rangeToToken);
+            if (isRange) {
+                checkIfDateIsValid(month, rangeTo - 1, nrule, rangeToPosition, rangeFromToken);
+            }
 
             if (hasExplicitYear && new Date(year, month, rangeTo) < new Date()) {
                 const warningType = isRange ? 'date_range_past' : 'date_past';
@@ -3449,10 +3482,14 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     throw formatLibraryBugMessage();
                 const endPosition = at_sec_event_or_month;
 
-                if (has_month[0])
-                    checkIfDateIsValid(asNumericParserToken(tokens[at+startYearOffset])[0], asNumericParserToken(tokens[at+startYearOffset+1])[0], nrule, at+startYearOffset+1);
-                if (has_month[1])
-                    checkIfDateIsValid(asNumericParserToken(tokens[endPosition])[0], asNumericParserToken(tokens[endPosition+1])[0], nrule, endPosition+1);
+                if (has_month[0]) {
+                    const otherEndpoint = has_month[1] ? tokens[endPosition+1] : undefined;
+                    checkIfDateIsValid(asNumericParserToken(tokens[at+startYearOffset])[0], asNumericParserToken(tokens[at+startYearOffset+1])[0], nrule, at+startYearOffset+1, otherEndpoint);
+                }
+                if (has_month[1]) {
+                    const otherEndpoint = has_month[0] ? tokens[at+startYearOffset+1] : undefined;
+                    checkIfDateIsValid(asNumericParserToken(tokens[endPosition])[0], asNumericParserToken(tokens[endPosition+1])[0], nrule, endPosition+1, otherEndpoint);
+                }
 
                 /** @type {RuleSelector} */
                 const selector = function(tokens, at, nrule, has_year, has_event, has_calc, at_sec_event_or_month, has_constrained_weekday) { return function(date) {

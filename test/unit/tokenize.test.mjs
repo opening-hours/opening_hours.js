@@ -154,6 +154,85 @@ test('expanded word rules retain every spelling', () => {
     }
 });
 
+test('parser accepts English ordinal suffixes in month days', () => {
+    const suffixGroups = [
+        ['st', [1, 21, 31]],
+        ['nd', [2, 22]],
+        ['rd', [3, 23]],
+        ['th', [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 24, 25, 26, 27, 28, 29, 30]],
+    ];
+
+    for (const [suffix, days] of suffixGroups) {
+        for (const day of days) {
+            const value = `Mo-Su, PH 11:00-22:00 open; Dec ${day}${suffix} off`;
+            const hours = new opening_hours(value, null);
+
+            assert.equal(hours.prettifyValue(), `Mo-Su,PH 11:00-22:00 open; Dec ${String(day).padStart(2, '0')} off`, value);
+        }
+    }
+
+    const uppercase = new opening_hours('Mo-Su, PH 11:00-22:00 open; Dec 25TH off', null);
+    assert.equal(uppercase.prettifyValue(), 'Mo-Su,PH 11:00-22:00 open; Dec 25 off');
+});
+
+test('an ordinal month day followed by a colon limits opening hours to that date', () => {
+    const hours = new opening_hours('Dec 25th: 09:00-17:00', null);
+
+    assert.equal(hours.prettifyValue(), 'Dec 25: 09:00-17:00');
+    assert.equal(hours.getState(new Date(2026, 11, 24, 12)), false, 'the previous day is closed');
+    assert.equal(hours.getState(new Date(2026, 11, 25, 8, 59)), false, 'closed before opening');
+    assert.equal(hours.getState(new Date(2026, 11, 25, 9)), true, 'open at the start time');
+    assert.equal(hours.getState(new Date(2026, 11, 25, 17)), false, 'closed at the end time');
+    assert.equal(hours.getState(new Date(2026, 11, 26, 12)), false, 'the following day is closed');
+});
+
+test('parser accepts English ordinal suffixes in month day ranges', () => {
+    for (const range of ['Dec 21st-25th', 'Dec 21st-25', 'Dec 21-25th']) {
+        const hours = new opening_hours(`24/7; ${range} off`, null);
+
+        assert.equal(hours.prettifyValue(), '24/7; Dec 21-25 off', range);
+        for (const [day, expected] of [[20, true], [21, false], [23, false], [25, false], [26, true]]) {
+            assert.equal(hours.getState(new Date(2026, 11, day, 12)), expected, `${range}: Dec ${day}`);
+        }
+    }
+});
+
+test('ordinal month days work in lists and across months', () => {
+    for (const [value, expected] of [
+        ['Dec 21,25th off', 'Dec 21,25 off'],
+        ['Dec 21st,25th off', 'Dec 21,25 off'],
+        ['Dec 31st-Jan 2nd off', 'Dec 31-Jan 02 off'],
+    ]) {
+        assert.equal(new opening_hours(value, null).prettifyValue(), expected, value);
+    }
+});
+
+test('parser rejects invalid English ordinal suffixes in month days', () => {
+    for (const value of [
+        'Mo-Su, PH 11:00-22:00 open; Dec 11st off',
+        'Mo-Su, PH 11:00-22:00 open; Dec 22th off',
+        'Mo-Su, PH 11:00-22:00 open; Dec 32nd off',
+    ]) {
+        assert.throws(() => new opening_hours(value, null), value);
+    }
+});
+
+test('parser rejects ordinal suffixes outside month days', () => {
+    for (const value of [
+        'Dec 9th:00-17:00',
+        'Dec 09:00-17th:00',
+        'Dec 9th am-5 pm',
+        'Dec 9th-5 pm',
+        'Dec 9 am-17th',
+        'Dec 9th-Jan 5 pm',
+        'Dec 9 am-Jan 17th',
+        'Dec week 21st off',
+        'Dec 21-25/2nd off',
+    ]) {
+        assert.throws(() => new opening_hours(value, null), value);
+    }
+});
+
 test('tokenizer handles expanded corrections with dates, punctuation and separators', () => {
     for (const [value, expected] of [
         ['marted 09:00-17:00', 'Tu 09:00-17:00'],

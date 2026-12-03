@@ -6,6 +6,7 @@
 export type NumberParserToken = [number, 'number', number] & {
     single_digit_lexeme?: boolean;
     meridian?: string;
+    monthDayOrdinal?: string;
 };
 
 /** A range selector token with a numeric value. */
