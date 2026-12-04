@@ -36,12 +36,13 @@
 /* Required modules {{{ */
 import opening_hours from 'opening_hours';
 import packageJson from '../package.json' with { type: 'json' };
+import { resolveOsmTagDefault } from '../src/osm-tag-defaults.mjs';
 import fs from 'node:fs';
 import { styleText } from 'node:util';
 import assert from 'node:assert';
 /* }}} */
 
-/** @typedef {{ manually_ignored?: string[], oh_mode?: number, map?: Record<string, string> }} TagOptions */
+/** @typedef {{ manually_ignored?: string[], oh_mode?: number }} TagOptions */
 /** @typedef {{ key: string, filename: string, export_format: 'overpass' | 'taginfo', value?: string, timestamp?: string | Date }} ExportInfo */
 /** @typedef {{ value: string, count: number }} TagValueCount */
 /** @typedef {{ data: TagValueCount[] }} TagData */
@@ -128,13 +129,6 @@ const test_config = {
     },
     'lit': {
         manually_ignored: [ 'interval', 'limited' ],
-        map: {
-            'yes'      : 'sunset-sunrise open "specified as yes: At night (unknown time schedule or daylight detection)"',
-            'automatic': 'unknown "specified as automatic: When someone enters the way the lights are turned on."',
-            'no'       : 'off "specified as no: There are no lights installed."',
-            // 'interval' : 'unknown "specified as interval"',
-            // 'limited'  : 'unknown "specified as limited"',
-        }
     },
 }
 
@@ -212,10 +206,11 @@ class OpeningHoursTest {
         const importance_threshold  = 30;
         const global_manually_ignored = [ 'fixme', 'FIXME' ];
         const manually_ignored = options?.manually_ignored;
+        const mapped_values = resolveOsmTagDefault(tag_key_name)?.map;
         /** @type {string[]} */
         const ignored_values = [];
-        if (argv['ignore-bad-oh-values'] && !argv['map-bad-oh-values'] && options?.map !== undefined) {
-            ignored_values.push(...Object.keys(options.map));
+        if (argv['ignore-bad-oh-values'] && !argv['map-bad-oh-values'] && mapped_values !== undefined) {
+            ignored_values.push(...Object.keys(mapped_values));
         }
         if (argv['ignore-manual-values']) {
             ignored_values.push(...global_manually_ignored);
@@ -498,6 +493,7 @@ class OpeningHoursTest {
     json_file(filename /* file exported by the taginfo API */) { /* {{{ */
         if (!fs.existsSync(filename)) {
             console.error('File ' + filename + ' does not exist.');
+            process.exitCode = 1;
             return;
         }
 
@@ -545,12 +541,14 @@ class OpeningHoursTest {
         fs.readFile(filename, 'utf8', (err, data) => {
             if (err) {
                 console.error('Error for tag "' + info.key + '": ' + err);
+                process.exitCode = 1;
                 return;
             }
 
             // Check if file is empty or contains invalid JSON
             if (!data || data.trim().length === 0) {
-                console.warn(c.warning('Warning:') + ' File "' + filename + '" is empty, skipping.');
+                console.error(c.warning('Error:') + ' File "' + filename + '" is empty.');
+                process.exitCode = 1;
                 return;
             }
 
@@ -565,12 +563,14 @@ class OpeningHoursTest {
                 const message = parseError instanceof Error ? parseError.message : String(parseError);
                 console.error('Error parsing JSON in file "' + filename + '": ' + message);
                 console.error('File content preview: ' + data.substring(0, 200));
+                process.exitCode = 1;
                 return;
             }
 
             if (info.export_format === 'overpass') {
                 if (!isOverpassResponse(parsed_data)) {
                     console.error('Invalid Overpass response in file "' + filename + '".');
+                    process.exitCode = 1;
                     return;
                 }
                 let no_data_returned = true;
@@ -614,6 +614,7 @@ class OpeningHoursTest {
             } else {
                 if (!isTagData(parsed_data)) {
                     console.error('Invalid Taginfo response in file "' + filename + '".');
+                    process.exitCode = 1;
                     return;
                 }
                 this.parse_tag(info.key, info, parsed_data);
