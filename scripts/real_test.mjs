@@ -42,7 +42,7 @@ import { styleText } from 'node:util';
 import assert from 'node:assert';
 /* }}} */
 
-/** @typedef {{ manually_ignored?: string[], oh_mode?: number }} TagOptions */
+/** @typedef {{ manually_ignored?: string[] }} TagOptions */
 /** @typedef {{ key: string, filename: string, export_format: 'overpass' | 'taginfo', value?: string, timestamp?: string | Date }} ExportInfo */
 /** @typedef {{ value: string, count: number }} TagValueCount */
 /** @typedef {{ data: TagValueCount[] }} TagData */
@@ -106,23 +106,11 @@ const c = {
 
 /* Also used by opening_hours_map/opening_hours_map.html */
 const test_config = {
-    'opening_hours:kitchen': {
-    },
-    'opening_hours:warm_kitchen': {
-    },
     'smoking_hours': {
         manually_ignored: [ 'yes' ],
     },
-    'collection_times': {
-        oh_mode: 2
-        /* oh_mode 2: "including the hyphen because there are post boxes which are
-         * emptied several (undefined) times or one (undefined) time in a certain time
-         * frame. This shall be covered also.".
-         * Ref: https://wiki.openstreetmap.org/wiki/Key:collection_times */
-    },
     'service_times': {
         manually_ignored: [ 'automatic' ],
-        oh_mode: 2,
     },
     'fee': {
         manually_ignored: [ 'yes', 'no', 'interval', 'unknown' ],
