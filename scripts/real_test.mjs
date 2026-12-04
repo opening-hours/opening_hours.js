@@ -170,7 +170,7 @@ const cli = yargs(hideBin(process.argv))
     .option('ignore-manual-values', { alias: 'I', type: 'boolean' })
     .option('ignore-bad-oh-values', { alias: 'i', type: 'boolean' })
     .option('map-bad-oh-values', { alias: 'm', type: 'boolean' })
-    .describe('v', 'Verbose output')
+    .describe('v', 'Verbose output, including all failed values')
     .describe('d', 'Debug output')
     .describe('p', 'Generate a CSV file containing a overview of the following week showing how many facilities will be open for each hour of the week.')
     .describe('I', 'Ignore all bad values which are defined manually like the value "fixme". Does not include --ignore-bad-oh-values.')
@@ -212,9 +212,17 @@ class OpeningHoursTest {
         const importance_threshold  = 30;
         const global_manually_ignored = [ 'fixme', 'FIXME' ];
         const manually_ignored = options?.manually_ignored;
-        const ignored_values = argv['ignore-manual-values'] && Array.isArray(manually_ignored)
-            ? [...global_manually_ignored, ...manually_ignored]
-            : [];
+        /** @type {string[]} */
+        const ignored_values = [];
+        if (argv['ignore-bad-oh-values'] && !argv['map-bad-oh-values'] && options?.map !== undefined) {
+            ignored_values.push(...Object.keys(options.map));
+        }
+        if (argv['ignore-manual-values']) {
+            ignored_values.push(...global_manually_ignored);
+            if (Array.isArray(manually_ignored)) {
+                ignored_values.push(...manually_ignored);
+            }
+        }
 
             console.log('Parsing ' + c.tag(tag_key_name)
                 + (ignored_values.length === 0 ? '' : ' (ignoring: ' + ignored_values.join(', ') + ')') + ' …');
@@ -319,7 +327,7 @@ class OpeningHoursTest {
                             }
                         }
 
-                    } else if (data_item.count > importance_threshold) {
+                    } else if (argv.verbose || data_item.count > importance_threshold) {
                         important_and_failed.push([oh_value, data_item.count]);
                     }
                     parsed_values += data_item.count;
