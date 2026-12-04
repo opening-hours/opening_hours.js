@@ -35,6 +35,7 @@
 
 /* Required modules {{{ */
 import opening_hours from 'opening_hours';
+import packageJson from '../package.json' with { type: 'json' };
 import fs from 'node:fs';
 import { styleText } from 'node:util';
 import assert from 'node:assert';
@@ -162,6 +163,7 @@ import { hideBin } from 'yargs/helpers';
 
 const cli = yargs(hideBin(process.argv))
     .usage('Usage: $0 export*.json [export*.json]')
+    .version(packageJson.version)
     .option('verbose', { alias: 'v', type: 'boolean' })
     .option('debug', { alias: 'd', type: 'boolean' })
     .option('punchcard', { alias: 'p', type: 'boolean' })
