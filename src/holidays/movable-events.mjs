@@ -200,6 +200,11 @@ export function getMovableEventsForYear(year) {
         nextSaturday20Jun: getWeekdayOnOrAfter(6, new Date(year, 5, 20)),
         nextSaturday31Oct: getWeekdayOnOrAfter(6, new Date(year, 9, 31)),
         nextWednesday16Nov: getWeekdayOnOrAfter(3, new Date(year, 10, 16)),
+        thursdayAfterFirstSeptemberSunday: new Date(
+            year,
+            8,
+            getFirstWeekdayOfMonth(year, 8, 0) + 4,
+        ),
         'nextMo-Fr17March': getWeekdayRangeOnOrAfter(1, 5, new Date(year, 2, 17)),
         'nextMo-Sa01May': getWeekdayRangeOnOrAfter(1, 6, new Date(year, 4, 1)),
         'nextMo-Fr12July': getWeekdayRangeOnOrAfter(1, 5, new Date(year, 6, 12)),

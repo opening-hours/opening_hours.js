@@ -27,6 +27,7 @@ PH:
   - {name: Mariä Himmelfahrt/Assomption/Assunzione, fixed_date: [8, 15], only_states: [Tessin]}
   - {name: Mariä Himmelfahrt/Assomption/Assunzione di Maria, fixed_date: [8, 15], only_states: [Aargau, Appenzell Innerrhoden, Freiburg, Jura, Luzern, Nidwalden, Obwalden, Schwyz, Solothurn, Uri, Wallis, Zug]}
   - {name: "Eidg. Dank-, Buss- und Bettag/Jeûne fédéral/Digiuno federale", variable_date: firstSeptemberSunday, offset: 14, only_states: [Aargau, Appenzell Ausserrhoden, Appenzell Innerrhoden, Basel-Landschaft, Basel-Stadt, Bern, Freiburg, Graubünden, Jura, Luzern, Neuenburg, Nidwalden, Obwalden, Schaffhausen, Schwyz, Solothurn, St. Gallen, Tessin, Thurgau, Uri, Waadt, Wallis, Zug, Zürich]}
+  - {name: Genfer Bettag/Jeûne Genevois, variable_date: thursdayAfterFirstSeptemberSunday, only_states: [Genf]}
   - {name: Bettagsmontag/Lundi du Jeûne Fédéral, variable_date: firstSeptemberSunday, offset: 15, only_states: [Waadt]}
   - {name: Mauritiustag, fixed_date: [9, 22], only_states: [Appenzell Innerrhoden]}
   - {name: Bruderklausenfest/Saint-Nicholas-de-Flüe, fixed_date: [9, 25], only_states: [Obwalden]}

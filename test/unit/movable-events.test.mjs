@@ -20,6 +20,8 @@ test('movable events calculate representative holiday dates', () => {
     assert.deepEqual(getDateParts(events.firstJanuaryMonday), [2024, 0, 1]);
     assert.deepEqual(getDateParts(events.lastFebruarySunday), [2024, 1, 25]);
     assert.deepEqual(getDateParts(events['nextMo-Fr17March']), [2024, 2, 18]);
+    assert.deepEqual(getDateParts(events.thursdayAfterFirstSeptemberSunday), [2024, 8, 5]);
+    assert.deepEqual(getDateParts(getMovableEventsForYear(2025).thursdayAfterFirstSeptemberSunday), [2025, 8, 11]);
     assert.deepEqual(getDateParts(events.mondayBefore20Jun), [2024, 5, 17]);
 });
 
