@@ -35,11 +35,19 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ураза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ураза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ураза-байрам, fixed_date: [3, 9], year: 2027}
+    - {name: Ураза-байрам, fixed_date: [3, 20], year: 2026}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: День поминовения усопших (Радоница), variable_date: orthodox easter, offset: 9}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День образования Республики Адыгея, fixed_date: [10, 5]}
     - {name: День народного единства, fixed_date: [11, 4]}
@@ -56,10 +64,18 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ураза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ураза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ураза-байрам, fixed_date: [3, 9], year: 2027}
+    - {name: Ураза-байрам, fixed_date: [3, 20], year: 2026}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День Республики Башкортостан, fixed_date: [10, 11]}
     - {name: День народного единства, fixed_date: [11, 4]}
@@ -136,12 +152,20 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ураза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ураза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ураза-байрам, fixed_date: [3, 9], year: 2027}
+    - {name: Ураза-байрам, fixed_date: [3, 20], year: 2026}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: Светлое Христово Воскресение (Пасха), variable_date: orthodox easter, offset: 1}
     - {name: День особого поминовения усопших - Радоница, variable_date: orthodox easter, offset: 9}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День Конституции Республики Дагестан, fixed_date: [7, 26]}
     - {name: День единства народов Дагестана, fixed_date: [9, 15]}
@@ -179,10 +203,18 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ид аль-Фитр (Мархаш), fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ид аль-Фитр (Мархаш), fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ид аль-Фитр (Мархаш), fixed_date: [3, 9], year: 2027}
+    - {name: Ид аль-Фитр (Мархаш), fixed_date: [3, 20], year: 2026}
+    - {name: Ид аль-Адха (Г1урба), fixed_date: [4, 24], year: 2029}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Ид аль-Адха (Г1урба), fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Ид аль-Адха (Г1урба), fixed_date: [5, 16], year: 2027}
+    - {name: Ид аль-Адха (Г1урба), fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День народного единства, fixed_date: [11, 4]}
 
@@ -218,13 +250,21 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ураза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ураза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ураза-байрам, fixed_date: [3, 9], year: 2027}
+    - {name: Ураза-байрам, fixed_date: [3, 20], year: 2026}
     - {name: День возрождения балкарского народа, fixed_date: [3, 28]}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: Радоница - день особого поминовения усопших, variable_date: orthodox easter, offset: 9}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
     - {name: День памяти адыгов (черкесов) - жертв Русско-Кавказской войны, fixed_date: [5, 21]}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День государственности Кабардино-Балкарской Республики, fixed_date: [9, 1]}
     - {name: День адыгов (черкесов), fixed_date: [9, 20]}
@@ -265,12 +305,20 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ураза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ураза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ураза-байрам, fixed_date: [3, 9], year: 2027}
+    - {name: Ураза-байрам, fixed_date: [3, 20], year: 2026}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: День памяти усопших - Радоница, variable_date: orthodox easter, offset: 9}
     - {name: День весны и труда, fixed_date: [5, 1]}
     - {name: День возрождения карачаевского народа, fixed_date: [5, 3]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День народного единства, fixed_date: [11, 4]}
 
@@ -445,13 +493,21 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ораза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ораза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ораза-байрам, fixed_date: [3, 9], year: 2027}
     - {name: День воссоединения Крыма с Россией, fixed_date: [3, 18]}
+    - {name: Ораза-байрам, fixed_date: [3, 20], year: 2026}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: Светлое Христово Воскресение (Пасха), variable_date: orthodox easter, offset: 1}
     - {name: День Святой Троицы, variable_date: orthodox easter, offset: 50}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День народного единства, fixed_date: [11, 4]}
 
@@ -571,10 +627,18 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ураза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ураза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ураза-байрам, fixed_date: [3, 9], year: 2027}
+    - {name: Ураза-байрам, fixed_date: [3, 20], year: 2026}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День Республики Татарстан, fixed_date: [8, 30]}
     - {name: День народного единства, fixed_date: [11, 4]}
@@ -592,12 +656,20 @@ PH:
     - {name: Новогодние каникулы, fixed_date: [1, 6]}
     - {name: Рождество Христово, fixed_date: [1, 7]}
     - {name: Новогодние каникулы, fixed_date: [1, 8]}
+    - {name: Ураза-байрам, fixed_date: [2, 14], year: 2029}
     - {name: День защитника Отечества, fixed_date: [2, 23]}
+    - {name: Ураза-байрам, fixed_date: [2, 26], year: 2028}
     - {name: Международный женский день, fixed_date: [3, 8], substitute_rule: if sunday then next monday}
+    - {name: Ураза-байрам, fixed_date: [3, 9], year: 2027}
+    - {name: Ураза-байрам, fixed_date: [3, 20], year: 2026}
     - {name: День Конституции Чеченской Республики, fixed_date: [3, 23]}
     - {name: День мира в Чеченской Республике, fixed_date: [4, 16]}
+    - {name: Курбан-байрам, fixed_date: [4, 24], year: 2029}
     - {name: День весны и труда, fixed_date: [5, 1]}
+    - {name: Курбан-байрам, fixed_date: [5, 5], year: 2028}
     - {name: День Победы, fixed_date: [5, 9]}
+    - {name: Курбан-байрам, fixed_date: [5, 16], year: 2027}
+    - {name: Курбан-байрам, fixed_date: [5, 27], year: 2026}
     - {name: День России, fixed_date: [6, 12]}
     - {name: День народного единства, fixed_date: [11, 4]}
 
