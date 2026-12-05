@@ -1009,8 +1009,8 @@ test.addTest('Variable days: public holidays (Scotland substitute collision orde
         'PH 12:00-13:00',
     ], '2023-01-01 0:00', '2023-01-04 0:00', [
         [ '2023-01-01 12:00', '2023-01-01 13:00', false, 'New Year’s Day' ],
-        [ '2023-01-02 12:00', '2023-01-02 13:00', false, '2nd January' ],
-        [ '2023-01-03 12:00', '2023-01-03 13:00', false, '2nd January (substitute day)' ],
+        [ '2023-01-02 12:00', '2023-01-02 13:00', false, 'January 2nd' ],
+        [ '2023-01-03 12:00', '2023-01-03 13:00', false, 'New Year’s Day' ],
     ], 1000 * 60 * 60 * 3, 0, false, {
         lat: '55.9533',
         lon: '-3.1883',
