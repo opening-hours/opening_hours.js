@@ -169,6 +169,7 @@ export function getMovableEventsForYear(year) {
         firstFebruaryMonday: new Date(year, 1, getFirstWeekdayOfMonth(year, 1, 1)),
         lastFebruarySunday: new Date(year, 1, lastFebruarySunday),
         firstMarchMonday: new Date(year, 2, getFirstWeekdayOfMonth(year, 2, 1)),
+        firstMarchSunday: new Date(year, 2, getFirstWeekdayOfMonth(year, 2, 0)),
         firstAprilMonday: new Date(year, 3, getFirstWeekdayOfMonth(year, 3, 1)),
         firstMayMonday: new Date(year, 4, getFirstWeekdayOfMonth(year, 4, 1)),
         firstJuneMonday: new Date(year, 5, getFirstWeekdayOfMonth(year, 5, 1)),

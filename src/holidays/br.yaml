@@ -324,6 +324,7 @@ Pernambuco:
   _nominatim_url: "https://nominatim.openstreetmap.org/search?format=json&country=Brasil&state=Pernambuco&zoom=18&addressdetails=1&limit=1&accept-language=pt,en"
   PH:
     - {name: Ano Novo, fixed_date: [1, 1]}
+    - {name: Revolução Pernambucana de 1817, variable_date: firstMarchSunday}
     - {name: Sexta-Feira Santa, variable_date: easter, offset: -2}
     - {name: Dia de Tiradentes, fixed_date: [4, 21]}
     - {name: Dia do trabalhador, fixed_date: [5, 1]}
