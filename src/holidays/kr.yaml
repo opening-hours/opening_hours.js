@@ -1,0 +1,53 @@
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+---
+
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/KR.yaml
+
+PH:
+  - {name: 신정, fixed_date: [1, 1]}
+  - {name: 설날, fixed_date: [1, 26], year: 2028}
+  - {name: 설날, fixed_date: [1, 27], year: 2028}
+  - {name: 설날, fixed_date: [1, 28], year: 2028}
+  - {name: 설날, fixed_date: [2, 6], year: 2027}
+  - {name: 설날, fixed_date: [2, 7], year: 2027, shift_rule: if sunday then next tuesday}
+  - {name: 설날, fixed_date: [2, 7], year: 2027}
+  - {name: 설날, fixed_date: [2, 8], year: 2027}
+  - {name: 설날, fixed_date: [2, 12], year: 2029}
+  - {name: 설날, fixed_date: [2, 13], year: 2029}
+  - {name: 설날, fixed_date: [2, 14], year: 2029}
+  - {name: 설날, fixed_date: [2, 16], year: 2026}
+  - {name: 설날, fixed_date: [2, 17], year: 2026}
+  - {name: 설날, fixed_date: [2, 18], year: 2026}
+  - {name: 3·1절, fixed_date: [3, 1], substitute_rule: "if saturday,sunday then next monday"}
+  - {name: 노동절, fixed_date: [5, 1]}
+  - {name: 노동절, fixed_date: [5, 1], shift_rule: "if saturday,sunday then next monday"}
+  - {name: 석가탄신일, fixed_date: [5, 2], year: 2028}
+  - {name: 어린이날, fixed_date: [5, 5], substitute_rule: "if saturday,sunday then next monday"}
+  - {name: 석가탄신일, fixed_date: [5, 13], year: 2027}
+  - {name: 석가탄신일, fixed_date: [5, 20], year: 2029}
+  - {name: 석가탄신일, fixed_date: [5, 21], year: 2029}
+  - {name: 석가탄신일, fixed_date: [5, 24], year: 2026}
+  - {name: 석가탄신일, fixed_date: [5, 25], year: 2026}
+  - {name: 현충일, fixed_date: [6, 6]}
+  - {name: 제헌절, fixed_date: [7, 17]}
+  - {name: 제헌절, fixed_date: [7, 17], shift_rule: "if saturday,sunday then next monday"}
+  - {name: 광복절, fixed_date: [8, 15], substitute_rule: "if saturday,sunday then next monday"}
+  - {name: 추석, fixed_date: [9, 14], year: 2027}
+  - {name: 추석, fixed_date: [9, 15], year: 2027}
+  - {name: 추석, fixed_date: [9, 16], year: 2027}
+  - {name: 추석, fixed_date: [9, 21], year: 2029}
+  - {name: 추석, fixed_date: [9, 22], year: 2029}
+  - {name: 추석, fixed_date: [9, 23], year: 2029, shift_rule: if sunday then next monday}
+  - {name: 추석, fixed_date: [9, 23], year: 2029}
+  - {name: 추석, fixed_date: [9, 24], year: 2026}
+  - {name: 추석, fixed_date: [9, 25], year: 2026}
+  - {name: 추석, fixed_date: [9, 26], year: 2026}
+  - {name: 추석, fixed_date: [10, 2], year: 2028}
+  - {name: 개천절, fixed_date: [10, 3], substitute_rule: "if saturday,sunday then next monday"}
+  - {name: 추석, fixed_date: [10, 3], year: 2028, shift_rule: if tuesday then next thursday}
+  - {name: 추석, fixed_date: [10, 3], year: 2028}
+  - {name: 추석, fixed_date: [10, 4], year: 2028}
+  - {name: 한글날, fixed_date: [10, 9], substitute_rule: "if saturday,sunday then next monday"}
+  - {name: 기독탄신일, fixed_date: [12, 25], substitute_rule: "if saturday,sunday then next monday"}
