@@ -169,6 +169,7 @@ Delaware:
     - {name: Juneteenth, fixed_date: [6, 19], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1, years: even}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Day After Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
@@ -261,6 +262,7 @@ Hawaii:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Statehood Day, variable_date: firstAugustFriday, offset: 14}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
+    - {name: General Election Day, variable_date: firstNovemberMonday, offset: 1, years: even}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
@@ -296,6 +298,7 @@ Illinois:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1, years: even}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
@@ -308,11 +311,13 @@ Indiana:
     - {name: Martin Luther King Jr. Day, variable_date: firstJanuaryMonday, offset: 14}
     - {name: Washington’s Birthday, variable_date: firstFebruaryMonday, offset: 14}
     - {name: Good Friday, variable_date: easter, offset: -2}
+    - {name: Primary Election Day, variable_date: firstMayMonday, offset: 1}
     - {name: Memorial Day, variable_date: lastMayMonday}
     - {name: Juneteenth, fixed_date: [6, 19], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Lincoln’s Birthday, variable_date: firstNovemberThursday, offset: 22}
@@ -382,6 +387,7 @@ Louisiana:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1, years: even}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
@@ -522,6 +528,7 @@ Montana:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Eve, fixed_date: [12, 24]}
@@ -573,6 +580,7 @@ New Hampshire:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1, years: even}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Day after Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
@@ -592,6 +600,7 @@ New Jersey:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
@@ -628,6 +637,7 @@ New York:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
@@ -917,6 +927,7 @@ Virginia:
     - {name: Independence Day, fixed_date: [7, 4], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1, years: even}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
@@ -969,6 +980,7 @@ Wisconsin:
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Primary Election Day, variable_date: firstSeptemberTuesday, offset: 7}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
+    - {name: Election Day, variable_date: firstNovemberMonday, offset: 1}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
