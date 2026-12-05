@@ -444,7 +444,7 @@ This API is useful for one-shot checks, but for iteration over intervals you sho
 - `let rule_index = oh.getMatchingRule(date);`
 
   Returns the internal rule number of the matching rule. You may omit *date* to use current date.
-  A opening_hours string can consist of multiple rules from which one of them is used to evaluate the state for a given point in time. If no rule applies, the state will be closed and this function returns undefined.
+  An opening_hours string can consist of multiple rules from which one of them is used to evaluate the state for a given point in time. If no rule applies, the state will be closed and this function returns undefined.
 
   To prettify this rule, you can specify `rule_index` as parameter for `oh.prettifyValue` like this:
 
@@ -528,7 +528,7 @@ Almost everything from opening_hours definition is supported, as well as some ex
 
   Note that only the rule which starts with `||` is a fallback rule. Other rules which might follow are considered as normal rules.
 
-- Supports [additional rules][oh:specification:additional rule] or cooperative values (`Mo-Fr 08:00-12:00, We 14:00-18:00`). A additional rule is treated exactly the same as a normal rule, except that a additional rule does not overwrite the day for which it applies. Note that a additional rule does not use any data from previous or from following rules.
+- Supports [additional rules][oh:specification:additional rule] or cooperative values (`Mo-Fr 08:00-12:00, We 14:00-18:00`). An additional rule is treated exactly the same as a normal rule, except that an additional rule does not overwrite the day for which it applies. Note that an additional rule does not use any data from previous or from following rules.
 
   A rule does only count as additional rule if the previous rule ends with a time range (`12:00-14:00, We 16:00-18:00`, but does not continue with a time range of course), a comment (`12:00-14:00 "call us", We 16:00-18:00`) or the keywords 'open', 'unknown' or 'closed' (`12:00-14:00 unknown, We 16:00-18:00`)
 
@@ -565,9 +565,9 @@ Almost everything from opening_hours definition is supported, as well as some ex
 
   If the coordinates are missing, constant times will be used (dawn: '05:30', sunrise: '06:00', sunset: '18:00', dusk: '18:30').
 
-  If the end time (second time in time range) is near the sunrise (for instance `sunrise-08:00`) than it can happen that the sunrise would actually be after 08:00 which would normally be interpreted as as time spanning midnight. But with variable times, this only partly applies. The rule here is that if the end time is lesser than the constant time (or the actual time) for the variable time in the start time (in that example sunrise: '06:00') then it is interpreted as the end time spanning over midnight. So this would be a valid time range spanning midnight: `sunrise-05:59`.
+  If the end time (second time in time range) is near the sunrise (for instance `sunrise-08:00`) than it can happen that the sunrise would actually be after 08:00 which would normally be interpreted as time spanning midnight. But with variable times, this only partly applies. The rule here is that if the end time is lesser than the constant time (or the actual time) for the variable time in the start time (in that example sunrise: '06:00') then it is interpreted as the end time spanning over midnight. So this would be a valid time range spanning midnight: `sunrise-05:59`.
 
-  A second thing to notice is that if the variable time becomes greater than the end time and the end time is greater than the constant time than this time range will be ignored (e.g `sunrise-08:00` becomes `08:03-08:00` for one day, it is ignored for this day).
+  A second thing to notice is that if the variable time becomes greater than the end time and the end time is greater than the constant time than this time range will be ignored (e.g. `sunrise-08:00` becomes `08:03-08:00` for one day, it is ignored for this day).
 
 - Support calculation with variable times (e.g. `sunrise-(sunset-00:30)`: meaning that the time range ends 30 minutes before sunset; `(sunrise+01:02)-(sunset-00:30)`).
 
@@ -582,7 +582,7 @@ Almost everything from opening_hours definition is supported, as well as some ex
 ### Points in time
 
 - In mode 1 or 2, points in time are evaluated. Example: `Mo-Fr 12:00,15:00,18:00; Su (sunrise+01:00)`. Currently a point in time is interpreted as an interval of one minute. It was the easiest thing to implement and has some advantages. See [here](https://github.com/AMDmi3/opening_hours.js/issues/12) for discussion.
-- To express regular points in time, like each hour, a abbreviation can be used to express the previous example `Mo-Fr 12:00-18:00/03:00` which means from 12:00 to 18:00 every three hours.
+- To express regular points in time, like each hour, an abbreviation can be used to express the previous example `Mo-Fr 12:00-18:00/03:00` which means from 12:00 to 18:00 every three hours.
 
 ### Weekday ranges
 
@@ -669,8 +669,8 @@ Almost everything from opening_hours definition is supported, as well as some ex
 - Supports monthday ranges with years (`2013 Dec 31-2014 Jan 02 10:00-20:00`, `2012 Jan 23-31 10:00-24:00`)
 - Supports monthday ranges based on constrained weekdays (`Jan Su[1]-Feb 03 10:00-20:00`)
 - Supports calculation based on constrained weekdays in monthday range (`Jan Su[1] +1 day-Feb 03 10:00-20:00`)
-- Supports movable events like easter (`easter - Apr 20: open "Around easter"`) Note that if easter would be after the 20th of April for one year, this will be interpreted as spanning into the next year currently.
-- Supports calculations based on movable events (`2012 easter - 2 days - 2012 easter + 2 days: open "Around easter"`)
+- Supports movable events like Easter (`easter - Apr 20: open "Around Easter"`) Note that if Easter would be after the 20th of April for one year, this will be interpreted as spanning into the next year currently.
+- Supports calculations based on movable events (`2012 easter - 2 days - 2012 easter + 2 days: open "Around Easter"`)
 - Supports multiple monthday ranges separated by a comma (`Jan 23-31/3,Feb 1-12,Mar 1`)
 
 ### Week ranges
@@ -747,9 +747,9 @@ To improve the speed of fixing errors, a [feature](https://github.com/opening-ho
 
 ### Test it yourself (the geeky way)
 
-You want to try some opening_hours yourself? Just run `make run-interactive_testing` or `node ./scripts/interactive_testing.mjs` which will open an primitive interpreter. Just write your opening_hours value and hit enter and you will see if it can be processed (with current state) or not (with error message). The answer is JSON encoded.
+You want to try some opening_hours yourself? Just run `make run-interactive_testing` or `node ./scripts/interactive_testing.mjs` which will open a primitive interpreter. Just write your opening_hours value and hit enter and you will see if it can be processed (with current state) or not (with error message). The answer is JSON encoded.
 
-Testing is much easier by now. Have a look at the [evaluation tool][ohlib.evaluation-tool]. The reason why this peace of code was written is to have an interface which can be accessed from other programming languages. It is used by the python module [pyopening_hours].
+Testing is much easier by now. Have a look at the [evaluation tool][ohlib.evaluation-tool]. The reason why this piece of code was written is to have an interface which can be accessed from other programming languages. It is used by the python module [pyopening_hours].
 
 ## Performance
 
