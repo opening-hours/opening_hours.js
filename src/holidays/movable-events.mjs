@@ -209,6 +209,16 @@ export function getMovableEventsForYear(year) {
                 ? new Date(year, thursday.getMonth(), thursday.getDate() + 7)
                 : thursday;
         })(),
+        norfolkIslandKingsBirthday: (() => {
+            const secondSaturday = getFirstWeekdayOfMonth(year, 5, 6) + 7;
+            const monday = new Date(year, 5, secondSaturday + 2);
+            const bountyDay = new Date(year, 5, 8);
+            if (bountyDay.getDay() === 6) bountyDay.setDate(10);
+            if (bountyDay.getDay() === 0) bountyDay.setDate(9);
+            return monday.getTime() === bountyDay.getTime()
+                ? new Date(year, 5, monday.getDate() + 7)
+                : monday;
+        })(),
         thursdayAfterFirstSeptemberSunday: new Date(
             year,
             8,

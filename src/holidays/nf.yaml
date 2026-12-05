@@ -16,3 +16,4 @@ PH:
   - {name: Thanksgiving Day, variable_date: lastNovemberWednesday}
   - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if saturday then next monday if sunday then next tuesday}
   - {name: Boxing Day, fixed_date: [12, 26], substitute_rule: if saturday then next monday if sunday then next tuesday}
+  - {name: King’s Birthday, variable_date: norfolkIslandKingsBirthday}
