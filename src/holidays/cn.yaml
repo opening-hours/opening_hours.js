@@ -1,29 +1,50 @@
-# SPDX-FileCopyrightText: © opening_hours.js contributors
-# SPDX-License-Identifier: ODbL-1.0
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
 ---
 
 _nominatim_url: "https://nominatim.openstreetmap.org/search?format=json&country=%E4%B8%AD%E5%9B%BD&&zoom=18&addressdetails=1&limit=1&accept-language=zh,en"
 
-PH: # https://zh.wikipedia.org/wiki/中华人民共和国节日与公众假期#中华人民共和国年节及纪念日列表
-  - {name: 元旦, fixed_date: [1, 1]}
-  - {name: 妇女节, fixed_date: [3, 8]}
-  - {name: 劳动节, fixed_date: [5, 1]}
-  - {name: 青年节, fixed_date: [5, 4]}
-  - {name: 儿童节, fixed_date: [6, 1]}
-  - {name: 国庆节, fixed_date: [10, 1]}
-  - {name: 国庆节休息日, fixed_date: [10, 2]}
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/CN.yaml
 
-  - {name: 国庆节休息日, fixed_date: [10, 3]}
+PH:
+  - {name: 元旦, fixed_date: [1, 1]}
+  - {name: 除夕, fixed_date: [1, 25], year: 2028}
+  - {name: 春节, fixed_date: [1, 26], year: 2028}
+  - {name: 春节, fixed_date: [1, 27], year: 2028}
+  - {name: 春节, fixed_date: [1, 28], year: 2028}
+  - {name: 除夕, fixed_date: [2, 5], year: 2027}
+  - {name: 春节, fixed_date: [2, 6], year: 2027}
+  - {name: 春节, fixed_date: [2, 7], year: 2027}
+  - {name: 春节, fixed_date: [2, 8], year: 2027}
+  - {name: 除夕, fixed_date: [2, 12], year: 2029}
+  - {name: 春节, fixed_date: [2, 13], year: 2029}
+  - {name: 春节, fixed_date: [2, 14], year: 2029}
+  - {name: 春节, fixed_date: [2, 15], year: 2029}
+  - {name: 除夕, fixed_date: [2, 16], year: 2026}
+  - {name: 春节, fixed_date: [2, 17], year: 2026}
+  - {name: 春节, fixed_date: [2, 18], year: 2026}
+  - {name: 春节, fixed_date: [2, 19], year: 2026}
+  - {name: 西藏百万农奴解放纪念日, fixed_date: [3, 28], only_states: [西藏自治区]}
+  - {name: 清明节, fixed_date: [4, 4], year: 2028}
+  - {name: 清明节, fixed_date: [4, 4], year: 2029}
+  - {name: 清明节, fixed_date: [4, 5], year: 2026}
+  - {name: 清明节, fixed_date: [4, 5], year: 2027}
+  - {name: 劳动节, fixed_date: [5, 1]}
+  - {name: 劳动节, fixed_date: [5, 2]}
+  - {name: 端午节, fixed_date: [5, 28], year: 2028}
+  - {name: 儿童节, fixed_date: [6, 1]}
+  - {name: 端午节, fixed_date: [6, 9], year: 2027}
+  - {name: 端午节, fixed_date: [6, 16], year: 2029}
+  - {name: 端午节, fixed_date: [6, 19], year: 2026}
+  - {name: 中秋节, fixed_date: [9, 15], year: 2027}
+  - {name: 中秋节, fixed_date: [9, 22], year: 2029}
+  - {name: 中秋节, fixed_date: [9, 25], year: 2026}
+  - {name: 国庆节, fixed_date: [10, 1]}
+  - {name: 国庆节, fixed_date: [10, 2]}
+  - {name: 中秋节, fixed_date: [10, 3], year: 2028}
+  - {name: 国庆节, fixed_date: [10, 3]}
+
 西藏自治区:
   _state_code: xz
   _nominatim_url: "https://nominatim.openstreetmap.org/search?format=json&state=%E8%A5%BF%E8%97%8F%E8%87%AA%E6%B2%BB%E5%8C%BA&zoom=1&addressdetails=1&limit=1&accept-language=zh,en"
-  PH:
-    - {name: 元旦, fixed_date: [1, 1]}
-    - {name: 西藏百万农奴解放纪念日, fixed_date: [3, 28]}
-    - {name: 妇女节, fixed_date: [3, 8]}
-    - {name: 劳动节, fixed_date: [5, 1]}
-    - {name: 青年节, fixed_date: [5, 4]}
-    - {name: 儿童节, fixed_date: [6, 1]}
-    - {name: 国庆节, fixed_date: [10, 1]}
-    - {name: 国庆节休息日, fixed_date: [10, 2]}
-    - {name: 国庆节休息日, fixed_date: [10, 3]}

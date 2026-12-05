@@ -10,19 +10,31 @@ _nominatim_url: "https://nominatim.openstreetmap.org/reverse?format=json&lat=41.
 PH:
   - {name: Año Nuevo, fixed_date: [1, 1]}
   - {name: Día de los Reyes Magos, fixed_date: [1, 6]}
+  - {name: Fiesta del Eid Fitr, fixed_date: [2, 14], year: 2029, only_states: [Melilla]}
+  - {name: Fiesta del Eid Fitr, fixed_date: [2, 26], year: 2028, only_states: [Melilla]}
   - {name: Día de Andalucía, fixed_date: [2, 28], substitute_rule: if sunday then next monday, only_states: [Andalucía]}
   - {name: Día de les Illes Balears, fixed_date: [3, 1], substitute_rule: if sunday then next monday, only_states: [Illes Balears]}
+  - {name: Fiesta del Eid Fitr, fixed_date: [3, 9], year: 2027, only_states: [Melilla]}
   - {name: San José, fixed_date: [3, 19], only_states: [Comunidad Foral de Navarra, Comunitat Valenciana, Galicia, País Vasco, Región de Murcia]}
+  - {name: Fiesta del Eid Fitr, fixed_date: [3, 20], year: 2026, only_states: [Melilla]}
   - {name: Jueves Santo, variable_date: easter, offset: -3, only_states: [Andalucía, Aragón, Asturias, Cantabria, Castilla y León, Castilla-La Mancha, Ceuta, Comunidad de Madrid, Comunidad Foral de Navarra, Extremadura, Galicia, Illes Balears, La Rioja, Melilla, País Vasco, Región de Murcia]}
   - {name: Viernes Santo, variable_date: easter, offset: -2}
   - {name: Lunes de Pascua, variable_date: easter, offset: 1, only_states: [Cataluña, Comunidad Foral de Navarra, Comunitat Valenciana, Illes Balears, La Rioja, País Vasco]}
   - {name: Día de Aragón, fixed_date: [4, 23], substitute_rule: if sunday then next monday, only_states: [Aragón]}
   - {name: Fiesta de Castilla y León, fixed_date: [4, 23], substitute_rule: if sunday then next monday, only_states: [Castilla y León]}
+  - {name: Fiesta del Sacrificio-Eidul Adha, fixed_date: [4, 23], year: 2029, only_states: [Ceuta]}
+  - {name: Fiesta del Sacrificio-Aid Al Adha, fixed_date: [4, 24], year: 2029, only_states: [Melilla]}
   - {name: Día del Trabajador, fixed_date: [5, 1], substitute_rule: if sunday then next monday, only_states: [Andalucía, Aragón, Asturias, Castilla y León, Extremadura, Región de Murcia]}
   - {name: Día del Trabajador, fixed_date: [5, 1], only_states: [Cantabria, Castilla-La Mancha, Ceuta, Comunidad de Madrid, Comunidad Foral de Navarra, Comunitat Valenciana, Galicia, Illes Balears, Islas Canarias, La Rioja, Melilla, País Vasco]}
   - {name: Día del Trabajador, fixed_date: [5, 1], substitute_rule: "if saturday, sunday then next monday", only_states: [Cataluña]}
   - {name: Día de la Comunidad de Madrid, fixed_date: [5, 2], shift_rule: if sunday then next monday, only_states: [Comunidad de Madrid]}
+  - {name: Fiesta del Sacrificio-Eidul Adha, fixed_date: [5, 4], year: 2028, only_states: [Ceuta]}
+  - {name: Fiesta del Sacrificio-Aid Al Adha, fixed_date: [5, 5], year: 2028, only_states: [Melilla]}
+  - {name: Fiesta del Sacrificio-Eidul Adha, fixed_date: [5, 15], year: 2027, only_states: [Ceuta]}
+  - {name: Fiesta del Sacrificio-Aid Al Adha, fixed_date: [5, 16], year: 2027, only_states: [Melilla]}
   - {name: Día de las Letras Gallegas, fixed_date: [5, 17], only_states: [Galicia]}
+  - {name: Fiesta del Sacrificio-Eidul Adha, fixed_date: [5, 26], year: 2026, only_states: [Ceuta]}
+  - {name: Fiesta del Sacrificio-Aid Al Adha, fixed_date: [5, 27], year: 2026, only_states: [Melilla]}
   - {name: Día de Castilla-La Mancha, fixed_date: [5, 31], only_states: [Castilla-La Mancha]}
   - {name: Lunes de Pentecostés, variable_date: easter, offset: 50, only_states: [Cataluña]}
   - {name: Corpus Christi, variable_date: easter, offset: 60, only_states: [Castilla-La Mancha]}

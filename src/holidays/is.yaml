@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+---
+
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/IS.yaml
+
+PH:
+  - {name: Nýársdagur, fixed_date: [1, 1]}
+  - {name: Skírdagur, variable_date: easter, offset: -3}
+  - {name: Föstudagurinn langi, variable_date: easter, offset: -2}
+  - {name: Páskadagur, variable_date: easter}
+  - {name: Annar í páskum, variable_date: easter, offset: 1}
+  - {name: Sumardagurinn fyrsti, variable_date: thursdayAfter18April}
+  - {name: Hátíðisdagur Verkamanna, fixed_date: [5, 1]}
+  - {name: Uppstigningardagur, variable_date: easter, offset: 39}
+  - {name: Hvítasunnudagur, variable_date: easter, offset: 49}
+  - {name: Annar í hvítasunnu, variable_date: easter, offset: 50}
+  - {name: Íslenski þjóðhátíðardagurinn, fixed_date: [6, 17]}
+  - {name: Frídagur verslunarmanna, variable_date: firstAugustMonday}
+  - {name: Jóladagur, fixed_date: [12, 25]}
+  - {name: Annar í jólum, fixed_date: [12, 26]}

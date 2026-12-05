@@ -1009,8 +1009,8 @@ test.addTest('Variable days: public holidays (Scotland substitute collision orde
         'PH 12:00-13:00',
     ], '2023-01-01 0:00', '2023-01-04 0:00', [
         [ '2023-01-01 12:00', '2023-01-01 13:00', false, 'New Year’s Day' ],
-        [ '2023-01-02 12:00', '2023-01-02 13:00', false, '2nd January' ],
-        [ '2023-01-03 12:00', '2023-01-03 13:00', false, '2nd January (substitute day)' ],
+        [ '2023-01-02 12:00', '2023-01-02 13:00', false, 'January 2nd' ],
+        [ '2023-01-03 12:00', '2023-01-03 13:00', false, 'New Year’s Day' ],
     ], 1000 * 60 * 60 * 3, 0, false, {
         lat: '55.9533',
         lon: '-3.1883',
@@ -1312,13 +1312,15 @@ test.addTest('Variable days: Russian public holidays. Republic of Tatarstan', [
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ураза-байрам' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Курбан-байрам' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-08-30 00:00', '2026-08-31 00:00', false, 'День Республики Татарстан' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
     [ '2026-11-06 00:00', '2026-11-07 00:00', false, 'День Конституции Республики Татарстан' ],
-], 1000 * 60 * 60 * 24 * 17, 0, false, nominatim_by_loc.ru_ta, 'not last test');
+], 1000 * 60 * 60 * 24 * 19, 0, false, nominatim_by_loc.ru_ta, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Republic of Bashkortostan', [
     'PH',
@@ -1329,12 +1331,14 @@ test.addTest('Variable days: Russian public holidays. Republic of Bashkortostan'
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ураза-байрам' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Курбан-байрам' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-10-11 00:00', '2026-10-12 00:00', false, 'День Республики Башкортостан' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
-], 1000 * 60 * 60 * 24 * 16, 0, false, nominatim_by_loc.ru_ba, 'not last test');
+], 1000 * 60 * 60 * 24 * 18, 0, false, nominatim_by_loc.ru_ba, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Chuvash Republic', [
     'PH',
@@ -1445,13 +1449,15 @@ test.addTest('Variable days: Russian public holidays. Republic of Adygea', [
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ураза-байрам' ],
     [ '2026-04-21 00:00', '2026-04-22 00:00', false, 'День поминовения усопших (Радоница)' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Курбан-байрам' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-10-05 00:00', '2026-10-06 00:00', false, 'День образования Республики Адыгея' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
-], 1000 * 60 * 60 * 24 * 17, 0, false, nominatim_by_loc.ru_ad, 'not last test');
+], 1000 * 60 * 60 * 24 * 19, 0, false, nominatim_by_loc.ru_ad, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Republic of Dagestan', [
     'PH',
@@ -1462,15 +1468,17 @@ test.addTest('Variable days: Russian public holidays. Republic of Dagestan', [
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ураза-байрам' ],
     [ '2026-04-13 00:00', '2026-04-14 00:00', false, 'Светлое Христово Воскресение (Пасха)' ],
     [ '2026-04-21 00:00', '2026-04-22 00:00', false, 'День особого поминовения усопших - Радоница' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Курбан-байрам' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-07-26 00:00', '2026-07-27 00:00', false, 'День Конституции Республики Дагестан' ],
     [ '2026-09-15 00:00', '2026-09-16 00:00', false, 'День единства народов Дагестана' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
-], 1000 * 60 * 60 * 24 * 19, 0, false, nominatim_by_loc.ru_da, 'not last test');
+], 1000 * 60 * 60 * 24 * 21, 0, false, nominatim_by_loc.ru_da, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Republic of Ingushetia', [
     'PH',
@@ -1481,11 +1489,13 @@ test.addTest('Variable days: Russian public holidays. Republic of Ingushetia', [
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ид аль-Фитр (Мархаш)' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Ид аль-Адха (Г1урба)' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
-], 1000 * 60 * 60 * 24 * 15, 0, false, nominatim_by_loc.ru_in, 'not last test');
+], 1000 * 60 * 60 * 24 * 17, 0, false, nominatim_by_loc.ru_in, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Karachay-Cherkess Republic', [
     'PH',
@@ -1496,13 +1506,15 @@ test.addTest('Variable days: Russian public holidays. Karachay-Cherkess Republic
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ураза-байрам' ],
     [ '2026-04-21 00:00', '2026-04-22 00:00', false, 'День памяти усопших - Радоница' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-03 00:00', '2026-05-04 00:00', false, 'День возрождения карачаевского народа' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Курбан-байрам' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
-], 1000 * 60 * 60 * 24 * 17, 0, false, nominatim_by_loc.ru_kc, 'not last test');
+], 1000 * 60 * 60 * 24 * 19, 0, false, nominatim_by_loc.ru_kc, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Chechen Republic', [
     'PH',
@@ -1513,13 +1525,15 @@ test.addTest('Variable days: Russian public holidays. Chechen Republic', [
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ураза-байрам' ],
     [ '2026-03-23 00:00', '2026-03-24 00:00', false, 'День Конституции Чеченской Республики' ],
     [ '2026-04-16 00:00', '2026-04-17 00:00', false, 'День мира в Чеченской Республике' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Курбан-байрам' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
-], 1000 * 60 * 60 * 24 * 17, 0, false, nominatim_by_loc.ru_ce, 'not last test');
+], 1000 * 60 * 60 * 24 * 19, 0, false, nominatim_by_loc.ru_ce, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Kabardino-Balkar Republic', [
     'PH',
@@ -1530,16 +1544,18 @@ test.addTest('Variable days: Russian public holidays. Kabardino-Balkar Republic'
     [ '2026-01-08 00:00', '2026-01-09 00:00', false, 'Новогодние каникулы' ],
     [ '2026-02-23 00:00', '2026-02-24 00:00', false, 'День защитника Отечества' ],
     [ '2026-03-08 00:00', '2026-03-10 00:00', false, 'Международный женский день' ],
+    [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Ураза-байрам' ],
     [ '2026-03-28 00:00', '2026-03-29 00:00', false, 'День возрождения балкарского народа' ],
     [ '2026-04-21 00:00', '2026-04-22 00:00', false, 'Радоница - день особого поминовения усопших' ],
     [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'День весны и труда' ],
     [ '2026-05-09 00:00', '2026-05-10 00:00', false, 'День Победы' ],
     [ '2026-05-21 00:00', '2026-05-22 00:00', false, 'День памяти адыгов (черкесов) - жертв Русско-Кавказской войны' ],
+    [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Курбан-байрам' ],
     [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'День России' ],
     [ '2026-09-01 00:00', '2026-09-02 00:00', false, 'День государственности Кабардино-Балкарской Республики' ],
     [ '2026-09-20 00:00', '2026-09-21 00:00', false, 'День адыгов (черкесов)' ],
     [ '2026-11-04 00:00', '2026-11-05 00:00', false, 'День народного единства' ],
-], 1000 * 60 * 60 * 24 * 20, 0, false, nominatim_by_loc.ru_kb, 'not last test');
+], 1000 * 60 * 60 * 24 * 22, 0, false, nominatim_by_loc.ru_kb, 'not last test');
 
 test.addTest('Variable days: Russian public holidays. Altai Republic', [
     'PH',
@@ -1724,8 +1740,9 @@ test.addTest('Variable days: United States public holidays. California', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_ca, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_ca, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Colorado', [
     'PH',
@@ -1774,8 +1791,9 @@ test.addTest('Variable days: United States public holidays. Delaware', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day After Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (10 + 0), 0, false, nominatim_by_loc.us_de, 'not last test');
+], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_de, 'not last test');
 
 test.addTest('Variable days: United States public holidays. District of Columbia', [
     'PH',
@@ -1806,8 +1824,9 @@ test.addTest('Variable days: United States public holidays. Florida', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day After Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (10 + 0), 0, false, nominatim_by_loc.us_fl, 'not last test');
+], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_fl, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Georgia', [
     'PH',
@@ -1822,10 +1841,11 @@ test.addTest('Variable days: United States public holidays. Georgia', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'State Holiday' ],
     [ '2025-12-24 00:00', '2025-12-25 00:00', false, 'Washington’s Birthday' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
     [ '2025-12-26 00:00', '2025-12-27 00:00', false, 'Washington’s Birthday' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_ga, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_ga, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Guam', [
     'PH',
@@ -1907,15 +1927,18 @@ test.addTest('Variable days: United States public holidays. Indiana', [
     [ '2025-01-20 00:00', '2025-01-21 00:00', false, 'Martin Luther King Jr. Day' ],
     [ '2025-02-17 00:00', '2025-02-18 00:00', false, 'Washington’s Birthday' ],
     [ '2025-04-18 00:00', '2025-04-19 00:00', false, 'Good Friday' ],
+    [ '2025-05-06 00:00', '2025-05-07 00:00', false, 'Primary Election Day' ],
     [ '2025-05-26 00:00', '2025-05-27 00:00', false, 'Memorial Day' ],
     [ '2025-06-19 00:00', '2025-06-20 00:00', false, 'Juneteenth' ],
     [ '2025-07-04 00:00', '2025-07-05 00:00', false, 'Independence Day' ],
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
+    [ '2025-11-04 00:00', '2025-11-05 00:00', false, 'Election Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Lincoln’s Birthday' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_in, 'not last test');
+], 1000 * 60 * 60 * 24 * (15 + 0), 0, false, nominatim_by_loc.us_in, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Iowa', [
     'PH',
@@ -2014,8 +2037,9 @@ test.addTest('Variable days: United States public holidays. Maryland', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Native American Heritage Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_md, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_md, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Massachusetts', [
     'PH',
@@ -2116,12 +2140,13 @@ test.addTest('Variable days: United States public holidays. Montana', [
     [ '2025-07-04 00:00', '2025-07-05 00:00', false, 'Independence Day' ],
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
+    [ '2025-11-04 00:00', '2025-11-05 00:00', false, 'Election Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
     [ '2025-12-24 00:00', '2025-12-25 00:00', false, 'Christmas Eve' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
     [ '2025-12-31 00:00', '2026-01-01 00:00', false, 'New Year’s Eve' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_mt, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_mt, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Nebraska', [
     'PH',
@@ -2153,8 +2178,9 @@ test.addTest('Variable days: United States public holidays. Nevada', [
     [ '2025-10-31 00:00', '2025-11-01 00:00', false, 'Nevada Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Family Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nv, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nv, 'not last test');
 
 test.addTest('Variable days: United States public holidays. New Hampshire', [
     'PH',
@@ -2169,8 +2195,9 @@ test.addTest('Variable days: United States public holidays. New Hampshire', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nh, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nh, 'not last test');
 
 test.addTest('Variable days: United States public holidays. New Jersey', [
     'PH',
@@ -2185,10 +2212,11 @@ test.addTest('Variable days: United States public holidays. New Jersey', [
     [ '2025-07-04 00:00', '2025-07-05 00:00', false, 'Independence Day' ],
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
+    [ '2025-11-04 00:00', '2025-11-05 00:00', false, 'Election Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_nj, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_nj, 'not last test');
 
 test.addTest('Variable days: United States public holidays. New Mexico', [
     'PH',
@@ -2203,8 +2231,9 @@ test.addTest('Variable days: United States public holidays. New Mexico', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nm, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nm, 'not last test');
 
 test.addTest('Variable days: United States public holidays. New York', [
     'PH',
@@ -2219,10 +2248,11 @@ test.addTest('Variable days: United States public holidays. New York', [
     [ '2025-07-04 00:00', '2025-07-05 00:00', false, 'Independence Day' ],
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
+    [ '2025-11-04 00:00', '2025-11-05 00:00', false, 'Election Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_ny, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_ny, 'not last test');
 
 test.addTest('Variable days: United States public holidays. North Carolina', [
     'PH',
@@ -2236,9 +2266,10 @@ test.addTest('Variable days: United States public holidays. North Carolina', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-24 00:00', '2025-12-25 00:00', false, 'Christmas Eve' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nc, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nc, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Ohio', [
     'PH',
@@ -2269,8 +2300,9 @@ test.addTest('Variable days: United States public holidays. Oklahoma', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_ok, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_ok, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Oregon', [
     'PH',
@@ -2413,10 +2445,11 @@ test.addTest('Variable days: United States public holidays. Texas', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-24 00:00', '2025-12-25 00:00', false, 'Christmas Eve' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
     [ '2025-12-26 00:00', '2025-12-27 00:00', false, 'Day after Christmas' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_tx, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_tx, 'not last test');
 
 test.addTest('Variable days: United States public holidays. United States Virgin Islands', [
     'PH',
@@ -2523,8 +2556,9 @@ test.addTest('Variable days: United States public holidays. West Virginia', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Lincoln’s Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_wv, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_wv, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Wisconsin', [
     'PH',
@@ -2539,10 +2573,11 @@ test.addTest('Variable days: United States public holidays. Wisconsin', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-09-09 00:00', '2025-09-10 00:00', false, 'Primary Election Day' ],
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
+    [ '2025-11-04 00:00', '2025-11-05 00:00', false, 'Election Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_wi, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_wi, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Wyoming', [
     'PH',

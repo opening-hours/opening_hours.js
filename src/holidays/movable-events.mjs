@@ -169,6 +169,7 @@ export function getMovableEventsForYear(year) {
         firstFebruaryMonday: new Date(year, 1, getFirstWeekdayOfMonth(year, 1, 1)),
         lastFebruarySunday: new Date(year, 1, lastFebruarySunday),
         firstMarchMonday: new Date(year, 2, getFirstWeekdayOfMonth(year, 2, 1)),
+        firstMarchSunday: new Date(year, 2, getFirstWeekdayOfMonth(year, 2, 0)),
         firstAprilMonday: new Date(year, 3, getFirstWeekdayOfMonth(year, 3, 1)),
         firstMayMonday: new Date(year, 4, getFirstWeekdayOfMonth(year, 4, 1)),
         firstJuneMonday: new Date(year, 5, getFirstWeekdayOfMonth(year, 5, 1)),
@@ -185,6 +186,7 @@ export function getMovableEventsForYear(year) {
         firstAugustTuesday: new Date(year, 7, getFirstWeekdayOfMonth(year, 7, 2)),
         firstAugustFriday: new Date(year, 7, getFirstWeekdayOfMonth(year, 7, 5)),
         firstNovemberThursday: new Date(year, 10, getFirstWeekdayOfMonth(year, 10, 4)),
+        firstNovemberFriday: new Date(year, 10, getFirstWeekdayOfMonth(year, 10, 5)),
         firstOctoberSunday: new Date(year, 9, getFirstWeekdayOfMonth(year, 9, 0)),
         lastNovemberWednesday: new Date(year, 10, getLastWeekdayOfMonth(year, 10, 3)),
         lastMayMonday: new Date(year, 4, getLastWeekdayOfMonth(year, 4, 1)),
@@ -200,6 +202,29 @@ export function getMovableEventsForYear(year) {
         nextSaturday20Jun: getWeekdayOnOrAfter(6, new Date(year, 5, 20)),
         nextSaturday31Oct: getWeekdayOnOrAfter(6, new Date(year, 9, 31)),
         nextWednesday16Nov: getWeekdayOnOrAfter(3, new Date(year, 10, 16)),
+        naefelserFahrt: (() => {
+            const thursday = getWeekdayOnOrAfter(4, new Date(year, 3, 2));
+            const maundyThursday = new Date(year, 2, 28 + daysToSundayBeforeFullMoon - 3);
+            return thursday.getTime() === maundyThursday.getTime()
+                ? new Date(year, thursday.getMonth(), thursday.getDate() + 7)
+                : thursday;
+        })(),
+        norfolkIslandKingsBirthday: (() => {
+            const secondSaturday = getFirstWeekdayOfMonth(year, 5, 6) + 7;
+            const monday = new Date(year, 5, secondSaturday + 2);
+            const bountyDay = new Date(year, 5, 8);
+            if (bountyDay.getDay() === 6) bountyDay.setDate(10);
+            if (bountyDay.getDay() === 0) bountyDay.setDate(9);
+            return monday.getTime() === bountyDay.getTime()
+                ? new Date(year, 5, monday.getDate() + 7)
+                : monday;
+        })(),
+        thursdayAfter18April: getWeekdayOnOrAfter(4, new Date(year, 3, 19)),
+        thursdayAfterFirstSeptemberSunday: new Date(
+            year,
+            8,
+            getFirstWeekdayOfMonth(year, 8, 0) + 4,
+        ),
         'nextMo-Fr17March': getWeekdayRangeOnOrAfter(1, 5, new Date(year, 2, 17)),
         'nextMo-Sa01May': getWeekdayRangeOnOrAfter(1, 6, new Date(year, 4, 1)),
         'nextMo-Fr12July': getWeekdayRangeOnOrAfter(1, 5, new Date(year, 6, 12)),

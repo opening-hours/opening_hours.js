@@ -10,6 +10,7 @@ _nominatim_url: "https://nominatim.openstreetmap.org/search?format=json&country=
 PH:
   - {name: Neujahr/Nouvel An/Capodanno, fixed_date: [1, 1]}
   - {name: Berchtoldstag/2 janvier, fixed_date: [1, 2], only_states: [Aargau, Bern, Jura, Thurgau, Waadt]}
+  - {name: Berchtoldstag/2 janvier, fixed_date: [1, 2], only_states: [Neuenburg], only_weekdays: [monday]}
   - {name: Heilige Drei Könige/l’Épiphanie/Epifania, fixed_date: [1, 6], only_states: [Schwyz, Tessin, Uri]}
   - {name: Jahrestag Ausrufung der Republik/Instauration de la République, fixed_date: [3, 1], only_states: [Neuenburg]}
   - {name: Josefstag/San Giuseppe, fixed_date: [3, 19], only_states: [Nidwalden, Schwyz, Solothurn, Tessin, Uri, Wallis]}
@@ -27,6 +28,8 @@ PH:
   - {name: Mariä Himmelfahrt/Assomption/Assunzione, fixed_date: [8, 15], only_states: [Tessin]}
   - {name: Mariä Himmelfahrt/Assomption/Assunzione di Maria, fixed_date: [8, 15], only_states: [Aargau, Appenzell Innerrhoden, Freiburg, Jura, Luzern, Nidwalden, Obwalden, Schwyz, Solothurn, Uri, Wallis, Zug]}
   - {name: "Eidg. Dank-, Buss- und Bettag/Jeûne fédéral/Digiuno federale", variable_date: firstSeptemberSunday, offset: 14, only_states: [Aargau, Appenzell Ausserrhoden, Appenzell Innerrhoden, Basel-Landschaft, Basel-Stadt, Bern, Freiburg, Graubünden, Jura, Luzern, Neuenburg, Nidwalden, Obwalden, Schaffhausen, Schwyz, Solothurn, St. Gallen, Tessin, Thurgau, Uri, Waadt, Wallis, Zug, Zürich]}
+  - {name: Genfer Bettag/Jeûne Genevois, variable_date: thursdayAfterFirstSeptemberSunday, only_states: [Genf]}
+  - {name: Bettagsmontag/Lundi du Jeûne Fédéral, variable_date: firstSeptemberSunday, offset: 15, only_states: [Waadt]}
   - {name: Mauritiustag, fixed_date: [9, 22], only_states: [Appenzell Innerrhoden]}
   - {name: Bruderklausenfest/Saint-Nicholas-de-Flüe, fixed_date: [9, 25], only_states: [Obwalden]}
   - {name: Allerheiligen/Toussaint/Ognissanti, fixed_date: [11, 1], only_states: [Aargau, Appenzell Innerrhoden, Freiburg, Glarus, Jura, Luzern, Nidwalden, Obwalden, Schwyz, Solothurn, St. Gallen, Tessin, Uri, Wallis, Zug]}
@@ -34,8 +37,13 @@ PH:
   - {name: Heiliger Abend/Veille de Noël, fixed_date: [12, 24], only_states: [Glarus]}
   - {name: Weihnachtstag/Noël/Natale di Gesù, fixed_date: [12, 25]}
   - {name: Stephanstag/Saint-Etienne/Santo Stefano, fixed_date: [12, 26], only_states: [Aargau, Appenzell Innerrhoden, Basel-Landschaft, Basel-Stadt, Bern, Freiburg, Genf, Glarus, Graubünden, Luzern, Neuenburg, Nidwalden, Obwalden, Schaffhausen, Schwyz, Solothurn, St. Gallen, Tessin, Thurgau, Wallis, Zug, Zürich]}
+  - {name: Stephanstag/Saint-Etienne/Santo Stefano, fixed_date: [12, 26], only_states: [Uri], except_weekdays: [monday, friday]}
+  - {name: Stephanstag/Saint-Etienne/Santo Stefano, fixed_date: [12, 26], only_states: [Appenzell Ausserrhoden], except_weekdays: [monday]}
+  - {name: Stephanstag/Saint-Etienne/Santo Stefano, fixed_date: [12, 26], only_states: [Appenzell Innerrhoden], except_weekdays: [tuesday, saturday]}
+  - {name: Stephanstag/Saint-Etienne/Santo Stefano, fixed_date: [12, 26], only_states: [Neuenburg], only_weekdays: [monday]}
   - {name: Silvester/Saint-Sylvestre/Ultimo dell’anno, fixed_date: [12, 31], only_states: [Glarus]}
   - {name: Wiederherstellung der Republik/Restauration de la République, fixed_date: [12, 31], only_states: [Genf]}
+  - {name: Näfelser Fahrt/Bataille de Näfels, variable_date: naefelserFahrt, only_states: [Glarus]}
 
 Aargau:
   _state_code: ag
