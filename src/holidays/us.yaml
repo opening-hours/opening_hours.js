@@ -565,6 +565,7 @@ Nevada:
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Nevada Day, variable_date: lastOctoberFriday}
     - {name: Veterans Day, fixed_date: [11, 11]}
+    - {name: Family Day, variable_date: firstNovemberFriday, offset: 21}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
@@ -963,6 +964,7 @@ West Virginia:
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
+    - {name: Lincoln’s Day, variable_date: firstNovemberFriday, offset: 21}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 

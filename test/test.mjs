@@ -2162,8 +2162,9 @@ test.addTest('Variable days: United States public holidays. Nevada', [
     [ '2025-10-31 00:00', '2025-11-01 00:00', false, 'Nevada Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Family Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nv, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nv, 'not last test');
 
 test.addTest('Variable days: United States public holidays. New Hampshire', [
     'PH',
@@ -2539,8 +2540,9 @@ test.addTest('Variable days: United States public holidays. West Virginia', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Lincoln’s Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_wv, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_wv, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Wisconsin', [
     'PH',
