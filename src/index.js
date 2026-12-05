@@ -58,6 +58,7 @@ import { resolveOsmTagDefault, getKeysWithWarnForPHMissing } from './osm-tag-def
 
 /** @type {import('./holidays/holiday-definitions.d.ts').HolidayDefinitions} */
 const holidayDefinitions = holiday_definitions;
+const WEEKDAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
 /** @typedef {import('./holidays/holiday-definitions.d.ts').HolidayItem} HolidayItem */
 /** @typedef {import('./holidays/holiday-definitions.d.ts').SchoolHolidayItem} SchoolHolidayItem */
@@ -2816,8 +2817,17 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 } else {
                     throw formatLibraryBugMessage('Unexpected object: ' + JSON.stringify(holiday_item, null, '    '));
                 }
+                const weekday = WEEKDAY_NAMES[base_date.getDay()];
+                if (holiday_item.only_weekdays?.length
+                    && !holiday_item.only_weekdays.includes(weekday)) {
+                    return undefined;
+                }
+                if (holiday_item.except_weekdays?.includes(weekday)) {
+                    return undefined;
+                }
                 return { date: base_date, holiday: holiday_item };
-            });
+            })
+            .filter((entry) => entry !== undefined);
 
         /* Pass 2: apply shift_rule with collision detection.
          * Collisions are checked against the nominal (non-shifted, no-add_days)

@@ -2,6 +2,8 @@ export type HolidayItem = {
 	name: string;
 	year?: number;
 	years?: 'even' | 'odd';
+	only_weekdays?: string[];
+	except_weekdays?: string[];
 	fixed_date?: [number, number];
 	variable_date?: string;
 	offset?: number;
