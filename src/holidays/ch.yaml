@@ -43,6 +43,7 @@ PH:
   - {name: Stephanstag/Saint-Etienne/Santo Stefano, fixed_date: [12, 26], only_states: [Neuenburg], only_weekdays: [monday]}
   - {name: Silvester/Saint-Sylvestre/Ultimo dell’anno, fixed_date: [12, 31], only_states: [Glarus]}
   - {name: Wiederherstellung der Republik/Restauration de la République, fixed_date: [12, 31], only_states: [Genf]}
+  - {name: Näfelser Fahrt/Bataille de Näfels, variable_date: naefelserFahrt, only_states: [Glarus]}
 
 Aargau:
   _state_code: ag
