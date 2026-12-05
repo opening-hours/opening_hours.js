@@ -9036,6 +9036,11 @@ export const im = {
 };
 
 /** @type {import('./holiday-definitions.d.ts').CountryHolidayDefinitions} */
+export const is = {
+  PH: [{"name":"Nýársdagur","fixed_date":[1,1]},{"name":"Skírdagur","variable_date":"easter","offset":-3},{"name":"Föstudagurinn langi","variable_date":"easter","offset":-2},{"name":"Páskadagur","variable_date":"easter"},{"name":"Annar í páskum","variable_date":"easter","offset":1},{"name":"Sumardagurinn fyrsti","variable_date":"thursdayAfter18April"},{"name":"Hátíðisdagur Verkamanna","fixed_date":[5,1]},{"name":"Uppstigningardagur","variable_date":"easter","offset":39},{"name":"Hvítasunnudagur","variable_date":"easter","offset":49},{"name":"Annar í hvítasunnu","variable_date":"easter","offset":50},{"name":"Íslenski þjóðhátíðardagurinn","fixed_date":[6,17]},{"name":"Frídagur verslunarmanna","variable_date":"firstAugustMonday"},{"name":"Jóladagur","fixed_date":[12,25]},{"name":"Annar í jólum","fixed_date":[12,26]}]
+};
+
+/** @type {import('./holiday-definitions.d.ts').CountryHolidayDefinitions} */
 export const it = {
   PH: [{"name":"Capodanno","fixed_date":[1,1]},{"name":"Epifania","fixed_date":[1,6]},{"name":"Domenica di Pasqua","variable_date":"easter"},{"name":"Lunedì dell’Angelo","variable_date":"easter","offset":1},{"name":"Liberazione dal nazifascismo (1945)","fixed_date":[4,25]},{"name":"Festa del lavoro","fixed_date":[5,1]},{"name":"Festa della Repubblica","fixed_date":[6,2]},{"name":"Assunzione di Maria","fixed_date":[8,15]},{"name":"Festa nazionale di San Francesco d'Assisi","fixed_date":[10,4]},{"name":"Ognissanti","fixed_date":[11,1]},{"name":"Immacolata Concezione","fixed_date":[12,8]},{"name":"Natale di Gesù","fixed_date":[12,25]},{"name":"Santo Stefano","fixed_date":[12,26]}],
   SH: [

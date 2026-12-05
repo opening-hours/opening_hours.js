@@ -219,6 +219,7 @@ export function getMovableEventsForYear(year) {
                 ? new Date(year, 5, monday.getDate() + 7)
                 : monday;
         })(),
+        thursdayAfter18April: getWeekdayOnOrAfter(4, new Date(year, 3, 19)),
         thursdayAfterFirstSeptemberSunday: new Date(
             year,
             8,
