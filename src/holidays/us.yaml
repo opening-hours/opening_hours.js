@@ -120,6 +120,7 @@ California:
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day after Thanksgiving Day, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 Colorado:
@@ -170,6 +171,7 @@ Delaware:
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day After Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 District of Columbia:
@@ -204,6 +206,7 @@ Florida:
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day After Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 Georgia:
@@ -220,6 +223,7 @@ Georgia:
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: State Holiday, variable_date: firstNovemberThursday, offset: 22}
     - {name: Washington’s Birthday, fixed_date: [12, 24], substitute_rule: if wednesday then next friday}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
@@ -311,6 +315,7 @@ Indiana:
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Lincoln’s Birthday, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 Iowa:
@@ -413,6 +418,7 @@ Maryland:
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Native American Heritage Day, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 Massachusetts:
@@ -569,6 +575,7 @@ New Hampshire:
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day after Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 New Jersey:
@@ -604,6 +611,7 @@ New Mexico:
     - {name: Indigenous Peoples’ Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day after Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 New York:
@@ -637,6 +645,7 @@ North Carolina:
     - {name: Labor Day, variable_date: firstSeptemberMonday}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day after Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Eve, fixed_date: [12, 24], substitute_rule: "if friday then previous thursday if saturday,sunday then previous friday"}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
@@ -686,6 +695,7 @@ Oklahoma:
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day after Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
 
 Oregon:
@@ -831,6 +841,7 @@ Texas:
     - {name: Columbus Day, variable_date: firstOctoberMonday, offset: 7}
     - {name: Veterans Day, fixed_date: [11, 11]}
     - {name: Thanksgiving Day, variable_date: firstNovemberThursday, offset: 21}
+    - {name: Day after Thanksgiving, variable_date: firstNovemberThursday, offset: 22}
     - {name: Christmas Eve, fixed_date: [12, 24]}
     - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday if saturday then previous friday}
     - {name: Day after Christmas, fixed_date: [12, 26]}

@@ -1724,8 +1724,9 @@ test.addTest('Variable days: United States public holidays. California', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_ca, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_ca, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Colorado', [
     'PH',
@@ -1774,8 +1775,9 @@ test.addTest('Variable days: United States public holidays. Delaware', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day After Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (10 + 0), 0, false, nominatim_by_loc.us_de, 'not last test');
+], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_de, 'not last test');
 
 test.addTest('Variable days: United States public holidays. District of Columbia', [
     'PH',
@@ -1806,8 +1808,9 @@ test.addTest('Variable days: United States public holidays. Florida', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day After Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (10 + 0), 0, false, nominatim_by_loc.us_fl, 'not last test');
+], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_fl, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Georgia', [
     'PH',
@@ -1822,10 +1825,11 @@ test.addTest('Variable days: United States public holidays. Georgia', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'State Holiday' ],
     [ '2025-12-24 00:00', '2025-12-25 00:00', false, 'Washington’s Birthday' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
     [ '2025-12-26 00:00', '2025-12-27 00:00', false, 'Washington’s Birthday' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_ga, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_ga, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Guam', [
     'PH',
@@ -1914,8 +1918,9 @@ test.addTest('Variable days: United States public holidays. Indiana', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Lincoln’s Birthday' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_in, 'not last test');
+], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_in, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Iowa', [
     'PH',
@@ -2014,8 +2019,9 @@ test.addTest('Variable days: United States public holidays. Maryland', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Native American Heritage Day' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_md, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_md, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Massachusetts', [
     'PH',
@@ -2169,8 +2175,9 @@ test.addTest('Variable days: United States public holidays. New Hampshire', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nh, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nh, 'not last test');
 
 test.addTest('Variable days: United States public holidays. New Jersey', [
     'PH',
@@ -2203,8 +2210,9 @@ test.addTest('Variable days: United States public holidays. New Mexico', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nm, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nm, 'not last test');
 
 test.addTest('Variable days: United States public holidays. New York', [
     'PH',
@@ -2236,9 +2244,10 @@ test.addTest('Variable days: United States public holidays. North Carolina', [
     [ '2025-09-01 00:00', '2025-09-02 00:00', false, 'Labor Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-24 00:00', '2025-12-25 00:00', false, 'Christmas Eve' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_nc, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_nc, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Ohio', [
     'PH',
@@ -2269,8 +2278,9 @@ test.addTest('Variable days: United States public holidays. Oklahoma', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
-], 1000 * 60 * 60 * 24 * (11 + 0), 0, false, nominatim_by_loc.us_ok, 'not last test');
+], 1000 * 60 * 60 * 24 * (12 + 0), 0, false, nominatim_by_loc.us_ok, 'not last test');
 
 test.addTest('Variable days: United States public holidays. Oregon', [
     'PH',
@@ -2413,10 +2423,11 @@ test.addTest('Variable days: United States public holidays. Texas', [
     [ '2025-10-13 00:00', '2025-10-14 00:00', false, 'Columbus Day' ],
     [ '2025-11-11 00:00', '2025-11-12 00:00', false, 'Veterans Day' ],
     [ '2025-11-27 00:00', '2025-11-28 00:00', false, 'Thanksgiving Day' ],
+    [ '2025-11-28 00:00', '2025-11-29 00:00', false, 'Day after Thanksgiving' ],
     [ '2025-12-24 00:00', '2025-12-25 00:00', false, 'Christmas Eve' ],
     [ '2025-12-25 00:00', '2025-12-26 00:00', false, 'Christmas Day' ],
     [ '2025-12-26 00:00', '2025-12-27 00:00', false, 'Day after Christmas' ],
-], 1000 * 60 * 60 * 24 * (13 + 0), 0, false, nominatim_by_loc.us_tx, 'not last test');
+], 1000 * 60 * 60 * 24 * (14 + 0), 0, false, nominatim_by_loc.us_tx, 'not last test');
 
 test.addTest('Variable days: United States public holidays. United States Virgin Islands', [
     'PH',
