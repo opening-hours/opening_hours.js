@@ -8,7 +8,8 @@
  *
  * Strategy:
  * 1. Read school holiday CSV data from the local openholidaysapi.data submodule
- * 2. Parse data for each country/subdivision (submodule commit year -5 to +15)
+ * 2. Parse data for each country/subdivision (submodule commit year -1 to +5,
+ *    plus earlier holidays extending into that range)
  * 3. Merge with existing YAML holiday definitions (PH, metadata)
  * 4. Generate complete country definitions
  */
@@ -271,10 +272,10 @@ function convertCSVToInternalFormat(csvData, country, yearRange) {
     // The library adds +1 day internally when creating intervals (see src/index.js line 2549)
     // So we keep the date as-is from CSV
 
-    const year = startDate.getFullYear();
+    const year = startDate.getUTCFullYear();
 
-    // Limit to configured year range
-    if (year < yearRange[0] || year > yearRange[1]) {
+    // Keep holidays overlapping the range, e.g. Christmas holidays continuing into its first year.
+    if (endDate.getUTCFullYear() < yearRange[0] || year > yearRange[1]) {
       continue;
     }
 
@@ -323,10 +324,10 @@ function convertCSVToInternalFormat(csvData, country, yearRange) {
       // Add year data: [start_month, start_day, end_month, end_day]
       // OpenHolidays CSV uses INCLUSIVE dates, and opening_hours.js also expects INCLUSIVE
       bySubdivision[subdivisionCode][holidayName][year] = [
-        startDate.getMonth() + 1,
-        startDate.getDate(),
-        endDate.getMonth() + 1,
-        endDate.getDate()
+        startDate.getUTCMonth() + 1,
+        startDate.getUTCDate(),
+        endDate.getUTCMonth() + 1,
+        endDate.getUTCDate()
       ];
     }
   }
@@ -635,12 +636,12 @@ async function buildSchoolHolidays() {
     }
   }
 
-  // Generate JavaScript file (submodule commit year -5 to +15)
+  // Generate JavaScript file (submodule commit year -1 to +5)
   // Using submodule timestamp ensures reproducible builds
   // @see https://reproducible-builds.org/docs/timestamps/
   const submodule = await getSubmoduleInfo();
   const referenceYear = new Date(submodule.commitUnixTimestamp * 1000).getUTCFullYear();
-  const yearRange = [referenceYear - 5, referenceYear + 15];
+  const yearRange = [referenceYear - 1, referenceYear + 5];
   const jsContent = await generateJavaScriptFile(results, yearRange, submodule);
   await fs.writeFile(GENERATED_FILE, jsContent, 'utf8');
 
@@ -653,7 +654,7 @@ async function buildSchoolHolidays() {
   console.log('Summary');
   console.log('═'.repeat(60));
   console.log();
-  console.log(`Year range: ${yearRange[0]}-${yearRange[1]}`);
+  console.log(`Year range: ${yearRange[0]}-${yearRange[1]} (plus earlier holidays extending into the range)`);
   console.log();
   console.log(`✓  ${'PH and SH'.padEnd(10)}  ${counts.phAndSH}`);
   console.log(`○  ${'SH only'.padEnd(10)}  ${counts.shOnly}`);
@@ -676,4 +677,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { buildSchoolHolidays };
+export { buildSchoolHolidays, convertCSVToInternalFormat };
