@@ -9,13 +9,29 @@ _nominatim_url: "https://nominatim.openstreetmap.org/reverse?format=json&lat=0.0
 PH:
   - name: New Year
     fixed_date: [1, 1]
+  - name: Spring Test Holiday
+    fixed_date: [3, 17]
+  - name: Ascension Day
+    fixed_date: [5, 29]
+    year: 2025
+  - name: Unity Day
+    fixed_date: [10, 3]
+    year: 2024
+  - name: Reformation Day
+    fixed_date: [10, 31]
+    year: 2024
 SH:
-  - name: Summer
+  - name: Winter
+    "2049": [12, 20, 1, 5]
+    "2050": [12, 20, 1, 5]
+  - name: Spring
+    "2050": [3, 10, 3, 20]
+  - name: Summer Holidays
     "2020": [6, 21, 9, 23]
     "2021": [6, 21, 9, 23]
     "2022": [6, 21, 9, 23]
     "2023": [6, 21, 9, 23]
-    "2024": [6, 21, 9, 23]
+    "2024": [7, 25, 9, 7]
     "2025": [6, 21, 9, 23]
     "2026": [6, 21, 9, 23]
     "2027": [6, 21, 9, 23]
@@ -24,3 +40,6 @@ SH:
     "2030": [6, 21, 9, 23]
     "2031": [6, 21, 9, 23]
     "2032": [6, 21, 9, 23]
+    "2050": [6, 21, 9, 23]
+  - name: Autumn Holidays
+    "2024": [10, 28, 10, 30]

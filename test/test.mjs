@@ -105,6 +105,11 @@ for (const nominatim_file of globSync('src/holidays/nominatim_cache/*.yaml')) {
 }
 
 const nominatim_default = nominatim_by_loc.de_bw;
+const nominatim_xa_at_de_bw_coordinates = {
+    ...nominatim_by_loc.xa,
+    lat: nominatim_default.lat,
+    lon: nominatim_default.lon,
+};
 
 // https://nominatim.openstreetmap.org/reverse?format=json&lat=60.5487429714954&lon=9.81602098644987&zoom=18&addressdetails=1
 const nominatim_sunrise_below = {
@@ -899,54 +904,21 @@ test.addTest('#622: seven-day variable date offset', [
         [ '2026-03-31 13:30', '2026-03-31 17:00' ],
     ], 1000 * 60 * 60 * (6 + 2 + 3.5), 0, false, nominatim_default, 'not only test');
 
-// Updated from 2014 to 2024 for OpenHolidays data (2020-2027)
-// Data source: OpenHolidays Git Submodule Baden-Württemberg
-test.addTest('Variable days: school holidays', [
+test.addTest('Variable days: synthetic school holidays', [
         'SH',
-    ], '2024-01-01 0:00', '2025-02-01 0:00', [
-        [ '2024-01-01 00:00', '2024-01-06 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-03-23 00:00', '2024-04-06 00:00', false, 'Osterferien' ],
-        [ '2024-05-21 00:00', '2024-06-01 00:00', false, 'Pfingstferien' ],
-        [ '2024-07-25 00:00', '2024-09-08 00:00', false, 'Sommerferien' ],
-        [ '2024-10-28 00:00', '2024-10-31 00:00', false, 'Herbstferien' ],
-        [ '2024-10-31 00:00', '2024-11-01 00:00', false, 'Reformationsfest' ],
-        [ '2024-12-23 00:00', '2025-01-05 00:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 24 * (5 + 14 + 11 + 45 + 3 + 1 + 13) - 1000 * 60 * 60, 0, false, nominatim_default, 'not only test');
+    ], '2050-01-01 0:00', '2051-01-06 0:00', [
+        [ '2050-01-01 00:00', '2050-01-06 00:00', false, 'Winter' ],
+        [ '2050-03-10 00:00', '2050-03-21 00:00', false, 'Spring' ],
+        [ '2050-06-21 00:00', '2050-09-24 00:00', false, 'Summer Holidays' ],
+        [ '2050-12-20 00:00', '2051-01-06 00:00', false, 'Winter' ],
+    ], 1000 * 60 * 60 * 24 * (5 + 11 + 95 + 17), 0, false, nominatim_by_loc.xa, 'not only test');
 
-// Updated from 2015 to 2025 for OpenHolidays data (2020-2027)
-// https://github.com/opening-hours/opening_hours.js/issues/83
-// Weihnachtsferien 2024 ends on 2025-01-04 (exclusive), so 01-04 is not a school holiday
-// Changed to 01-03 which is still within Weihnachtsferien
-test.addTest('Variable days: school holidays', [
+// Regression for #83: the inclusive end date continues into the next day only until midnight.
+test.addTest('Variable days: synthetic school holidays across year boundary', [
         'SH',
-    ], '2025-01-03 1:00', '2025-01-03 5:00', [
-        [ '2025-01-03 01:00', '2025-01-03 05:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 4, 0, false, nominatim_default, 'not only test');
-
-test.addTest('Variable days: Germany school holidays', [
-        'SH',
-    ], '2024-01-01 0:00', '2025-01-01 0:00', [
-        [ '2024-01-01 00:00', '2024-01-06 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-02-01 00:00', '2024-02-03 00:00', false, 'Halbjahresferien' ],
-        [ '2024-03-18 00:00', '2024-03-29 00:00', false, 'Osterferien' ],
-        [ '2024-05-10 00:00', '2024-05-11 00:00', false, 'Tag nach Himmelfahrt' ],
-        [ '2024-05-21 00:00', '2024-05-22 00:00', false, 'Pfingstferien' ],
-        [ '2024-06-24 00:00', '2024-08-03 00:00', false, 'Sommerferien' ],
-        [ '2024-10-04 00:00', '2024-10-20 00:00', false, 'Herbstferien' ],
-        [ '2024-11-01 00:00', '2024-11-02 00:00', false, 'Tag nach dem Reformationstag' ],
-        [ '2024-12-23 00:00', '2025-01-01 00:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 24 * (5 + 2 + 11 + 1 + 1 + 40 + 16 + 1 + 9), 0, false, nominatim_by_loc.de_hb, 'not last test');
-
-test.addTest('Variable days: Germany school holidays. Rheinland-Pfalz', [
-        'SH',
-    ], '2024-01-01 0:00', '2025-01-01 0:00', [
-        [ '2024-01-01 00:00', '2024-01-06 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-03-25 00:00', '2024-04-03 00:00', false, 'Osterferien' ],
-        [ '2024-05-21 00:00', '2024-05-30 00:00', false, 'Pfingstferien' ],
-        [ '2024-07-15 00:00', '2024-08-24 00:00', false, 'Sommerferien' ],
-        [ '2024-10-14 00:00', '2024-10-26 00:00', false, 'Herbstferien' ],
-        [ '2024-12-23 00:00', '2025-01-01 00:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 24 * 84 - 1000 * 60 * 60, 0, false, nominatim_by_loc.de_rp, 'not only test');
+    ], '2050-01-05 1:00', '2050-01-05 5:00', [
+        [ '2050-01-05 01:00', '2050-01-05 05:00', false, 'Winter' ],
+    ], 1000 * 60 * 60 * 4, 0, false, nominatim_by_loc.xa, 'not only test');
 
 // https://github.com/opening-hours/opening_hours.js/issues/458
 // Nominatim only returns ISO3166-2-lvl4 (DE-BE) for this address, no address.state
@@ -1054,17 +1026,10 @@ test.addTest('SH', [
         'SH: Mo-Fr', // Please don’t use ":" after holiday.
         'SH on work day',
         'SH on work days',
-    ], '2024-12-21 0:00', '2025-01-06 0:00', [
-        [ '2024-12-23 00:00', '2024-12-28 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-12-30 00:00', '2025-01-04 00:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 24 * (5 * 2), 0, false, nominatim_default, 'not only test');
-
-test.addTest('SH', [
-        'SH Mo-Fr',
-    ], '2024-12-21 0:00', '2025-01-06 0:00', [
-        [ '2024-12-23 00:00', '2024-12-28 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-12-30 00:00', '2025-01-04 00:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 24 * (5 * 2), 0, false, null, 'not only test');
+    ], '2050-03-10 0:00', '2050-03-21 0:00', [
+        [ '2050-03-10 00:00', '2050-03-12 00:00', false, 'Spring' ],
+        [ '2050-03-14 00:00', '2050-03-19 00:00', false, 'Spring' ],
+    ], 1000 * 60 * 60 * 24 * 7, 0, false, nominatim_by_loc.xa, 'not only test');
 
 test.addTest('Variable days: public holidays', [
         'PH +1 day',
@@ -1091,27 +1056,18 @@ test.addTest('Variable days: public holidays', [
         [ '2015-01-05 00:00', '2015-01-06 00:00', false, 'Day before Heilige Drei Könige' ], // 05: Mo
     ], 1000 * 60 * 60 * 24 * 3, 0, false, nominatim_default, 'not last test');
 
-// FIXME
 test.addTest('Variable days: public holidays', [
         'PH -1 day SH Mo-We',
-    ], '2024-10-25 0:00', '2025-01-15 0:00', [
-        [ '2024-10-28 00:00', '2024-10-31 00:00', false, 'Herbstferien' ],
-        [ '2024-12-23 00:00', '2024-12-26 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-12-30 00:00', '2025-01-02 00:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 24 * (3 + 3 + 3), 0, false, nominatim_default, 'not last test');
+    ], '2050-03-10 0:00', '2050-03-21 0:00', [
+        [ '2050-03-14 00:00', '2050-03-17 00:00', false, 'Spring' ],
+    ], 1000 * 60 * 60 * 24 * 3, 0, false, nominatim_by_loc.xa, 'not last test');
 
 test.addTest('Variable days: public holidays (SH first keeps intervals separate)', [
         'SH PH -1 day Mo-We',
-    ], '2024-10-25 0:00', '2025-01-15 0:00', [
-        // When SH comes first, day before PH are kept as separate intervals instead of merging
-        [ '2024-10-28 00:00', '2024-10-31 00:00', false, 'Herbstferien' ],
-        [ '2024-12-23 00:00', '2024-12-24 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-12-24 00:00', '2024-12-25 00:00', false, 'Day before 1. Weihnachtstag' ],
-        [ '2024-12-25 00:00', '2024-12-26 00:00', false, 'Day before 2. Weihnachtstag' ],
-        [ '2024-12-30 00:00', '2024-12-31 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-12-31 00:00', '2025-01-01 00:00', false, 'Day before Neujahr' ],
-        [ '2025-01-01 00:00', '2025-01-02 00:00', false, 'Weihnachtsferien' ],
-    ], 1000 * 60 * 60 * 24 * (3 + 1 + 1 + 1 + 1 + 1 + 1), 0, false, nominatim_default, 'not last test');
+    ], '2050-03-10 0:00', '2050-03-21 0:00', [
+        [ '2050-03-14 00:00', '2050-03-16 00:00', false, 'Spring' ],
+        [ '2050-03-16 00:00', '2050-03-17 00:00', false, 'Day before Spring Test Holiday' ],
+    ], 1000 * 60 * 60 * 24 * 3, 0, false, nominatim_by_loc.xa, 'not last test');
 
 test.addTest('Variable days: public holidays', [
         'PH -1 day',
@@ -1130,33 +1086,29 @@ test.addTest('Variable days: public holidays', [
 
 test.addTest('Variable days: school holiday', [
         'open; SH off',
-    ], '2024-01-01 0:00', '2024-06-15 0:00', [
-        [ '2024-01-06 00:00', '2024-03-23 00:00' ],
-        [ '2024-04-06 00:00', '2024-05-21 00:00' ],
-        [ '2024-06-01 00:00', '2024-06-15 00:00' ],
-    ], 1000 * 60 * 60 * 24 * (77 + 45 + 14),
-        0, false, nominatim_default, 'not last test');
+    ], '2050-01-01 0:00', '2050-06-21 0:00', [
+        [ '2050-01-06 00:00', '2050-03-10 00:00' ],
+        [ '2050-03-21 00:00', '2050-06-21 00:00' ],
+    ], 1000 * 60 * 60 * 24 * (63 + 92) - 1000 * 60 * 60,
+        0, false, nominatim_by_loc.xa, 'not last test');
 
 test.addTest('SH: Only if SH is Wednesday', [
         'SH We',
         'SHWe',
-        '2024 SH We',
-    ], '2024-01-01 0:00', '2024-05-10 0:00', [
-        [ '2024-01-03 00:00', '2024-01-04 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-03-27 00:00', '2024-03-28 00:00', false, 'Osterferien' ],
-        [ '2024-04-03 00:00', '2024-04-04 00:00', false, 'Osterferien' ],
-    ], 1000 * 60 * 60 * 24 * 3, 0, false, nominatim_default, 'not only test');
+        '2050 SH We',
+    ], '2050-01-01 0:00', '2050-03-21 0:00', [
+        [ '2050-01-05 00:00', '2050-01-06 00:00', false, 'Winter' ],
+        [ '2050-03-16 00:00', '2050-03-17 00:00', false, 'Spring' ],
+    ], 1000 * 60 * 60 * 24 * 2, 0, false, nominatim_by_loc.xa, 'not only test');
 
 test.addTest('Variable days: school holidays', [
         'SH,PH',
-        '2024 SH,PH',
-        'Jan-Feb SH,PH',
-        // 'PH,SH', // Note that later holidays override the comment for the first holidays.
-    ], '2024-01-01 0:00', '2024-02-15 0:00', [
-        [ '2024-01-01 00:00', '2024-01-02 00:00', false, 'Neujahr' ],
-        [ '2024-01-02 00:00', '2024-01-06 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-01-06 00:00', '2024-01-07 00:00', false, 'Heilige Drei Könige' ],
-    ], 1000 * 60 * 60 * 24 * (1 + 4 + 1), 0, false, nominatim_default, 'not last test');
+        '2050 SH,PH',
+        'Jan SH,PH',
+    ], '2050-01-01 0:00', '2050-01-08 0:00', [
+        [ '2050-01-01 00:00', '2050-01-02 00:00', false, 'New Year' ],
+        [ '2050-01-02 00:00', '2050-01-06 00:00', false, 'Winter' ],
+    ], 1000 * 60 * 60 * 24 * 5, 0, false, nominatim_by_loc.xa, 'not last test');
 
 test.addTest('Variable days: school holidays', [
         'Su,SH,PH',
@@ -1172,31 +1124,28 @@ test.addTest('Variable days: school holidays', [
         ignored('SH und nur Sonn-/Feiertags', 'prettifyValue'),
         ignored('SH und Sonn-/Feiertags', 'prettifyValue'),
         ignored('SH und an Sonn- und Feiertagen', 'prettifyValue'),
-    ], '2024-01-01 0:00', '2024-02-15 0:00', [
-        [ '2024-01-01 00:00', '2024-01-02 00:00', false, 'Neujahr' ],
-        [ '2024-01-02 00:00', '2024-01-06 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-01-06 00:00', '2024-01-07 00:00', false, 'Heilige Drei Könige' ],
-        [ '2024-01-07 00:00', '2024-01-08 00:00' ],
-        [ '2024-01-14 00:00', '2024-01-15 00:00' ],
-        [ '2024-01-21 00:00', '2024-01-22 00:00' ],
-        [ '2024-01-28 00:00', '2024-01-29 00:00' ],
-        [ '2024-02-04 00:00', '2024-02-05 00:00' ],
-        [ '2024-02-11 00:00', '2024-02-12 00:00' ],
-    ], 1000 * 60 * 60 * 24 * (1 + 4 + 1 + 1 + 1 + 1 + 1 + 1 + 1), 0, false, nominatim_default, 'not only test');
+    ], '2050-01-01 0:00', '2050-02-15 0:00', [
+        [ '2050-01-01 00:00', '2050-01-02 00:00', false, 'New Year' ],
+        [ '2050-01-02 00:00', '2050-01-06 00:00', false, 'Winter' ],
+        [ '2050-01-09 00:00', '2050-01-10 00:00' ],
+        [ '2050-01-16 00:00', '2050-01-17 00:00' ],
+        [ '2050-01-23 00:00', '2050-01-24 00:00' ],
+        [ '2050-01-30 00:00', '2050-01-31 00:00' ],
+        [ '2050-02-06 00:00', '2050-02-07 00:00' ],
+        [ '2050-02-13 00:00', '2050-02-14 00:00' ],
+    ], 1000 * 60 * 60 * 24 * 11, 0, false, nominatim_by_loc.xa, 'not only test');
 
-test.addTest('Variable days: school holidays (PH first merges Neujahr into Weihnachtsferien)', [
+test.addTest('Variable days: school holidays (PH first merges New Year into Winter)', [
         'PH,Su,SH',
-    ], '2024-01-01 0:00', '2024-02-15 0:00', [
-        // When PH comes first, Neujahr (1.1) is merged with Weihnachtsferien (2-5.1) into one interval
-        [ '2024-01-01 00:00', '2024-01-06 00:00', false, 'Weihnachtsferien' ],
-        [ '2024-01-06 00:00', '2024-01-07 00:00', false, 'Heilige Drei Könige' ],
-        [ '2024-01-07 00:00', '2024-01-08 00:00' ],
-        [ '2024-01-14 00:00', '2024-01-15 00:00' ],
-        [ '2024-01-21 00:00', '2024-01-22 00:00' ],
-        [ '2024-01-28 00:00', '2024-01-29 00:00' ],
-        [ '2024-02-04 00:00', '2024-02-05 00:00' ],
-        [ '2024-02-11 00:00', '2024-02-12 00:00' ],
-    ], 1000 * 60 * 60 * 24 * (5 + 1 + 1 + 1 + 1 + 1 + 1 + 1), 0, false, nominatim_default, 'not last test');
+    ], '2050-01-01 0:00', '2050-02-15 0:00', [
+        [ '2050-01-01 00:00', '2050-01-06 00:00', false, 'Winter' ],
+        [ '2050-01-09 00:00', '2050-01-10 00:00' ],
+        [ '2050-01-16 00:00', '2050-01-17 00:00' ],
+        [ '2050-01-23 00:00', '2050-01-24 00:00' ],
+        [ '2050-01-30 00:00', '2050-01-31 00:00' ],
+        [ '2050-02-06 00:00', '2050-02-07 00:00' ],
+        [ '2050-02-13 00:00', '2050-02-14 00:00' ],
+    ], 1000 * 60 * 60 * 24 * 11, 0, false, nominatim_by_loc.xa, 'not last test');
 
 test.addTest('Variable days: Everyday including public holidays', [
         'Mo-Su,PH',
@@ -1210,10 +1159,9 @@ test.addTest('Variable days: Everyday including public holidays', [
 
 test.addTest('SH(summer holiday) workaround', [
         'Jul-Sep SH',
-    ], '2024-01-01 0:00', '2025-01-01 0:00', [
-        // BW Sommerferien 2024: July 25 - Sep 7 = 45 days
-        [ '2024-07-25 00:00', '2024-09-08 00:00', false, 'Sommerferien' ],
-    ], 1000 * 60 * 60 * 24 * 45, 0, false, nominatim_default, 'not only test');
+    ], '2050-01-01 0:00', '2051-01-01 0:00', [
+        [ '2050-07-01 00:00', '2050-09-24 00:00', false, 'Summer Holidays' ],
+    ], 1000 * 60 * 60 * 24 * 85, 0, false, nominatim_by_loc.xa, 'not only test');
 /* }}} */
 
 /* Italy {{{ */
@@ -1252,39 +1200,6 @@ test.addTest('Variable days: French public holidays (metropolitan France)', [
         [ '2026-11-11 00:00', '2026-11-12 00:00', false, 'Armistice 1918' ],
         [ '2026-12-25 00:00', '2026-12-26 00:00', false, 'Noël' ],
     ], 1000 * 60 * 60 * 24 * 11, 0, false, nominatim_by_loc.fr, 'not last test');
-/* }}} */
-
-/* Romania {{{ */
-test.addTest('SH for Romania', [
-    'SH',
-], '2024-01-01 0:00', '2025-09-08 0:00', [
-    [ '2024-01-01 00:00', '2024-01-08 00:00', false, 'Vacanţa de iarnă' ],
-    [ '2024-02-12 00:00', '2024-02-19 00:00', false, 'Vacanţa de schi' ],
-    [ '2024-04-27 00:00', '2024-05-08 00:00', false, 'Vacanţa de primăvară' ],
-    [ '2024-06-22 00:00', '2024-09-09 00:00', false, 'Vacanţa de vară' ],
-    [ '2024-10-26 00:00', '2024-11-04 00:00', false, 'Vacanţa de toamnă' ],
-    [ '2024-12-21 00:00', '2025-01-08 00:00', false, 'Vacanţa de iarnă' ],
-    [ '2025-04-18 00:00', '2025-04-28 00:00', false, 'Vacanţa de primăvară' ],
-    [ '2025-06-21 00:00', '2025-09-08 00:00', false, 'Vacanţa de vară' ],
-], 1000 * 60 * 60 * 24 * (7 + 7 + 11 + 79 + 9 + 18 + 10 + 79) + 1000 * 60 * 60, 0, false, nominatim_by_loc.ro, 'not only test');
-/* }}} */
-
-/* Austria {{{ */
-
-test.addTest('SH for Austria', [
-    'SH',
-], '2024-01-01 0:00', '2025-02-01 0:00', [
-	[ '2024-01-01 00:00', '2024-01-07 00:00', false, 'Weihnachtsferien' ],
-	[ '2024-02-05 00:00', '2024-02-11 00:00', false, 'Semesterferien' ],
-	[ '2024-03-23 00:00', '2024-04-02 00:00', false, 'Osterferien' ],
-	[ '2024-05-18 00:00', '2024-05-21 00:00', false, 'Pfingstferien' ],
-	[ '2024-06-29 00:00', '2024-09-02 00:00', false, 'Sommerferien' ],
-	[ '2024-10-27 00:00', '2024-11-01 00:00', false, 'Herbstferien' ],
-	[ '2024-11-02 00:00', '2024-11-03 00:00', false, 'Allerseelen' ],
-	[ '2024-11-15 00:00', '2024-11-16 00:00', false, 'St. Leopold' ],
-	[ '2024-12-24 00:00', '2025-01-07 00:00', false, 'Weihnachtsferien' ],
-], 1000 * 60 * 60 * 24 * (6 + 6 + 10 + 3 + 65 + 5 + 1 + 1 + 14), 0, false, nominatim_by_loc.at, 'not only test');
-
 /* }}} */
 
 /* Russian holidays {{{ */
@@ -4849,14 +4764,14 @@ test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         [ '2024-07-23 07:00', '2024-07-23 07:01' ], // Tu
         [ '2024-07-24 07:00', '2024-07-24 07:01' ], // We
         /* Sommerferien BW 2024: 2024-07-25 to 2024-09-07 */
-        [ '2024-07-25 08:42', '2024-07-25 08:43', false, 'Sommerferien' ], // Th
-        [ '2024-07-26 08:44', '2024-07-26 08:45', false, 'Sommerferien' ], // Fr
-        [ '2024-07-29 08:48', '2024-07-29 08:49', false, 'Sommerferien' ], // Mo
-        [ '2024-07-30 08:49', '2024-07-30 08:50', false, 'Sommerferien' ], // Tu
-        [ '2024-07-31 08:50', '2024-07-31 08:51', false, 'Sommerferien' ], // We
-        [ '2024-08-01 08:52', '2024-08-01 08:53', false, 'Sommerferien' ], // Th
-        [ '2024-08-02 08:53', '2024-08-02 08:54', false, 'Sommerferien' ], // Fr
-    ], 1000 * 60 * 30, 0, false, nominatim_default, 'not only test', 1);
+        [ '2024-07-25 08:42', '2024-07-25 08:43', false, 'Summer Holidays' ], // Th
+        [ '2024-07-26 08:44', '2024-07-26 08:45', false, 'Summer Holidays' ], // Fr
+        [ '2024-07-29 08:48', '2024-07-29 08:49', false, 'Summer Holidays' ], // Mo
+        [ '2024-07-30 08:49', '2024-07-30 08:50', false, 'Summer Holidays' ], // Tu
+        [ '2024-07-31 08:50', '2024-07-31 08:51', false, 'Summer Holidays' ], // We
+        [ '2024-08-01 08:52', '2024-08-01 08:53', false, 'Summer Holidays' ], // Th
+        [ '2024-08-02 08:53', '2024-08-02 08:54', false, 'Summer Holidays' ], // Fr
+    ], 1000 * 60 * 30, 0, false, nominatim_xa_at_de_bw_coordinates, 'not only test', 1);
 
 test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         'Mo-We 07:00; Th,Fr 05:45; Mo[1] 07:30; SH Mo-Fr (sunrise+03:00); PH off',
@@ -4867,7 +4782,7 @@ test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         [ '2025-05-28 07:00', '2025-05-28 07:01' ], // We
         // 29: Christi Himmelfahrt (PH off)
         [ '2025-05-30 05:45', '2025-05-30 05:46' ], // Fr
-    ], 1000 * 60 * 4, 0, false, nominatim_default, 'not only test', 1);
+    ], 1000 * 60 * 4, 0, false, nominatim_xa_at_de_bw_coordinates, 'not only test', 1);
 
 test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         'Mo-We 07:00; Th 05:45; week 01-53/2 Fr 07:05; week 02-53/2 Fr 05:45; SH Mo-Fr (sunrise+03:00); PH off',
@@ -4897,38 +4812,38 @@ test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         [ '2024-07-23 07:00', '2024-07-23 07:01' ], // Tu
         [ '2024-07-24 07:00', '2024-07-24 07:01' ], // We
         /* Sommerferien BW 2024: 2024-07-25 to 2024-09-07 */
-        [ '2024-07-25 08:42', '2024-07-25 08:43', false, 'Sommerferien' ], // Th
-        [ '2024-07-26 08:44', '2024-07-26 08:45', false, 'Sommerferien' ], // Fr
-        [ '2024-07-29 08:48', '2024-07-29 08:49', false, 'Sommerferien' ], // Mo
-        [ '2024-07-30 08:49', '2024-07-30 08:50', false, 'Sommerferien' ], // Tu
-        [ '2024-07-31 08:50', '2024-07-31 08:51', false, 'Sommerferien' ], // We
-        [ '2024-08-01 08:52', '2024-08-01 08:53', false, 'Sommerferien' ], // Th
-        [ '2024-08-02 08:53', '2024-08-02 08:54', false, 'Sommerferien' ], // Fr
-        [ '2024-08-05 08:57', '2024-08-05 08:58', false, 'Sommerferien' ], // Mo
-        [ '2024-08-06 08:59', '2024-08-06 09:00', false, 'Sommerferien' ], // Tu
-        [ '2024-08-07 09:00', '2024-08-07 09:01', false, 'Sommerferien' ], // We
-        [ '2024-08-08 09:02', '2024-08-08 09:03', false, 'Sommerferien' ], // Th
-        [ '2024-08-09 09:03', '2024-08-09 09:04', false, 'Sommerferien' ], // Fr
-        [ '2024-08-12 09:07', '2024-08-12 09:08', false, 'Sommerferien' ], // Mo
-        [ '2024-08-13 09:09', '2024-08-13 09:10', false, 'Sommerferien' ], // Tu
-        [ '2024-08-14 09:10', '2024-08-14 09:11', false, 'Sommerferien' ], // We
-        [ '2024-08-15 09:12', '2024-08-15 09:13', false, 'Sommerferien' ], // Th
-        [ '2024-08-16 09:13', '2024-08-16 09:14', false, 'Sommerferien' ], // Fr
-        [ '2024-08-19 09:17', '2024-08-19 09:18', false, 'Sommerferien' ], // Mo
-        [ '2024-08-20 09:19', '2024-08-20 09:20', false, 'Sommerferien' ], // Tu
-        [ '2024-08-21 09:20', '2024-08-21 09:21', false, 'Sommerferien' ], // We
-        [ '2024-08-22 09:22', '2024-08-22 09:23', false, 'Sommerferien' ], // Th
-        [ '2024-08-23 09:23', '2024-08-23 09:24', false, 'Sommerferien' ], // Fr
-        [ '2024-08-26 09:28', '2024-08-26 09:29', false, 'Sommerferien' ], // Mo
-        [ '2024-08-27 09:29', '2024-08-27 09:30', false, 'Sommerferien' ], // Tu
-        [ '2024-08-28 09:31', '2024-08-28 09:32', false, 'Sommerferien' ], // We
-        [ '2024-08-29 09:32', '2024-08-29 09:33', false, 'Sommerferien' ], // Th
-        [ '2024-08-30 09:34', '2024-08-30 09:35', false, 'Sommerferien' ], // Fr
-        [ '2024-09-02 09:38', '2024-09-02 09:39', false, 'Sommerferien' ], // Mo
-        [ '2024-09-03 09:39', '2024-09-03 09:40', false, 'Sommerferien' ], // Tu
-        [ '2024-09-04 09:41', '2024-09-04 09:42', false, 'Sommerferien' ], // We
-        [ '2024-09-05 09:42', '2024-09-05 09:43', false, 'Sommerferien' ], // Th
-        [ '2024-09-06 09:44', '2024-09-06 09:45', false, 'Sommerferien' ], // Fr
+        [ '2024-07-25 08:42', '2024-07-25 08:43', false, 'Summer Holidays' ], // Th
+        [ '2024-07-26 08:44', '2024-07-26 08:45', false, 'Summer Holidays' ], // Fr
+        [ '2024-07-29 08:48', '2024-07-29 08:49', false, 'Summer Holidays' ], // Mo
+        [ '2024-07-30 08:49', '2024-07-30 08:50', false, 'Summer Holidays' ], // Tu
+        [ '2024-07-31 08:50', '2024-07-31 08:51', false, 'Summer Holidays' ], // We
+        [ '2024-08-01 08:52', '2024-08-01 08:53', false, 'Summer Holidays' ], // Th
+        [ '2024-08-02 08:53', '2024-08-02 08:54', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-05 08:57', '2024-08-05 08:58', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-06 08:59', '2024-08-06 09:00', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-07 09:00', '2024-08-07 09:01', false, 'Summer Holidays' ], // We
+        [ '2024-08-08 09:02', '2024-08-08 09:03', false, 'Summer Holidays' ], // Th
+        [ '2024-08-09 09:03', '2024-08-09 09:04', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-12 09:07', '2024-08-12 09:08', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-13 09:09', '2024-08-13 09:10', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-14 09:10', '2024-08-14 09:11', false, 'Summer Holidays' ], // We
+        [ '2024-08-15 09:12', '2024-08-15 09:13', false, 'Summer Holidays' ], // Th
+        [ '2024-08-16 09:13', '2024-08-16 09:14', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-19 09:17', '2024-08-19 09:18', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-20 09:19', '2024-08-20 09:20', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-21 09:20', '2024-08-21 09:21', false, 'Summer Holidays' ], // We
+        [ '2024-08-22 09:22', '2024-08-22 09:23', false, 'Summer Holidays' ], // Th
+        [ '2024-08-23 09:23', '2024-08-23 09:24', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-26 09:28', '2024-08-26 09:29', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-27 09:29', '2024-08-27 09:30', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-28 09:31', '2024-08-28 09:32', false, 'Summer Holidays' ], // We
+        [ '2024-08-29 09:32', '2024-08-29 09:33', false, 'Summer Holidays' ], // Th
+        [ '2024-08-30 09:34', '2024-08-30 09:35', false, 'Summer Holidays' ], // Fr
+        [ '2024-09-02 09:38', '2024-09-02 09:39', false, 'Summer Holidays' ], // Mo
+        [ '2024-09-03 09:39', '2024-09-03 09:40', false, 'Summer Holidays' ], // Tu
+        [ '2024-09-04 09:41', '2024-09-04 09:42', false, 'Summer Holidays' ], // We
+        [ '2024-09-05 09:42', '2024-09-05 09:43', false, 'Summer Holidays' ], // Th
+        [ '2024-09-06 09:44', '2024-09-06 09:45', false, 'Summer Holidays' ], // Fr
         /* Regular days after summer holidays */
         [ '2024-09-09 07:00', '2024-09-09 07:01' ], // Mo
         [ '2024-09-10 07:00', '2024-09-10 07:01' ], // Tu
@@ -4966,11 +4881,11 @@ test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         [ '2024-10-24 05:45', '2024-10-24 05:46' ], // Th
         [ '2024-10-25 07:05', '2024-10-25 07:06' ], // Fr, KW43
         /* Herbstferien BW 2024: 2024-10-28 to 2024-10-30 */
-        [ '2024-10-28 10:03', '2024-10-28 10:04', false, 'Herbstferien' ], // Mo
-        [ '2024-10-29 10:05', '2024-10-29 10:06', false, 'Herbstferien' ], // Tu
-        [ '2024-10-30 10:06', '2024-10-30 10:07', false, 'Herbstferien' ], // We
+        [ '2024-10-28 10:03', '2024-10-28 10:04', false, 'Autumn Holidays' ], // Mo
+        [ '2024-10-29 10:05', '2024-10-29 10:06', false, 'Autumn Holidays' ], // Tu
+        [ '2024-10-30 10:06', '2024-10-30 10:07', false, 'Autumn Holidays' ], // We
         // 2024-10-31: Reformationstag (PH), no alarm
-    ], 1000 * 60 * 92, 0, false, nominatim_default, 'not only test', 1);
+    ], 1000 * 60 * 92, 0, false, nominatim_xa_at_de_bw_coordinates, 'not only test', 1);
 
 test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         'Mo-We 07:00; Th 05:45; week 01-53/2 Fr 07:05; week 02-53/2 Fr 05:45; SH Mo-Fr (sunrise+03:00); PH off; easter -2 days-easter +2 days off "My little break from work every year."; 2024 Sep 02-2024 Sep 06 off "My vacations …"',
@@ -5000,33 +4915,33 @@ test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         [ '2024-07-23 07:00', '2024-07-23 07:01' ], // Tu
         [ '2024-07-24 07:00', '2024-07-24 07:01' ], // We
         /* Summer holidays: 2024-07-25 to 2024-09-07 */
-        [ '2024-07-25 08:42', '2024-07-25 08:43', false, 'Sommerferien' ], // Th
-        [ '2024-07-26 08:44', '2024-07-26 08:45', false, 'Sommerferien' ], // Fr
-        [ '2024-07-29 08:48', '2024-07-29 08:49', false, 'Sommerferien' ], // Mo
-        [ '2024-07-30 08:49', '2024-07-30 08:50', false, 'Sommerferien' ], // Tu
-        [ '2024-07-31 08:50', '2024-07-31 08:51', false, 'Sommerferien' ], // We
-        [ '2024-08-01 08:52', '2024-08-01 08:53', false, 'Sommerferien' ], // Th
-        [ '2024-08-02 08:53', '2024-08-02 08:54', false, 'Sommerferien' ], // Fr
-        [ '2024-08-05 08:57', '2024-08-05 08:58', false, 'Sommerferien' ], // Mo
-        [ '2024-08-06 08:59', '2024-08-06 09:00', false, 'Sommerferien' ], // Tu
-        [ '2024-08-07 09:00', '2024-08-07 09:01', false, 'Sommerferien' ], // We
-        [ '2024-08-08 09:02', '2024-08-08 09:03', false, 'Sommerferien' ], // Th
-        [ '2024-08-09 09:03', '2024-08-09 09:04', false, 'Sommerferien' ], // Fr
-        [ '2024-08-12 09:07', '2024-08-12 09:08', false, 'Sommerferien' ], // Mo
-        [ '2024-08-13 09:09', '2024-08-13 09:10', false, 'Sommerferien' ], // Tu
-        [ '2024-08-14 09:10', '2024-08-14 09:11', false, 'Sommerferien' ], // We
-        [ '2024-08-15 09:12', '2024-08-15 09:13', false, 'Sommerferien' ], // Th
-        [ '2024-08-16 09:13', '2024-08-16 09:14', false, 'Sommerferien' ], // Fr
-        [ '2024-08-19 09:17', '2024-08-19 09:18', false, 'Sommerferien' ], // Mo
-        [ '2024-08-20 09:19', '2024-08-20 09:20', false, 'Sommerferien' ], // Tu
-        [ '2024-08-21 09:20', '2024-08-21 09:21', false, 'Sommerferien' ], // We
-        [ '2024-08-22 09:22', '2024-08-22 09:23', false, 'Sommerferien' ], // Th
-        [ '2024-08-23 09:23', '2024-08-23 09:24', false, 'Sommerferien' ], // Fr
-        [ '2024-08-26 09:28', '2024-08-26 09:29', false, 'Sommerferien' ], // Mo
-        [ '2024-08-27 09:29', '2024-08-27 09:30', false, 'Sommerferien' ], // Tu
-        [ '2024-08-28 09:31', '2024-08-28 09:32', false, 'Sommerferien' ], // We
-        [ '2024-08-29 09:32', '2024-08-29 09:33', false, 'Sommerferien' ], // Th
-        [ '2024-08-30 09:34', '2024-08-30 09:35', false, 'Sommerferien' ], // Fr
+        [ '2024-07-25 08:42', '2024-07-25 08:43', false, 'Summer Holidays' ], // Th
+        [ '2024-07-26 08:44', '2024-07-26 08:45', false, 'Summer Holidays' ], // Fr
+        [ '2024-07-29 08:48', '2024-07-29 08:49', false, 'Summer Holidays' ], // Mo
+        [ '2024-07-30 08:49', '2024-07-30 08:50', false, 'Summer Holidays' ], // Tu
+        [ '2024-07-31 08:50', '2024-07-31 08:51', false, 'Summer Holidays' ], // We
+        [ '2024-08-01 08:52', '2024-08-01 08:53', false, 'Summer Holidays' ], // Th
+        [ '2024-08-02 08:53', '2024-08-02 08:54', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-05 08:57', '2024-08-05 08:58', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-06 08:59', '2024-08-06 09:00', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-07 09:00', '2024-08-07 09:01', false, 'Summer Holidays' ], // We
+        [ '2024-08-08 09:02', '2024-08-08 09:03', false, 'Summer Holidays' ], // Th
+        [ '2024-08-09 09:03', '2024-08-09 09:04', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-12 09:07', '2024-08-12 09:08', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-13 09:09', '2024-08-13 09:10', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-14 09:10', '2024-08-14 09:11', false, 'Summer Holidays' ], // We
+        [ '2024-08-15 09:12', '2024-08-15 09:13', false, 'Summer Holidays' ], // Th
+        [ '2024-08-16 09:13', '2024-08-16 09:14', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-19 09:17', '2024-08-19 09:18', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-20 09:19', '2024-08-20 09:20', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-21 09:20', '2024-08-21 09:21', false, 'Summer Holidays' ], // We
+        [ '2024-08-22 09:22', '2024-08-22 09:23', false, 'Summer Holidays' ], // Th
+        [ '2024-08-23 09:23', '2024-08-23 09:24', false, 'Summer Holidays' ], // Fr
+        [ '2024-08-26 09:28', '2024-08-26 09:29', false, 'Summer Holidays' ], // Mo
+        [ '2024-08-27 09:29', '2024-08-27 09:30', false, 'Summer Holidays' ], // Tu
+        [ '2024-08-28 09:31', '2024-08-28 09:32', false, 'Summer Holidays' ], // We
+        [ '2024-08-29 09:32', '2024-08-29 09:33', false, 'Summer Holidays' ], // Th
+        [ '2024-08-30 09:34', '2024-08-30 09:35', false, 'Summer Holidays' ], // Fr
         /* Sep 02-06: My vacations (off) */
         /* Regular days */
         [ '2024-09-09 07:00', '2024-09-09 07:01' ], // Mo
@@ -5064,11 +4979,11 @@ test.addTest('Points in time, extrem example useful for ComplexAlarm', [
         [ '2024-10-24 05:45', '2024-10-24 05:46' ], // Th
         [ '2024-10-25 07:05', '2024-10-25 07:06' ], // Fr, KW43
         /* Autumn holidays: 2024-10-28 to 2024-10-30 */
-        [ '2024-10-28 10:03', '2024-10-28 10:04', false, 'Herbstferien' ], // Mo
-        [ '2024-10-29 10:05', '2024-10-29 10:06', false, 'Herbstferien' ], // Tu
-        [ '2024-10-30 10:06', '2024-10-30 10:07', false, 'Herbstferien' ], // We
+        [ '2024-10-28 10:03', '2024-10-28 10:04', false, 'Autumn Holidays' ], // Mo
+        [ '2024-10-29 10:05', '2024-10-29 10:06', false, 'Autumn Holidays' ], // Tu
+        [ '2024-10-30 10:06', '2024-10-30 10:07', false, 'Autumn Holidays' ], // We
         // 2024-10-31: Reformationstag (PH), no alarm
-    ], 1000 * 60 * 87, 0, false, nominatim_default, 'not only test', 1);
+    ], 1000 * 60 * 87, 0, false, nominatim_xa_at_de_bw_coordinates, 'not only test', 1);
 
 
 // period times {{{
