@@ -27,3 +27,4 @@ README.html
 tmp_query*
 lockfile_*
 taginfo_sources.json
+scripts/__pycache__/

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: LGPL-3.0-only
 ## vim: foldmarker={{{,}}} foldlevel=0 foldmethod=marker spell:
 
-SHELL ?= /bin/bash -o nounset -o pipefail -o errexit
+SHELL := /bin/bash -o nounset -o pipefail -o errexit
 MAKEFLAGS += --no-builtin-rules
 .SUFFIXES:
 
@@ -25,6 +25,12 @@ TMP_QUERY ?= tmp_query.op
 OVERPASS_QUERY_KEY_FILTER_CMD ?= cat
 OVERPASS_QUERY_TIMEOUT ?= 4000
 # OVERPASS_QUERY_TIMEOUT ?= 1000
+## The public server asks for a user agent which names the application.
+OVERPASS_USER_AGENT ?= opening_hours.js-statistics (+https://github.com/opening-hours/opening_hours.js)
+## Only 429, 502, 503 and 504 are retried. The wait doubles after every try, starting with OVERPASS_RETRY_WAIT seconds.
+## The operators ask to wait at least 30 seconds after a 429.
+OVERPASS_QUERY_TRIES ?= 4
+OVERPASS_RETRY_WAIT ?= 30
 OVERPASS_QUERY_STOP_AFTER_TIME_HOUR ?= 11
 # OVERPASS_QUERY_STOP_AFTER_TIME_HOUR ?= -1
 ## Stop the make process gracefully after 14:00. Intended for cron which start at night.
@@ -32,8 +38,8 @@ OVERPASS_QUERY_USE_REGEX ?= 0
 # Using regular expressions for querying areas is still slow
 # https://github.com/drolbr/Overpass-API/issues/59#issuecomment-54013988
 # Benchmarks:
-# 7:54.68: make WGET_OPTIONS='' export♡ISO3166-2♡DE-SL♡2015-04-09T00:00:00.json -B OVERPASS_QUERY_USE_REGEX=1
-# 0:35.04: make WGET_OPTIONS='' export♡ISO3166-2♡DE-SL♡2015-04-09T00:00:00.json -B OVERPASS_QUERY_USE_REGEX=0
+# 7:54.68: make export♡ISO3166-2♡DE-SL♡2015-04-09T00:00:00.json -B OVERPASS_QUERY_USE_REGEX=1
+# 0:35.04: make export♡ISO3166-2♡DE-SL♡2015-04-09T00:00:00.json -B OVERPASS_QUERY_USE_REGEX=0
 # The query without regular expressions also returns more results …
 # Use the log feature of real_test.mjs for this.
 
@@ -45,7 +51,6 @@ DAYS_INCREMENT ?= 1
 HOURS_INCREMENT ?= 1
 ## }}}
 
-WGET_OPTIONS ?= --no-verbose
 MAKE_OPTIONS ?= --no-print-directory
 
 CHECK_LANG ?= 'en'
@@ -313,6 +318,12 @@ export.%.json:
 ## }}}
 
 ## OSM data from the overpass API {{{
+# The public server has a fair use policy: https://dev.overpass-api.de/overpass-doc/en/preface/commons.html
+# Users are expected to send at most about 10000 requests and download less than about 1 GB per day.
+# A full run over all regions downloads several hundred MB, so run it rarely, not several times a day.
+# Addresses which ignore 429 answers, send many requests or run several queries at once get banned
+# automatically for an unknown time. Connections are then refused (curl: "Connection refused").
+# Run one query at a time (no `make -j`) and use API_URL_OVERPASS for an own instance.
 # Before running large imports check the load of the overpass API:
 # * https://overpass-api.de/munin/localdomain/localhost.localdomain/load.html
 # * https://overpass-api.de/munin/localdomain/localhost.localdomain/osm_db_request_count.html
@@ -325,7 +336,7 @@ export♡ISO3166-2♡DE-SL.json:
 export♡name♡Erlangen.json:
 export♡name♡Leutershausen.json:
 
-## make WGET_OPTIONS='' export♡ISO3166-2♡DE-SL♡2015-04-09T00:00:00.json -B
+## make export♡ISO3166-2♡DE-SL♡2015-04-09T00:00:00.json -B
 
 # export♡name♡Leutershausen♡2015-04-09T00:00:00.json:
 ## Can be used to import data from a specific date.
@@ -343,17 +354,29 @@ export♡%.json: scripts/real_test.mjs $(OH_RELATED_TAGS)
 		if [ -z "$$timestamp" ]; then \
 			timestamp="$(shell date '+%F')T00:00:00"; \
 		fi; \
-		if grep --quiet "^$$timestamp" export♡*♡$$boundary_key♡$$boundary_value♡stats.csv 2>/dev/null; then \
+		stats_timestamp="$$($(NODEJS) -e 'console.log(new Date(process.argv[1]).toISOString().slice(0, 19))' "$$timestamp")"; \
+		queried_tags="$$(grep -v '^#' $(OH_RELATED_TAGS) | $(OVERPASS_QUERY_KEY_FILTER_CMD) || true) no_data_returned"; \
+		already_processed=0; \
+		for tag in $$queried_tags; do \
+			if grep --quiet "^$$stats_timestamp" "export♡$$tag♡$$boundary_key♡$$boundary_value♡stats.csv" 2>/dev/null; then \
+				already_processed=1; \
+			fi; \
+		done; \
+		if [ "$$already_processed" -eq "1" ]; then \
 			if [ "$(VERBOSE)" -eq "1" ]; then \
 				echo "Skipping. Timestamp ($$timestamp) already present in statistical data for $${boundary_key}=$${boundary_value}." 1>&2; \
 			fi; \
 		else \
+			output_file="$(shell echo "$@" | sed 's/\\//g' )"; \
+			output_tmp="$$output_file.$$$$.tmp"; \
+			query_file="$(TMP_QUERY).$$$$"; \
+			trap 'rm -f "$$query_file" "$$output_tmp"' EXIT; \
 			( \
 			echo -n "[date:\"$$timestamp\"]"; \
 			echo "[out:json][timeout:$(OVERPASS_QUERY_TIMEOUT)];"; \
 			echo "area[\"type\"=\"boundary\"][\"$$boundary_key\"=\"$$boundary_value\"];"; \
 			echo 'foreach('; \
-			for type in NODEJS way; do \
+			for type in node way; do \
 			if [ "$(OVERPASS_QUERY_USE_REGEX)" -eq "1" ]; then \
 				echo -n "    $$type(area)[~\"^("; \
 				(grep -v '^#' $(OH_RELATED_TAGS) | while read key; do \
@@ -366,14 +389,32 @@ export♡%.json: scripts/real_test.mjs $(OH_RELATED_TAGS)
 				done; \
 			fi; \
 				done; \
-			echo ");" ) > "$(TMP_QUERY)"; \
+			echo ");" ) > "$$query_file"; \
 			if [ "$(VERBOSE)" -eq "1" ]; then \
 				echo "Executing query:"; \
-				cat "$(TMP_QUERY)" | sed 's/^/    /;'; \
+				cat "$$query_file" | sed 's/^/    /;'; \
 			fi; \
-			time wget $(WGET_OPTIONS) --post-file="$(TMP_QUERY)" --output-document="$(shell echo "$@" | sed 's/\\//g' )" "$(API_URL_OVERPASS)/interpreter" 2>&1; \
-			if [ "$$?" != "0" ]; then exit 1; fi; \
-			$(NODEJS) "$<" $(REAL_TEST_OPTIONS) --map-bad-oh-values "$(shell echo "$@" | sed 's/\\//g' )"; \
+			rm -f "$$output_tmp"; \
+			attempt=1; \
+			retry_wait=$(OVERPASS_RETRY_WAIT); \
+			while :; do \
+				http_status="$$(curl --silent --show-error --user-agent "$(OVERPASS_USER_AGENT)" --data-binary "@$$query_file" --output "$$output_tmp" --write-out '%{http_code}' "$(API_URL_OVERPASS)/interpreter")" || http_status=000; \
+				if [ "$$http_status" = "200" ]; then \
+					break; \
+				fi; \
+				case "$$http_status" in 429|502|503|504) retry=1;; *) retry=0;; esac; \
+				if [ "$$retry" -eq "0" ] || [ "$$attempt" -ge "$(OVERPASS_QUERY_TRIES)" ]; then \
+					echo "Overpass API request failed with HTTP status $$http_status (try $$attempt)." >&2; \
+					exit 1; \
+				fi; \
+				echo "Overpass API answered with HTTP status $$http_status. Retrying in $$retry_wait s (try $$attempt of $(OVERPASS_QUERY_TRIES))." >&2; \
+				sleep "$$retry_wait"; \
+				retry_wait=$$((retry_wait * 2)); \
+				attempt=$$((attempt + 1)); \
+			done; \
+			echo "Downloaded $$(wc -c < "$$output_tmp") bytes in $$SECONDS s."; \
+			mv "$$output_tmp" "$$output_file"; \
+			$(NODEJS) "$<" $(REAL_TEST_OPTIONS) --map-bad-oh-values "$$output_file" || { rm -f "$$output_file"; exit 1; }; \
 			find . -name "export♡*♡$$boundary_key♡$$boundary_value♡stats.csv" | while read file; do \
 				sort --numeric-sort "$$file" > "$$file.tmp" && \
 				mv "$$file.tmp" "$$file"; \
@@ -423,7 +464,10 @@ osm-tag-data-overpass-kill-queries:
 
 ## generate statistics {{{
 
-## Cronjob is running on gauss: http://munin.openstreetmap.de/gauss/gauss-load.html
+# Generated CSV files are consumed by https://github.com/ypid/opening_hours-statistics.
+# Keep this workflow compatible with that project.
+
+## The cronjobs run on the server of https://openingh.openstreetmap.de/ (everest.openstreetmap.de as of 2026-12).
 # m h  dom mon dow   command
 # 12 22    * * *       cd oh-stats/ && make osm-tag-data-gen-stats-cron-overpass > cron.22.log 2>&1
 # 48 02    * * *       cd oh-stats/ && make osm-tag-data-gen-stats-cron-taginfo > cron.02.log 2>&1
@@ -455,9 +499,20 @@ osm-tag-data-gen-stats-cron-overpass:
 osm-tag-data-gen-stats: real_test.opening_hours.stats.csv osm-tag-data-update-check
 
 .PHONY: osm-tag-data-gen-stats-overpass-merge
-osm-tag-data-gen-stats-overpass-merge: merge_all_stats_into_country.py $(OH_RELATED_TAGS)
-	@grep -v '^#' $(OH_RELATED_TAGS) | while read key; do \
-		python3 "$<" --output-file "export♡$$key♡int_name♡Deutschland♡stats.csv" export♡$$key♡ISO3166-2♡DE-*♡stats.csv; \
+osm-tag-data-gen-stats-overpass-merge: scripts/merge_all_stats_into_country.py $(OH_RELATED_TAGS)
+	@shopt -s nullglob; \
+	expected_sources="$$(grep --count '^ISO3166-2♡DE-' $(STATS_FOR_BOUNDARIES))"; \
+	grep -v '^#' $(OH_RELATED_TAGS) | while read key; do \
+		files=(export♡$$key♡ISO3166-2♡DE-*♡stats.csv); \
+		if [ "$${#files[@]}" -eq "0" ]; then \
+			echo "Skipping $$key: no state statistics found." >&2; \
+			continue; \
+		fi; \
+		if [ "$${#files[@]}" -ne "$$expected_sources" ]; then \
+			echo "Skipping $$key: found $${#files[@]} of $$expected_sources state statistics." >&2; \
+			continue; \
+		fi; \
+		python3 "$<" --output-file "export♡$$key♡int_name♡Deutschland♡stats.csv" "$${files[@]}"; \
 	done
 
 .PHONY: osm-tag-data-gen-stats-overpass-daily
@@ -488,9 +543,9 @@ osm-tag-data-gen-stats-overpass-n-days-back: $(STATS_FOR_BOUNDARIES)
 			fi; \
 			if [ "$$location" == "int_name♡Deutschland" ]; then \
 				echo "Making multiple queries to overcome a timeout bug of the overpass API."; \
-				$(MAKE) $(MAKE_OPTIONS) "OVERPASS_QUERY_KEY_FILTER_CMD=grep --line-regexp \"opening_hours\"" "export♡$$location♡`date -d \"$(START_DATE) - $$day_back days\" '+%F'`T00:00:00.json"; \
+				$(MAKE) $(MAKE_OPTIONS) "OVERPASS_QUERY_KEY_FILTER_CMD=grep --line-regexp \"opening_hours\"" "REAL_TEST_OPTIONS=$(REAL_TEST_OPTIONS) --no-zero-fill" "export♡$$location♡`date -d \"$(START_DATE) - $$day_back days\" '+%F'`T00:00:00.json"; \
 				if [ "$$?" != "0" ]; then exit 1; fi; \
-				$(MAKE) $(MAKE_OPTIONS) "OVERPASS_QUERY_KEY_FILTER_CMD=grep --line-regexp --invert-match \"opening_hours\"" "export♡$$location♡`date -d \"$(START_DATE) - $$day_back days\" '+%F'`T00:00:00.json"; \
+				$(MAKE) $(MAKE_OPTIONS) "OVERPASS_QUERY_KEY_FILTER_CMD=grep --line-regexp --invert-match \"opening_hours\"" "REAL_TEST_OPTIONS=$(REAL_TEST_OPTIONS) --no-zero-fill" "export♡$$location♡`date -d \"$(START_DATE) - $$day_back days\" '+%F'`T00:00:00.json"; \
 				if [ "$$?" != "0" ]; then exit 1; fi; \
 			else \
 				$(MAKE) $(MAKE_OPTIONS) "export♡$$location♡`date -d \"$(START_DATE) - $$day_back days\" '+%F'`T00:00:00.json"; \

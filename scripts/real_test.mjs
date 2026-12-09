@@ -152,6 +152,7 @@ const cli = yargs(hideBin(process.argv))
     .option('ignore-manual-values', { alias: 'I', type: 'boolean' })
     .option('ignore-bad-oh-values', { alias: 'i', type: 'boolean' })
     .option('map-bad-oh-values', { alias: 'm', type: 'boolean' })
+    .option('zero-fill', { type: 'boolean', default: true })
     .describe('v', 'Verbose output, including all failed values')
     .describe('d', 'Debug output')
     .describe('p', 'Generate a CSV file containing a overview of the following week showing how many facilities will be open for each hour of the week.')
@@ -160,6 +161,8 @@ const cli = yargs(hideBin(process.argv))
         + ' The default is to not ignore any which will result in those values not being parsed as correct values.')
     .describe('m', 'Map values which would get ignored by the --ignore-bad-oh-values option to there meaning in the opening_hours syntax.'
         + ' For example, map "yes" to "sunset-sunrise open "specified as yes"".')
+    .describe('zero-fill', 'Overpass exports only: write statistics with zero values for related tags without any data,'
+        + ' so that every region has the same set of statistics files. Use --no-zero-fill if the query only covered some tags.')
     .help('help', 'Display the usage')
     .alias('help', 'h');
 
@@ -419,7 +422,8 @@ class OpeningHoursTest {
                     fs.closeSync(fs.openSync(csv_filename, 'w'));
                 }
                 if (fs.statSync(csv_filename).size === 0) {
-                    fs.appendFile(
+                    // Written synchronously so that the header always precedes the first data line.
+                    fs.appendFileSync(
                         csv_filename,
                         [
                             'Time',
@@ -427,12 +431,7 @@ class OpeningHoursTest {
                             'Number of values which could be parsed', 'Number of different values which could be parsed',
                             'Number of values which returned a warning', 'Number of different values which returned a warning',
                             'Number of values which are not prettified', 'Number of different values which are not prettified',
-                        ].join(', ') + '\n',
-                        function(err) {
-                            if (err) {
-                                throw(err);
-                            }
-                        }
+                        ].join(', ') + '\n'
                     );
                 }
                 if (info.export_format === 'taginfo') {
@@ -459,14 +458,7 @@ class OpeningHoursTest {
                     }
                 });
                 if (!known_timestamp) {
-                    fs.appendFile(
-                        csv_filename,
-                        csv_line + '\n',
-                        function(err) {
-                            if (err)
-                                throw(err);
-                        }
-                    );
+                    fs.appendFileSync(csv_filename, csv_line + '\n');
                 }
             } /* }}} */
 
@@ -580,7 +572,16 @@ class OpeningHoursTest {
                         }
                     });
                 }
-                if (no_data_returned) {
+                if (argv['zero-fill']) {
+                    /*
+                     * Statistics for tags without data are written as well. Otherwise merging the
+                     * regions into a country would miss the regions without data for this tag, and
+                     * the skip check for already processed timestamps would also work for empty results.
+                     */
+                    related_tags.forEach(function (key) {
+                        taginfo_format[key] ??= { data: [] };
+                    });
+                } else if (no_data_returned) {
                     /*
                      * The following line fixes the problem when no data is returned at all.
                      * This can happen when the overpass API returns no elements for a query (when no
@@ -647,7 +648,7 @@ class OpeningHoursTest {
             ' tests passed. ' +
                 ( tests_done ?
                     String(total).padStart(7) + ' values' +
-                    ' in ' + String(delta).padStart(5) + ' ms (' + (total/delta*1000).toFixed(1) + ' n/sec).\n'
+                    ' in ' + String(delta).padStart(5) + ' ms (' + (delta > 0 ? (total/delta*1000).toFixed(1) : 'n/a') + ' n/sec).\n'
                 :
                     // String(total_differ - currently_parsed_value).padStart(7) + ' left … ' +
                     String(currently_parsed_value).padStart(7) + ' values' +
@@ -662,6 +663,9 @@ class OpeningHoursTest {
      * @returns {string} The percentage formatted for console output.
      */
     get_percent(passing_values, parsed_values) {
+        if (parsed_values === 0) {
+            return 'n/a'.padStart(6);
+        }
         return String((passing_values / parsed_values * 100).toFixed(1) + ' %').padStart(6);
         /* "100.0 %" would be 7 characters long, but that does not happen to often. */
     }
