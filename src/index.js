@@ -37,14 +37,10 @@ import { translate } from './locales/i18n';
 import { compareSelectorOrder, formatPrettifySelectorToken, getRuleSeparator, matchTokens, normalizePrettifyConf, shouldSortPrettifiedGroup } from './prettify-helpers.mjs';
 import { VARIABLE_TIME_DEFAULTS, getVariableTimeMinutes } from './variable-times.mjs';
 import { selectPublicHolidays, selectSchoolHolidays } from './holidays/holiday-selection.mjs';
-import {
-    collectSchoolHolidayRanges,
-    getMonthDayNumber,
-    getSchoolHolidayDatesForYear,
-    sortRangesByStartDate,
-} from './holidays/holiday-ranges.mjs';
+import { getSchoolHolidayState } from './holidays/school-holiday-state.mjs';
+import { getPublicHolidayState } from './holidays/public-holiday-state.mjs';
+import { getPublicHolidaysForYear, PublicHolidayResolutionError } from './holidays/public-holiday-resolution.mjs';
 import { getMovableEventsForYear } from './holidays/movable-events.mjs';
-import { compileShiftRule } from './holidays/shift-rules.mjs';
 
 import { resolveOsmTagDefault, getKeysWithWarnForPHMissing } from './osm-tag-defaults.mjs';
 
@@ -58,7 +54,6 @@ import { resolveOsmTagDefault, getKeysWithWarnForPHMissing } from './osm-tag-def
 
 /** @type {import('./holidays/holiday-definitions.d.ts').HolidayDefinitions} */
 const holidayDefinitions = holiday_definitions;
-const WEEKDAY_NAMES = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
 /** @typedef {import('./holidays/holiday-definitions.d.ts').HolidayItem} HolidayItem */
 /** @typedef {import('./holidays/holiday-definitions.d.ts').SchoolHolidayItem} SchoolHolidayItem */
@@ -2474,24 +2469,6 @@ export default function(value, nominatim_object, optional_conf_parm) {
     /* }}} */
 
     /**
-     * Return the school holiday definition for a specified year. {{{
-     * @param {SchoolHolidayItem} schoolHoliday Holiday definition keyed by year.
-     * @param {number} year Year to look up.
-     * @returns {number[]|undefined} School holiday dates for the year.
-     */
-    function getSchoolHolidaysForYear(schoolHoliday, year) {
-        try {
-            return getSchoolHolidayDatesForYear(schoolHoliday, year);
-        } catch (error) {
-            if (!(error instanceof TypeError)) {
-                throw error;
-            }
-            throw formatLibraryBugMessage('Unexpected school holiday definition.');
-        }
-    }
-    /* }}} */
-
-    /**
      * Create a selector function for checking school holiday dates. {{{
      * @param {SchoolHolidayItem[]} applyingHolidays School holiday definitions to inspect.
      * @returns {RuleSelector} Selector function returning
@@ -2500,79 +2477,22 @@ export default function(value, nominatim_object, optional_conf_parm) {
      */
     function createSchoolHolidaySelector(applyingHolidays) {
         return function(date) {
-            const dateNumber = getValueForDate(date);
-            const year = date.getFullYear();
-
-            // Collect all holiday ranges from all holiday types for this year,
-            // sorted chronologically by start date.
-            let allRanges;
+            let state;
             try {
-                allRanges = collectSchoolHolidayRanges(applyingHolidays, year);
+                state = getSchoolHolidayState(applyingHolidays, date);
             } catch (error) {
                 if (!(error instanceof TypeError)) {
                     throw error;
                 }
                 throw formatLibraryBugMessage('Unexpected school holiday definition.');
             }
-            sortRangesByStartDate(allRanges);
-
-            // Check for holidays from last year spanning into this year
-            for (let index = 0; index < applyingHolidays.length; index++) {
-                const lastYearHoliday = getSchoolHolidaysForYear(applyingHolidays[index], year - 1);
-                if (typeof lastYearHoliday === 'object') {
-                    // Check the last range of this holiday type from last year
-                    const lastIndex = lastYearHoliday.length - 4;
-                    const lastYearHolidayFrom = getMonthDayNumber(lastYearHoliday[lastIndex], lastYearHoliday[lastIndex + 1]);
-                    const lastYearHolidayTo = getMonthDayNumber(lastYearHoliday[lastIndex + 2], lastYearHoliday[lastIndex + 3]);
-
-                    // If holiday spans into next year and we're still in that period
-                    if (lastYearHolidayFrom > lastYearHolidayTo && dateNumber <= lastYearHolidayTo) {
-                        return [true, new Date(year,
-                            lastYearHoliday[lastIndex + 2] - 1,
-                            lastYearHoliday[lastIndex + 3] + 1),
-                            applyingHolidays[index].name];
-                    }
-                }
-            }
-
-            // Check each holiday range
-            for (const range of allRanges) {
-                const holidayFrom = getMonthDayNumber(range.fromMonth, range.fromDay);
-                const holidayTo = getMonthDayNumber(range.toMonth, range.toDay);
-                const holidayEndsNextYear = holidayTo < holidayFrom;
-
-                if (dateNumber < holidayFrom) {
-                    // Date is before this holiday range - return false with next holiday start
-                    return [false, new Date(year, range.fromMonth - 1, range.fromDay)];
-                } else if (holidayFrom <= dateNumber && (dateNumber <= holidayTo || holidayEndsNextYear)) {
-                    // Date is within this holiday range
-                    return [true, new Date(year + Number(holidayEndsNextYear), range.toMonth - 1, range.toDay + 1),
-                        range.name];
-                }
-                // Date is after this holiday range - check next range
-            }
-
-            // Date is after all holidays this year - check next year's first holiday
-            const nextYearRanges = [];
-            for (const schoolHoliday of applyingHolidays) {
-                const holiday = getSchoolHolidaysForYear(schoolHoliday, year + 1);
-                if (typeof holiday === 'undefined') {
-                    continue;
-                }
-                nextYearRanges.push({
-                    fromMonth: holiday[0],
-                    fromDay: holiday[1],
-                    name: schoolHoliday.name
-                });
-            }
-            if (nextYearRanges.length > 0) {
-                sortRangesByStartDate(nextYearRanges);
-                return [false, new Date(year + 1, nextYearRanges[0].fromMonth - 1, nextYearRanges[0].fromDay)];
+            if (state !== undefined) {
+                return [state.isHoliday, state.next, state.isHoliday ? state.name : undefined];
             }
 
             throw formatLibraryBugMessage(t('no SH definition', {
                 'name': '',
-                'year': year,
+                'year': date.getFullYear(),
             }), 'library bug PR only');
         };
     }
@@ -2589,52 +2509,10 @@ export default function(value, nominatim_object, optional_conf_parm) {
      */
     function createPublicHolidaySelector(applyingHolidays, addDays) {
         return function(date) {
-            const holidays = getApplyingHolidaysForYear(applyingHolidays, date.getFullYear(), addDays);
-            // Needs to be calculated each time because of movable days.
-
-            const dateNumber = getValueForDate(date, true);
-
-            for (let i = 0; i < holidays.length; i++) {
-                const nextHolidayDateNumber = getValueForDate(holidays[i][0], true);
-
-                if (dateNumber < nextHolidayDateNumber) {
-
-                    if (addDays[0] > 0) {
-                        // Calculate the last holiday from previous year to tested against it.
-                        const holidaysLastYear = getApplyingHolidaysForYear(applyingHolidays, date.getFullYear() - 1, addDays);
-                        const lastHolidayLastYear = holidaysLastYear[holidaysLastYear.length - 1];
-                        const lastHolidayLastYearNumber = getValueForDate(lastHolidayLastYear[0], true);
-
-                        if (dateNumber < lastHolidayLastYearNumber ) {
-                            return [ false, lastHolidayLastYear[0] ];
-                        } else if (dateNumber === lastHolidayLastYearNumber) {
-                            return [true, dateAtDayMinutes(lastHolidayLastYear[0], minutes_in_day),
-                                'Day after ' +lastHolidayLastYear[1] ];
-                        }
-                    }
-
-                    return [ false, holidays[i][0] ];
-                } else if (dateNumber === nextHolidayDateNumber) {
-                    return [true, new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1),
-                        (addDays[0] > 0 ? 'Day after ' : (addDays[0] < 0 ? 'Day before ' : '')) + holidays[i][1] ];
-                }
-            }
-
-            if (addDays[0] < 0) {
-                // Calculate the first holiday from next year to tested against it.
-                const holidaysNextYear = getApplyingHolidaysForYear(applyingHolidays, date.getFullYear() + 1, addDays);
-                const firstHolidaysNextYear = holidaysNextYear[0];
-                const firstHolidaysNextYearNumber = getValueForDate(firstHolidaysNextYear[0], true);
-                if (dateNumber === firstHolidaysNextYearNumber) {
-                    return [true, dateAtDayMinutes(firstHolidaysNextYear[0], minutes_in_day),
-                        'Day before ' + firstHolidaysNextYear[1] ];
-                }
-            }
-
-            // continue next year
-            return [ false, new Date(holidays[0][0].getFullYear() + 1,
-                    holidays[0][0].getMonth(),
-                    holidays[0][0].getDate()) ];
+            const state = getPublicHolidayState(date, addDays, function(year) {
+                return getApplyingHolidaysForYear(applyingHolidays, year, addDays);
+            });
+            return [state.isHoliday, state.next, state.isHoliday ? state.name : undefined];
         };
     }
     /* }}} */
@@ -2750,160 +2628,36 @@ export default function(value, nominatim_object, optional_conf_parm) {
     }
 
     /**
-     * Compile a holiday shift rule and report invalid rules as library bugs.
-     * @param {string} rule Shift rule expression.
-     * @returns {(date: Date) => Date} Date shifter.
-     */
-    function compileShiftRuleForParser(rule) {
-        try {
-            return compileShiftRule(rule);
-        } catch (error) {
-            if (!(error instanceof SyntaxError)) {
-                throw error;
-            }
-            throw formatLibraryBugMessage(error.message);
-        }
-    }
-
-    /**
-     * Resolve holiday definitions to dated holiday entries for one year.
-     * Applies year restrictions, movable dates, shifts, substitutes, and the
-     * requested day offset before sorting the resulting entries.
-     * @param {HolidayItem[]} applying_holidays Holiday definitions to resolve.
+     * Resolve holiday definitions to dated holiday entries for one year and
+     * translate pure resolution failures into parser-facing errors.
+     * @param {HolidayItem[]} applyingHolidays Holiday definitions to resolve.
      * @param {number} year Calendar year for which to resolve holidays.
-     * @param {[number, number]} add_days Day offset and parser-token count.
+     * @param {[number, number]} addDays Day offset and parser-token count.
      * @returns {Array<[Date, string]>} Sorted holiday dates and names.
      */
-    function getApplyingHolidaysForYear(applying_holidays, year, add_days) {
-        const movableEvents = getMovableEventsForYear(year);
-
-        /* Pass 1: resolve the base date of every holiday (no shift, no add_days). */
-        const resolved = applying_holidays
-            .filter(function (holiday_item) {
-                // A holiday may apply to one specific year.
-                if ('year' in holiday_item && holiday_item.year !== year) {
-                    return false;
-                }
-                // Some holidays only apply in even or odd years.
-                if (holiday_item.years === 'even' && year % 2 !== 0) {
-                    return false;
-                }
-                if (holiday_item.years === 'odd' && year % 2 !== 1) {
-                    return false;
-                }
-                // No year restriction, or all restrictions matched.
-                return true;
-            })
-            .map(function (holiday_item) {
-                let base_date;
-                if (Array.isArray(holiday_item.fixed_date)) {
-                    base_date = new Date(year,
-                            holiday_item.fixed_date[0] - 1,
-                            holiday_item.fixed_date[1]
-                        );
-                } else if (typeof holiday_item.variable_date === 'string') {
-                    const selected_movableDay = requireMovableEvent(movableEvents, holiday_item.variable_date);
-                    const date_offset = typeof holiday_item.offset === 'number'
-                        ? holiday_item.offset
-                        : 0;
-                    base_date = new Date(selected_movableDay.getFullYear(),
-                        selected_movableDay.getMonth(),
-                        selected_movableDay.getDate() + date_offset
-                    );
-                    if (year !== base_date.getFullYear()) {
-                        throw t('movable not in year', {
-                            'name': holiday_item.variable_date, 'days': date_offset});
-                    }
-                } else {
-                    throw formatLibraryBugMessage('Unexpected object: ' + JSON.stringify(holiday_item, null, '    '));
-                }
-                const weekday = WEEKDAY_NAMES[base_date.getDay()];
-                if (holiday_item.only_weekdays?.length
-                    && !holiday_item.only_weekdays.includes(weekday)) {
-                    return undefined;
-                }
-                if (holiday_item.except_weekdays?.includes(weekday)) {
-                    return undefined;
-                }
-                return { date: base_date, holiday: holiday_item };
-            })
-            .filter((entry) => entry !== undefined);
-
-        /* Pass 2: apply shift_rule with collision detection.
-         * Collisions are checked against the nominal (non-shifted, no-add_days)
-         * dates of all non-shifted holidays — never against other shifted ones,
-         * to keep the result deterministic regardless of declaration order.
-         */
-        const fixed_times = new Set();
-        resolved.forEach(function (r) {
-            if (!r.holiday.shift_rule) {
-                fixed_times.add(r.date.getTime());
+    function getApplyingHolidaysForYear(applyingHolidays, year, addDays) {
+        try {
+            return getPublicHolidaysForYear(applyingHolidays, year, addDays[0]);
+        } catch (error) {
+            if (error instanceof SyntaxError) {
+                throw formatLibraryBugMessage(error.message);
             }
-        });
-        resolved.forEach(function (r) {
-            if (!r.holiday.shift_rule) return;
-            const shifter = compileShiftRuleForParser(r.holiday.shift_rule);
-            const shifted = shifter(r.date);
-            if (shifted.getTime() === r.date.getTime()) return;
-            // Keep original date on collision with a non-shifted holiday.
-            if (fixed_times.has(shifted.getTime())) return;
-            r.date = shifted;
-        });
-
-        /* Pass 2b: apply substitute_rule — additive substitutes.
-         * The original date stays a holiday; an extra entry is appended when
-         * the original falls on one of the trigger weekdays.
-         * Unlike shift_rule there is no collision detection, so this relies on
-         * the holiday data being arranged such that a substitute never lands on
-         * another holiday (e.g. ZA omits the rule on Christmas Day because
-         * Day of Goodwill already covers the following Monday).
-         * Example: New Year’s Day on Sunday → Jan 1 stays + extra day on Monday.
-         */
-        /** @type {Array<{date: Date, holiday: HolidayItem}>} */
-        const substitutes = [];
-        resolved.forEach(function (holiday_entry) {
-            const original = holiday_entry.holiday;
-            if (!original.substitute_rule) return;
-
-            const shifter = compileShiftRuleForParser(original.substitute_rule);
-            const substitute_date = shifter(holiday_entry.date);
-
-            // The rule didn't match this weekday, so no substitute is needed.
-            if (substitute_date.getTime() === holiday_entry.date.getTime()) return;
-
-            // Clone the definition so renaming the substitute doesn't mutate the
-            // shared holiday object. A substitute is itself a plain holiday, so
-            // drop the rule fields that only make sense on the original.
-            const substitute = { ...original };
-            if (original.substitute_name) {
-                substitute.name = original.substitute_name;
+            if (!(error instanceof PublicHolidayResolutionError)) {
+                throw error;
             }
-            delete substitute.substitute_rule;
-            delete substitute.substitute_name;
-
-            substitutes.push({ date: substitute_date, holiday: substitute });
-        });
-
-        // Merge the substitute days into the resolved holidays list.
-        resolved.push(...substitutes);
-
-        /* Pass 3: apply add_days uniformly and sort. */
-        /** @type {Array<[Date, string]>} */
-        let sorted_holidays = resolved.map(function (r) {
-            let d = r.date;
-            if (add_days[0]) {
-                d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + add_days[0]);
+            switch (error.code) {
+                case 'missing-movable-event':
+                    throw t('movable no formula', { 'name': error.details.eventName });
+                case 'movable-event-outside-year':
+                    throw t('movable not in year', {
+                        'name': error.details.eventName,
+                        'days': error.details.offset,
+                    });
+                case 'invalid-definition':
+                    throw formatLibraryBugMessage('Unexpected object: '
+                        + JSON.stringify(error.details.holidayItem, null, '    '));
             }
-            return [ d, r.holiday.name ];
-        });
-
-        sorted_holidays = sorted_holidays.sort(function(a,b){
-            if (a[0].getTime() < b[0].getTime()) return -1;
-            if (a[0].getTime() > b[0].getTime()) return 1;
-            return 0;
-        });
-
-        return sorted_holidays;
+        }
     }
     /* }}} */
     /* }}} */
