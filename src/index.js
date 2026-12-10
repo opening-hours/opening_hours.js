@@ -38,6 +38,7 @@ import { compareSelectorOrder, formatPrettifySelectorToken, getRuleSeparator, ma
 import { VARIABLE_TIME_DEFAULTS, getVariableTimeMinutes } from './variable-times.mjs';
 import { selectPublicHolidays, selectSchoolHolidays } from './holidays/holiday-selection.mjs';
 import { getSchoolHolidayState } from './holidays/school-holiday-state.mjs';
+import { getPublicHolidayState } from './holidays/public-holiday-state.mjs';
 import { getMovableEventsForYear } from './holidays/movable-events.mjs';
 import { compileShiftRule } from './holidays/shift-rules.mjs';
 
@@ -2509,52 +2510,10 @@ export default function(value, nominatim_object, optional_conf_parm) {
      */
     function createPublicHolidaySelector(applyingHolidays, addDays) {
         return function(date) {
-            const holidays = getApplyingHolidaysForYear(applyingHolidays, date.getFullYear(), addDays);
-            // Needs to be calculated each time because of movable days.
-
-            const dateNumber = getValueForDate(date, true);
-
-            for (let i = 0; i < holidays.length; i++) {
-                const nextHolidayDateNumber = getValueForDate(holidays[i][0], true);
-
-                if (dateNumber < nextHolidayDateNumber) {
-
-                    if (addDays[0] > 0) {
-                        // Calculate the last holiday from previous year to tested against it.
-                        const holidaysLastYear = getApplyingHolidaysForYear(applyingHolidays, date.getFullYear() - 1, addDays);
-                        const lastHolidayLastYear = holidaysLastYear[holidaysLastYear.length - 1];
-                        const lastHolidayLastYearNumber = getValueForDate(lastHolidayLastYear[0], true);
-
-                        if (dateNumber < lastHolidayLastYearNumber ) {
-                            return [ false, lastHolidayLastYear[0] ];
-                        } else if (dateNumber === lastHolidayLastYearNumber) {
-                            return [true, dateAtDayMinutes(lastHolidayLastYear[0], minutes_in_day),
-                                'Day after ' +lastHolidayLastYear[1] ];
-                        }
-                    }
-
-                    return [ false, holidays[i][0] ];
-                } else if (dateNumber === nextHolidayDateNumber) {
-                    return [true, new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1),
-                        (addDays[0] > 0 ? 'Day after ' : (addDays[0] < 0 ? 'Day before ' : '')) + holidays[i][1] ];
-                }
-            }
-
-            if (addDays[0] < 0) {
-                // Calculate the first holiday from next year to tested against it.
-                const holidaysNextYear = getApplyingHolidaysForYear(applyingHolidays, date.getFullYear() + 1, addDays);
-                const firstHolidaysNextYear = holidaysNextYear[0];
-                const firstHolidaysNextYearNumber = getValueForDate(firstHolidaysNextYear[0], true);
-                if (dateNumber === firstHolidaysNextYearNumber) {
-                    return [true, dateAtDayMinutes(firstHolidaysNextYear[0], minutes_in_day),
-                        'Day before ' + firstHolidaysNextYear[1] ];
-                }
-            }
-
-            // continue next year
-            return [ false, new Date(holidays[0][0].getFullYear() + 1,
-                    holidays[0][0].getMonth(),
-                    holidays[0][0].getDate()) ];
+            const state = getPublicHolidayState(date, addDays, function(year) {
+                return getApplyingHolidaysForYear(applyingHolidays, year, addDays);
+            });
+            return [state.isHoliday, state.next, state.isHoliday ? state.name : undefined];
         };
     }
     /* }}} */
