@@ -404,7 +404,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
     /** @typedef {(date: Date) => RuleSelectorResult} RuleSelector */
     /** @typedef {RuleSelector[]} RuleSelectorList */
     /** @typedef {{time: RuleSelectorList, date: RuleSelectorList[], meaning: boolean, unknown: boolean, comment: string|undefined, build_from_token_rule: [number, number, number], fallback?: boolean, additional?: boolean, wrapped?: boolean}} OpeningHoursRule */
-    /** @typedef {OpeningHoursRule & Record<'wraptime'|'weekday'|'holiday'|'week'|'month'|'monthday'|'year', RuleSelectorList> & {fallback: boolean, additional: boolean}} ParsedRule */
+    /** @typedef {OpeningHoursRule & Record<'wrappedTime'|'weekday'|'holiday'|'week'|'month'|'monthday'|'year', RuleSelectorList> & {fallback: boolean, additional: boolean}} ParsedRule */
     /** @type {ParsedRule} */
     let rule;
     /** @type {number} */
@@ -448,7 +448,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 time: [],
 
                 // Temporary array of selectors from time wrapped to the next day
-                wraptime: [],
+                wrappedTime: [],
 
                 // Date selectors
                 weekday: [],
@@ -521,9 +521,9 @@ export default function(value, nominatim_object, optional_conf_parm) {
             /* This handles selectors with time ranges wrapping over midnight (e.g. 10:00-02:00).
              * It generates wrappers for all selectors and creates a new rule.
              */
-            if (rule.wraptime.length > 0) {
-                const wrapselectors = {
-                    time: rule.wraptime,
+            if (rule.wrappedTime.length > 0) {
+                const wrappedRule = {
+                    time: rule.wrappedTime,
                     /** @type {RuleSelectorList[]} */
                     date: [],
 
@@ -535,16 +535,16 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     build_from_token_rule: rule.build_from_token_rule,
                 };
 
-                for (let dselg = 0; dselg < rule.date.length; dselg++) {
-                    wrapselectors.date.push([]);
-                    for (let dsel = 0; dsel < rule.date[dselg].length; dsel++) {
-                        wrapselectors.date[wrapselectors.date.length-1].push(
-                                generateDateShifter(rule.date[dselg][dsel], -msec_in_day)
+                for (let dateSelectorGroupIndex = 0; dateSelectorGroupIndex < rule.date.length; dateSelectorGroupIndex++) {
+                    wrappedRule.date.push([]);
+                    for (let dateSelectorIndex = 0; dateSelectorIndex < rule.date[dateSelectorGroupIndex].length; dateSelectorIndex++) {
+                        wrappedRule.date[wrappedRule.date.length-1].push(
+                                generateDateShifter(rule.date[dateSelectorGroupIndex][dateSelectorIndex], -msec_in_day)
                             );
                     }
                 }
 
-                rules.push(wrapselectors);
+                rules.push(wrappedRule);
             }
         } while (continue_at);
     }
@@ -1544,7 +1544,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
      */
     function getConstrainedWeekday(tokens, at) {
         let number = 0;
-        const endat = parseNumRange(tokens, at, function(from, to, at) {
+        const endIndex = parseNumRange(tokens, at, function(from, to, at) {
 
             // bad number
             if (from === 0 || from < -5 || from > 5)
@@ -1561,14 +1561,14 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     t('range constrained weekdays'));
             }
         });
-        for (let i = at; i < endat; i++) {
+        for (let i = at; i < endIndex; i++) {
             tokens[i][4] = 'positive_number';
         }
 
-        if (!matchTokens(tokens, endat, ']'))
-            throw formatWarnErrorMessage(nrule, endat, t('expected', {symbol: ']'}));
+        if (!matchTokens(tokens, endIndex, ']'))
+            throw formatWarnErrorMessage(nrule, endIndex, t('expected', {symbol: ']'}));
 
-        return [ number, endat + 1 ];
+        return [ number, endIndex + 1 ];
     }
     /* }}} */
 
@@ -1923,7 +1923,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                                 rule_infos[nrule] = {};
                             }
                             rule_infos[nrule]['time_wraps_over_midnight'] = true;
-                            rule.wraptime.push(function(minutes_from, minutes_to, fromVariableTime, toVariableTime, has_open_end, point_in_time_period, extended_open_end) { return function(date) {
+                            rule.wrappedTime.push(function(minutes_from, minutes_to, fromVariableTime, toVariableTime, has_open_end, point_in_time_period, extended_open_end) { return function(date) {
                                 const dateMinutes = date.getHours() * 60 + date.getMinutes();
 
                                 if (fromVariableTime) {
@@ -2016,7 +2016,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                             rule_infos[nrule] = {};
                         }
                         rule_infos[nrule]['time_wraps_over_midnight'] = true;
-                        rule.wraptime.push(function(minutes_to) { return function(date) {
+                        rule.wrappedTime.push(function(minutes_to) { return function(date) {
                             const dateMinutes = date.getHours() * 60 + date.getMinutes();
 
                             if (dateMinutes < minutes_to) {
@@ -2149,7 +2149,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 const numbers = [];
 
                 // Get list of constraints
-                const endat = parseNumRange(tokens, at+2, function(from, to, at) {
+                const endIndex = parseNumRange(tokens, at+2, function(from, to, at) {
 
                     // bad number
                     if (from === 0 || from < -5 || from > 5)
@@ -2173,15 +2173,15 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     }
                 });
 
-                if (!matchTokens(tokens, endat, ']')) {
+                if (!matchTokens(tokens, endIndex, ']')) {
                     throw formatWarnErrorMessage(
                         nrule,
-                        endat + (typeof tokens[endat] === 'object' ? 0 : -1),
+                        endIndex + (typeof tokens[endIndex] === 'object' ? 0 : -1),
                         t('] or more numbers')
                     );
                 }
 
-                const add_days = getMoveDays(tokens, endat+1, 6, 'max differ name constrained weekdays');
+                const add_days = getMoveDays(tokens, endIndex+1, 6, 'max differ name constrained weekdays');
                 week_stable = false;
 
                 // Create selector for each list element.
@@ -2271,7 +2271,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     }}(asNumericParserToken(tokens[at])[0], numbers[numberIndex], add_days[0]));
                 }
 
-                at = endat + 1 + add_days[1];
+                at = endIndex + 1 + add_days[1];
             } else if (matchTokens(tokens, at, 'weekday')) {
                 // Single weekday (Mo) or weekday range (Mo-Fr)
                 const is_range = matchTokens(tokens, at+1, '-', 'weekday');
@@ -2772,15 +2772,15 @@ export default function(value, nominatim_object, optional_conf_parm) {
             if (matchTokens(tokens, at, 'number')) {
                 const is_range = matchTokens(tokens, at+1, '-', 'number');
                 let period = 0;
-                const week_from = asNumericParserToken(tokens[at])[0];
-                const week_to   = is_range ? asNumericParserToken(tokens[at+2])[0] : week_from;
-                if (week_from > week_to) {
+                const weekFrom = asNumericParserToken(tokens[at])[0];
+                const weekTo   = is_range ? asNumericParserToken(tokens[at+2])[0] : weekFrom;
+                if (weekFrom > weekTo) {
                     throw formatWarnErrorMessage(nrule, at+2, t('week range reverse'));
                 }
-                if (week_from < 1) {
+                if (weekFrom < 1) {
                     throw formatWarnErrorMessage(nrule, at, t('week negative'));
                 }
-                if (week_to > 53) {
+                if (weekTo > 53) {
                     throw formatWarnErrorMessage(nrule, is_range ? at+2 : at, t('week exceed'));
                 }
                 if (is_range) {
@@ -2790,63 +2790,63 @@ export default function(value, nominatim_object, optional_conf_parm) {
                         tokens[at+4][4] = 'positive_number';
                         if (period < 2) {
                             throw formatWarnErrorMessage(nrule, at+4, t('week period less than 2', {
-                                'weekfrom': week_from, 'weekto': week_to, 'period': period}));
+                                'weekfrom': weekFrom, 'weekto': weekTo, 'period': period}));
                         } else if (period > 26) {
                             throw formatWarnErrorMessage(nrule, at+4, t('week period greater than 26', {
-                                'weekfrom': week_from
+                                'weekfrom': weekFrom
                             }));
                         }
                     }
                 }
 
-                if (week_stable && (!(week_from <= 1 && week_to >= 53) || period)) {
+                if (week_stable && (!(weekFrom <= 1 && weekTo >= 53) || period)) {
                     week_stable = false;
                 }
 
-                if (!period && week_from === 1 && week_to === 53) {
+                if (!period && weekFrom === 1 && weekTo === 53) {
                     /* Shortcut and work around bug. */
                     rule.week.push(function() { return [true]; });
                 } else {
 
-                    rule.week.push(function(week_from, week_to, period) { return function(date) {
+                    rule.week.push(function(weekFrom, weekTo, period) { return function(date) {
                         const dateWeek = getWeekNumber(date);
 
-                        // console.log("week_from: %s, week_to: %s", week_from, week_to);
+                        // console.log("weekFrom: %s, weekTo: %s", weekFrom, weekTo);
                         // console.log("dateWeek: %s, date: %s", dateWeek, date);
 
                         // before range
-                        if (dateWeek < week_from) {
-                            // console.log("Before: " + getNextDateOfISOWeek(week_from, date));
-                            return [false, getNextDateOfISOWeek(week_from, date)];
+                        if (dateWeek < weekFrom) {
+                            // console.log("Before: " + getNextDateOfISOWeek(weekFrom, date));
+                            return [false, getNextDateOfISOWeek(weekFrom, date)];
                         }
 
                         // we're after range, set check date to next year
-                        if (dateWeek > week_to) {
+                        if (dateWeek > weekTo) {
                             // console.log("After");
-                            return [false, getNextDateOfISOWeek(week_from, date)];
+                            return [false, getNextDateOfISOWeek(weekFrom, date)];
                         }
 
                         // we're in range
                         if (period) {
-                            const in_period = (dateWeek - week_from) % period === 0;
+                            const in_period = (dateWeek - weekFrom) % period === 0;
                             if (in_period) {
                                 return [true, getNextDateOfISOWeek(dateWeek + 1, date)];
                             } else {
                                 // Calculate how many weeks we need to skip to land on the next period-aligned week
-                                const weeks_until_next_match = period - ((dateWeek - week_from) % period);
+                                const weeks_until_next_match = period - ((dateWeek - weekFrom) % period);
                                 const next_matching_week = dateWeek + weeks_until_next_match;
-                                if (next_matching_week <= week_to) {
+                                if (next_matching_week <= weekTo) {
                                     return [false, getNextDateOfISOWeek(next_matching_week, date)];
                                 } else {
                                     // No further match within the range; wrap to the first matching week in the next year
-                                    return [false, getNextDateOfISOWeek(week_from, date)];
+                                    return [false, getNextDateOfISOWeek(weekFrom, date)];
                                 }
                             }
                         }
 
                         // console.log("Match");
-                        return [true, getNextDateOfISOWeek(week_to === 53 ? 1 : week_to + 1, date)];
-                    }}(week_from, week_to, period));
+                        return [true, getNextDateOfISOWeek(weekTo === 53 ? 1 : weekTo + 1, date)];
+                    }}(weekFrom, weekTo, period));
                 }
 
                 at += 1 + (is_range ? 2 : 0) + (period ? 2 : 0);
@@ -2941,15 +2941,15 @@ export default function(value, nominatim_object, optional_conf_parm) {
      *     monthday selectors (either the month match or the monthday).
      * @param {boolean} [in_selector] Whether this call is already part of a
      *     selector. Optional.
-     * @returns {number} Position at which the token does not belong to the
-     *     selector anymore.
+     * @returns {number} Position at which the token no longer belongs to the
+     *     selector.
      */
     function parseMonthRange(tokens, at, push_to_monthday, in_selector) {
         if (!in_selector)
             tokens[at][3] = 'month';
 
         for (; at < tokens.length; at++) {
-            // Use parseMonthdayRange if '<month> <daynum>' and not '<month> <hour>:<minute>'
+            // Use parseMonthdayRange if '<month> <day number>' and not '<month> <hour>:<minute>'
             if (matchTokens(tokens, at, 'month', 'number') && !matchTokens(tokens, at+2, 'timesep', 'number')) {
                 return parseMonthdayRange(tokens, at, nrule, true);
             } else if (matchTokens(tokens, at, 'month')) {
@@ -3180,8 +3180,8 @@ export default function(value, nominatim_object, optional_conf_parm) {
      * @param {boolean} [push_to_month] Whether to push the selector into the
      *     month selector array, making it work in conjunction with the month
      *     selectors (either the month match or the monthday).
-     * @returns {number} Position at which the token does not belong to the
-     *     selector anymore.
+     * @returns {number} Position at which the token no longer belongs to the
+     *     selector.
      */
     function parseMonthdayRange(tokens, at, nrule, push_to_month) {
         if (!push_to_month)
@@ -3431,51 +3431,51 @@ export default function(value, nominatim_object, optional_conf_parm) {
      * @param {Date} date Date to inspect.
      * @returns {OpeningHoursStatePair}
      *     Array:
-     *     0. resultstate: State: true for 'open', false for 'closed'.
-     *     1. changedate: Next change as date object.
+     *     0. resultState: State: true for 'open', false for 'closed'.
+     *     1. changeDate: Next change as date object.
      *     2. unknown: true if state open is not sure.
-     *     3. comment: Comment which applies for this time range (from date to changedate).
+     *     3. comment: Comment which applies for this time range (from date to changeDate).
      *     4. match_rule: Rule number starting with 0 (nrule).
      */
     function getStatePair(rules, date) {
-        let resultstate = false;
-        let changedate;
+        let resultState = false;
+        let changeDate;
         let unknown = false;
         /** @type {string|[string, number]|undefined} */
         let comment;
         let match_rule;
 
-        let date_matching_rules = [];
+        let dateMatchingRuleIndexes = [];
 
         /* Go though all date selectors and check if they return something
          * else than closed for the given date.
          */
         for (let nrule = 0; nrule < rules.length; nrule++) {
-            let matching_date_rule = true;
+            let matchingDateRule = true;
             // console.log(nrule, 'length',  rules[nrule].date.length);
 
             /* Try each date selector type. */
-            for (let ndateselector = 0; ndateselector < rules[nrule].date.length; ndateselector++) {
-                const dateselectors = rules[nrule].date[ndateselector];
-                // console.log(nrule, ndateselector);
+            for (let dateSelectorGroupIndex = 0; dateSelectorGroupIndex < rules[nrule].date.length; dateSelectorGroupIndex++) {
+                const dateSelectorGroup = rules[nrule].date[dateSelectorGroupIndex];
+                // console.log(nrule, dateSelectorGroupIndex);
 
-                let has_matching_selector = false;
-                for (let datesel = 0; datesel < dateselectors.length; datesel++) {
-                    const res = dateselectors[datesel](date);
+                let hasMatchingSelector = false;
+                for (let dateSelectorIndex = 0; dateSelectorIndex < dateSelectorGroup.length; dateSelectorIndex++) {
+                    const res = dateSelectorGroup[dateSelectorIndex](date);
                     if (res[0]) {
-                        has_matching_selector = true;
+                        hasMatchingSelector = true;
 
                         if (typeof res[2] === 'string') { // holiday name
                             comment = [ res[2], nrule ];
                         }
 
                     }
-                    if (typeof changedate === 'undefined' || (typeof res[1] === 'object' && res[1].getTime() < changedate.getTime()))
-                        changedate = res[1];
+                    if (typeof changeDate === 'undefined' || (typeof res[1] === 'object' && res[1].getTime() < changeDate.getTime()))
+                        changeDate = res[1];
                 }
 
-                if (!has_matching_selector) {
-                    matching_date_rule = false;
+                if (!hasMatchingSelector) {
+                    matchingDateRule = false;
                     // We can ignore other date selectors, as the state won't change
                     // anyway until THIS selector matches (due to conjunction of date
                     // selectors of different types).
@@ -3485,7 +3485,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 }
             }
 
-            if (matching_date_rule) {
+            if (matchingDateRule) {
                 /* The following lines implement date overwriting logic (e.g. for
                  * "Mo-Fr 10:00-20:00; We 10:00-16:00", We rule overrides Mo-Fr rule partly (We).
                  *
@@ -3497,20 +3497,20 @@ export default function(value, nominatim_object, optional_conf_parm) {
                         && !rules[nrule].wrapped && !rules[nrule].additional && !rules[nrule].fallback
                     ) {
 
-                    // let old_date_matching_rules = date_matching_rules;
-                    date_matching_rules = [];
-                    // for (var nrule = 0; nrule < old_date_matching_rules.length; nrule++) {
-                    //     if (!rules[old_date_matching_rules[nrule]].wrapped)
-                    //         date_matching_rules.push(nrule);
+                    // let oldDateMatchingRuleIndexes = dateMatchingRuleIndexes;
+                    dateMatchingRuleIndexes = [];
+                    // for (var nrule = 0; nrule < oldDateMatchingRuleIndexes.length; nrule++) {
+                    //     if (!rules[oldDateMatchingRuleIndexes[nrule]].wrapped)
+                    //         dateMatchingRuleIndexes.push(nrule);
                     // }
                 }
-                date_matching_rules.push(nrule);
+                dateMatchingRuleIndexes.push(nrule);
             }
         }
 
-        // console.log(date_matching_rules);
-        for (let nrule = 0; nrule < date_matching_rules.length; nrule++) {
-            const rule = date_matching_rules[nrule];
+        // console.log(dateMatchingRuleIndexes);
+        for (let nrule = 0; nrule < dateMatchingRuleIndexes.length; nrule++) {
+            const rule = dateMatchingRuleIndexes[nrule];
 
             // console.log('Processing rule ' + rule + ': with date ' + date
                 // + ' and ' + rules[rule].time.length + ' time selectors (comment: "' + rules[rule].comment + '").');
@@ -3518,8 +3518,8 @@ export default function(value, nominatim_object, optional_conf_parm) {
             /* There is no time specified, state applies to the whole day. */
             if (rules[rule].time.length === 0) {
                 // console.log('there is no time', date);
-                if (!rules[rule].fallback || (rules[rule].fallback && !(resultstate || unknown))) {
-                    resultstate = rules[rule].meaning;
+                if (!rules[rule].fallback || (rules[rule].fallback && !(resultState || unknown))) {
+                    resultState = rules[rule].meaning;
                     unknown     = rules[rule].unknown;
                     match_rule  = rule;
 
@@ -3529,13 +3529,13 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 }
             }
 
-            for (let timesel = 0; timesel < rules[rule].time.length; timesel++) {
-                const res = rules[rule].time[timesel](date);
+            for (let timeSelectorIndex = 0; timeSelectorIndex < rules[rule].time.length; timeSelectorIndex++) {
+                const res = rules[rule].time[timeSelectorIndex](date);
 
                 // console.log('res:', res);
                 if (res[0]) {
-                    if (!rules[rule].fallback || (rules[rule].fallback && !(resultstate || unknown))) {
-                        resultstate = rules[rule].meaning;
+                    if (!rules[rule].fallback || (rules[rule].fallback && !(resultState || unknown))) {
+                        resultState = rules[rule].meaning;
                         unknown     = rules[rule].unknown;
                         match_rule  = rule;
 
@@ -3544,21 +3544,21 @@ export default function(value, nominatim_object, optional_conf_parm) {
                             comment = undefined;
 
                         // open end
-                        if (res[2] === true && (resultstate || unknown)) {
+                        if (res[2] === true && (resultState || unknown)) {
                             comment = [ t('open end'), match_rule ];
 
-                            resultstate = false;
+                            resultState = false;
                             unknown     = true;
 
                             /* Hack to make second rule in '07:00+,12:00-16:00; 16:00-24:00 closed "needed because of open end"' obsolete {{{ */
-                            if (typeof rules[rule].time[timesel+1] === 'function') {
+                            if (typeof rules[rule].time[timeSelectorIndex+1] === 'function') {
 
-                                const next_res = rules[rule].time[timesel+1](date);
+                                const next_res = rules[rule].time[timeSelectorIndex+1](date);
                                 if (  !next_res[0]
                                     // && next_res[2]
                                     && typeof next_res[1] === 'object'
                                     // && getValueForDate(next_res[1], true) !== getValueForDate(date, true) // Just to be sure.
-                                    && rules[rule].time[timesel](new Date(date.getTime() - 1))[0]
+                                    && rules[rule].time[timeSelectorIndex](new Date(date.getTime() - 1))[0]
                                     /* To distinguish the following two values:
                                      *     'sunrise-14:00,14:00+',
                                      *   '07:00+,12:00-16:00',
@@ -3567,7 +3567,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
 
                                     // console.log("07:00+,12:00-16:00 matched.");
 
-                                    resultstate = false;
+                                    resultState = false;
                                     unknown     = false;
                                 }
                             }
@@ -3605,7 +3605,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                                     // console.log("17:00+,13:00-02:00 matched.");
                                     // console.log(JSON.stringify(rules, null, '    '));
 
-                                    resultstate = false;
+                                    resultState = false;
                                     unknown     = false;
                                 }
                             }
@@ -3613,9 +3613,9 @@ export default function(value, nominatim_object, optional_conf_parm) {
                         }
 
                         if (rules[rule].fallback) {
-                            if (typeof changedate === 'undefined' || (typeof res[1] !== 'undefined' && res[1] < changedate)) {
+                            if (typeof changeDate === 'undefined' || (typeof res[1] !== 'undefined' && res[1] < changeDate)) {
                                 // FIXME: Changing undefined does not break the test framework.
-                                changedate = res[1];
+                                changeDate = res[1];
                             }
 
                             // break rule; // Fallback rule matched, no need for checking the rest.
@@ -3623,8 +3623,8 @@ export default function(value, nominatim_object, optional_conf_parm) {
                         }
                     }
                 }
-                if (typeof changedate === 'undefined' || (typeof res[1] === 'object' && res[1] < changedate))
-                    changedate = res[1];
+                if (typeof changeDate === 'undefined' || (typeof res[1] === 'object' && res[1] < changeDate))
+                    changeDate = res[1];
             }
         }
 
@@ -3639,8 +3639,8 @@ export default function(value, nominatim_object, optional_conf_parm) {
             }
         }
 
-        // console.log('changedate', changedate, resultstate, comment, match_rule);
-        return [ resultstate, changedate, unknown, comment, match_rule ];
+        // console.log('changeDate', changeDate, resultState, comment, match_rule);
+        return [ resultState, changeDate, unknown, comment, match_rule ];
     }
 
     /**
@@ -3950,42 +3950,42 @@ export default function(value, nominatim_object, optional_conf_parm) {
         let unknown = 0;
 
         const it = this.getIterator(from);
-        let prevdate    = (it.getState() || it.getUnknown()) ? from : undefined;
+        let prevDate    = (it.getState() || it.getUnknown()) ? from : undefined;
         let prevOpen   = it.getState();
-        let prevunknown = it.getUnknown();
+        let prevUnknown = it.getUnknown();
 
         while (it.advance(to)) {
             if (it.getState() || it.getUnknown()) {
 
-                if (typeof prevdate === 'object') {
+                if (typeof prevDate === 'object') {
                     // last state was also open or unknown
-                    if (prevunknown) //
-                        unknown += it.getDate().getTime() - prevdate.getTime();
+                    if (prevUnknown) //
+                        unknown += it.getDate().getTime() - prevDate.getTime();
                     else if (prevOpen)
-                        open    += it.getDate().getTime() - prevdate.getTime();
+                        open    += it.getDate().getTime() - prevDate.getTime();
                 }
 
-                prevdate    = it.getDate();
+                prevDate    = it.getDate();
                 prevOpen   = it.getState();
-                prevunknown = it.getUnknown();
-                // console.log('if', prevdate, open / (1000 * 60 * 60), unknown / (1000 * 60 * 60));
+                prevUnknown = it.getUnknown();
+                // console.log('if', prevDate, open / (1000 * 60 * 60), unknown / (1000 * 60 * 60));
             } else {
-                // console.log('else', prevdate);
-                if (typeof prevdate === 'object') {
-                    if (prevunknown)
-                        unknown += it.getDate().getTime() - prevdate.getTime();
+                // console.log('else', prevDate);
+                if (typeof prevDate === 'object') {
+                    if (prevUnknown)
+                        unknown += it.getDate().getTime() - prevDate.getTime();
                     else
-                        open    += it.getDate().getTime() - prevdate.getTime();
-                    prevdate = undefined;
+                        open    += it.getDate().getTime() - prevDate.getTime();
+                    prevDate = undefined;
                 }
             }
         }
 
-        if (typeof prevdate === 'object') {
-            if (prevunknown)
-                unknown += to.getTime() - prevdate.getTime();
+        if (typeof prevDate === 'object') {
+            if (prevUnknown)
+                unknown += to.getTime() - prevDate.getTime();
             else
-                open    += to.getTime() - prevdate.getTime();
+                open    += to.getTime() - prevDate.getTime();
         }
 
         return [ open, unknown ];
@@ -4003,7 +4003,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
      * @property {(past?: boolean) => string} getStateString - State as 'open'/'unknown'/'closed'.
      * @property {() => string|undefined} getComment - Current comment.
      * @property {() => number|undefined} getMatchingRule - Matching rule.
-     * @property {(datelimit?: Date) => boolean} advance - Advance to the next change.
+     * @property {(dateLimit?: Date) => boolean} advance - Advance to the next change.
      */
     /**
      * @param {Date} [date] - Starting date for the iterator.
@@ -4088,13 +4088,13 @@ export default function(value, nominatim_object, optional_conf_parm) {
 
         /**
          * Advances to the next position {{{
-         * @param {Date} [datelimit] - Date limit.
+         * @param {Date} [dateLimit] - Date limit.
          * @returns {boolean} Whether the iterator advanced.
          */
-        iterator.advance = function(datelimit) {
-            if (typeof datelimit === 'undefined') {
-                datelimit = new Date(date.getTime() + msec_in_day * 366 * 5);
-            } else if (datelimit.getTime() <= date.getTime()) {
+        iterator.advance = function(dateLimit) {
+            if (typeof dateLimit === 'undefined') {
+                dateLimit = new Date(date.getTime() + msec_in_day * 366 * 5);
+            } else if (dateLimit.getTime() <= date.getTime()) {
                 return false; /* The limit for advance needs to be after the current time. */
             }
 
@@ -4110,7 +4110,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     throw 'Fatal: infinite loop in nextChange';
                 }
 
-                if (statePair[1].getTime() >= datelimit.getTime()) {
+                if (statePair[1].getTime() >= dateLimit.getTime()) {
                     /* Don't advance beyond limits. */
                     return false;
                 }
