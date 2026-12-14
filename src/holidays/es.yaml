@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: © opening_hours.js contributors
-# SPDX-License-Identifier: ODbL-1.0
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
 ---
 
-# @attrib https://github.com/commenthol/date-holidays/blob/master/data/countries/ES.yaml
-# @attrib https://en.wikipedia.org/wiki/Public_holidays_in_Spain
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/ES.yaml
 
 _nominatim_url: "https://nominatim.openstreetmap.org/reverse?format=json&lat=41.60333&lon=2.18920&zoom=18&addressdetails=1&limit=1&accept-language=es,ca,eu,gl,oc,ast"
 
@@ -38,11 +38,12 @@ PH:
   - {name: Día de Castilla-La Mancha, fixed_date: [5, 31], only_states: [Castilla-La Mancha]}
   - {name: Lunes de Pentecostés, variable_date: easter, offset: 50, only_states: [Cataluña]}
   - {name: Corpus Christi, variable_date: easter, offset: 60, only_states: [Castilla-La Mancha]}
+  - {name: Día de la Región de Murcia, fixed_date: [6, 9], only_states: [Región de Murcia]}
   - {name: Día de La Rioja, fixed_date: [6, 9], only_states: [La Rioja]}
   - {name: San Juan, fixed_date: [6, 24], only_states: [Cataluña, Comunitat Valenciana]}
-  - {name: Día de las Instituciones de Cantabria, fixed_date: [6, 28], only_states: [Cantabria]}
   - {name: Día Nacional de Galicia, fixed_date: [7, 25], only_states: [Galicia]}
   - {name: Santiago Apóstol, fixed_date: [7, 25], only_states: [País Vasco]}
+  - {name: Día de las Instituciones de Cantabria, fixed_date: [7, 28], only_states: [Cantabria]}
   - {name: Nuestra Señora de África, fixed_date: [8, 5], substitute_rule: if sunday then next monday, only_states: [Ceuta]}
   - {name: Asunción, fixed_date: [8, 15], substitute_rule: if sunday then next monday, only_states: [Andalucía, Aragón, Asturias, Castilla y León]}
   - {name: Asunción, fixed_date: [8, 15], only_states: [Cantabria, Castilla-La Mancha, Cataluña, Ceuta, Comunidad de Madrid, Comunidad Foral de Navarra, Comunitat Valenciana, Extremadura, Galicia, Illes Balears, Islas Canarias, La Rioja, Melilla, País Vasco, Región de Murcia]}
@@ -52,6 +53,7 @@ PH:
   - {name: Dia de Cataluña, fixed_date: [9, 11], only_states: [Cataluña]}
   - {name: La Bien Aparecida, fixed_date: [9, 15], substitute_rule: if sunday then next monday, only_states: [Cantabria]}
   - {name: Nuestra Señora de la Merced, fixed_date: [9, 24], shift_rule: if sunday then next monday, only_states: [Cataluña]}
+  - {name: Día de la Comunitat Valenciana, fixed_date: [10, 9], only_states: [Comunitat Valenciana]}
   - {name: Fiesta Nacional de España, fixed_date: [10, 12]}
   - {name: Todos los Santos, fixed_date: [11, 1], substitute_rule: if sunday then next monday, only_states: [Andalucía, Aragón, Asturias, Castilla y León, Castilla-La Mancha, Comunidad de Madrid, Comunidad Foral de Navarra, Extremadura]}
   - {name: Todos los Santos, fixed_date: [11, 1], only_states: [Cantabria, Cataluña, Ceuta, Comunitat Valenciana, Galicia, Illes Balears, Islas Canarias, La Rioja, Melilla, País Vasco, Región de Murcia]}
