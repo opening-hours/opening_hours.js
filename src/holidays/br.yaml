@@ -1,9 +1,9 @@
-# SPDX-FileCopyrightText: © opening_hours.js contributors
-# SPDX-License-Identifier: ODbL-1.0
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
 ---
 
-# @attrib https://pt.wikipedia.org/wiki/Feriados_no_Brasil
-# @attrib https://github.com/commenthol/date-holidays/blob/master/data/countries/BR.yaml
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/BR.yaml
 
 _nominatim_url: "https://nominatim.openstreetmap.org/reverse?format=json&lat=-10&lon=-52&zoom=18&addressdetails=1&accept-language=pt,en"
 
@@ -179,7 +179,6 @@ Goiás:
     - {name: Sexta-Feira Santa, variable_date: easter, offset: -2}
     - {name: Dia de Tiradentes, fixed_date: [4, 21]}
     - {name: Dia do trabalhador, fixed_date: [5, 1]}
-    - {name: Nossa Senhora Auxiliadora, fixed_date: [5, 24]}
     - {name: Fundação da Cidade de Goiás, fixed_date: [7, 26]}
     - {name: Dia da Independência, fixed_date: [9, 7]}
     - {name: Dia de Eleição, variable_date: firstOctoberSunday, years: even}
@@ -252,7 +251,6 @@ Minas Gerais:
     - {name: Sexta-Feira Santa, variable_date: easter, offset: -2}
     - {name: Data magna do estado, fixed_date: [4, 21]}
     - {name: Dia do trabalhador, fixed_date: [5, 1]}
-    - {name: Assunção de Nossa Senhora, fixed_date: [8, 15]}
     - {name: Dia da Independência, fixed_date: [9, 7]}
     - {name: Dia de Eleição, variable_date: firstOctoberSunday, years: even}
     - {name: Nossa Senhora Aparecida, fixed_date: [10, 12]}
@@ -260,7 +258,6 @@ Minas Gerais:
     - {name: Dia de Finados, fixed_date: [11, 2]}
     - {name: Proclamação da República, fixed_date: [11, 15]}
     - {name: Dia da Consciência Negra, fixed_date: [11, 20]}
-    - {name: Imaculada Conceição, fixed_date: [12, 8]}
     - {name: Natal, fixed_date: [12, 25]}
 
 Pará:
@@ -309,7 +306,6 @@ Paraná:
     - {name: Dia de Tiradentes, fixed_date: [4, 21]}
     - {name: Dia do trabalhador, fixed_date: [5, 1]}
     - {name: Dia da Independência, fixed_date: [9, 7]}
-    - {name: Nossa Senhora da Luz dos Pinhais, fixed_date: [9, 8]}
     - {name: Dia de Eleição, variable_date: firstOctoberSunday, years: even}
     - {name: Nossa Senhora Aparecida, fixed_date: [10, 12]}
     - {name: Dia de Eleição, variable_date: lastOctoberSunday, years: even}
@@ -328,8 +324,6 @@ Pernambuco:
     - {name: Sexta-Feira Santa, variable_date: easter, offset: -2}
     - {name: Dia de Tiradentes, fixed_date: [4, 21]}
     - {name: Dia do trabalhador, fixed_date: [5, 1]}
-    - {name: São João, fixed_date: [6, 24]}
-    - {name: Nossa Senhora do Carmo, fixed_date: [7, 16]}
     - {name: Dia da Independência, fixed_date: [9, 7]}
     - {name: Dia de Eleição, variable_date: firstOctoberSunday, years: even}
     - {name: Nossa Senhora Aparecida, fixed_date: [10, 12]}
@@ -337,7 +331,6 @@ Pernambuco:
     - {name: Dia de Finados, fixed_date: [11, 2]}
     - {name: Proclamação da República, fixed_date: [11, 15]}
     - {name: Dia da Consciência Negra, fixed_date: [11, 20]}
-    - {name: Nossa Senhora da Conceição, fixed_date: [12, 8]}
     - {name: Natal, fixed_date: [12, 25]}
 
 Piauí:
@@ -363,7 +356,6 @@ Rio de Janeiro:
   _nominatim_url: "https://nominatim.openstreetmap.org/search?format=json&country=Brasil&state=Rio+de+Janeiro&zoom=18&addressdetails=1&limit=1&accept-language=pt,en"
   PH:
     - {name: Ano Novo, fixed_date: [1, 1]}
-    - {name: Dia de São Sebastião, fixed_date: [1, 20]}
     - {name: Carnaval, variable_date: easter, offset: -47}
     - {name: Sexta-Feira Santa, variable_date: easter, offset: -2}
     - {name: Dia de Tiradentes, fixed_date: [4, 21]}
@@ -475,11 +467,9 @@ São Paulo:
   _nominatim_url: "https://nominatim.openstreetmap.org/search?format=json&country=Brasil&state=S%C3%A3o+Paulo&zoom=18&addressdetails=1&limit=1&accept-language=pt,en"
   PH:
     - {name: Ano Novo, fixed_date: [1, 1]}
-    - {name: Aniversário da Cidade, fixed_date: [1, 25]}
     - {name: Sexta-Feira Santa, variable_date: easter, offset: -2}
     - {name: Dia de Tiradentes, fixed_date: [4, 21]}
     - {name: Dia do trabalhador, fixed_date: [5, 1]}
-    - {name: Corpo de Deus, variable_date: easter, offset: 60}
     - {name: Revolução Constitucionalista, fixed_date: [7, 9]}
     - {name: Dia da Independência, fixed_date: [9, 7]}
     - {name: Dia de Eleição, variable_date: firstOctoberSunday, years: even}

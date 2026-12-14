@@ -1,0 +1,42 @@
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+---
+
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/SG.yaml
+
+PH:
+  - {name: New Year’s Day, fixed_date: [1, 1], substitute_rule: if sunday then next monday}
+  - {name: Chinese New Year, fixed_date: [1, 26], year: 2028}
+  - {name: Chinese New Year, fixed_date: [1, 27], year: 2028}
+  - {name: Chinese New Year, fixed_date: [2, 6], year: 2027}
+  - {name: Chinese New Year, fixed_date: [2, 7], year: 2027}
+  - {name: Chinese New Year, fixed_date: [2, 8], year: 2027}
+  - {name: Chinese New Year, fixed_date: [2, 13], year: 2029}
+  - {name: Chinese New Year, fixed_date: [2, 14], year: 2029}
+  - {name: Hari Raya Puasa, fixed_date: [2, 14], year: 2029}
+  - {name: Chinese New Year, fixed_date: [2, 17], year: 2026}
+  - {name: Chinese New Year, fixed_date: [2, 18], year: 2026}
+  - {name: Hari Raya Puasa, fixed_date: [2, 27], year: 2028}
+  - {name: Hari Raya Puasa, fixed_date: [2, 28], year: 2028}
+  - {name: Hari Raya Puasa, fixed_date: [3, 10], year: 2027}
+  - {name: Hari Raya Puasa, fixed_date: [3, 21], year: 2026}
+  - {name: Good Friday, variable_date: easter, offset: -2}
+  - {name: Hari Raya Haji, fixed_date: [4, 24], year: 2029}
+  - {name: Labour Day, fixed_date: [5, 1], substitute_rule: if sunday then next monday}
+  - {name: Hari Raya Haji, fixed_date: [5, 5], year: 2028}
+  - {name: Vesak Day, fixed_date: [5, 9], year: 2028}
+  - {name: Hari Raya Haji, fixed_date: [5, 17], year: 2027}
+  - {name: Vesak Day, fixed_date: [5, 20], year: 2027}
+  - {name: Hari Raya Haji, fixed_date: [5, 27], year: 2026}
+  - {name: Vesak Day, fixed_date: [5, 27], year: 2029}
+  - {name: Vesak Day (substitute day), fixed_date: [5, 28], year: 2029}
+  - {name: Vesak Day, fixed_date: [5, 31], year: 2026}
+  - {name: Vesak Day, fixed_date: [6, 1], year: 2026}
+  - {name: National Day, fixed_date: [8, 9], substitute_rule: if sunday then next monday}
+  - {name: Deepavali, fixed_date: [10, 17], year: 2028}
+  - {name: Deepavali, fixed_date: [10, 28], year: 2027}
+  - {name: Deepavali, fixed_date: [11, 5], year: 2029}
+  - {name: Deepavali, fixed_date: [11, 8], year: 2026}
+  - {name: Deepavali, fixed_date: [11, 9], year: 2026}
+  - {name: Christmas Day, fixed_date: [12, 25], substitute_rule: if sunday then next monday}

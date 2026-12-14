@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+---
+
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/PK.yaml
+
+PH:
+  - {name: یومِ یکجہتیِ کشمیر, fixed_date: [2, 5]}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [2, 14], year: 2029}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [2, 15], year: 2029}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [2, 16], year: 2029}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [2, 26], year: 2028}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [2, 27], year: 2028}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [2, 28], year: 2028}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [3, 9], year: 2027}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [3, 10], year: 2027}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [3, 11], year: 2027}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [3, 20], year: 2026}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [3, 21], year: 2026}
+  - {name: End of Ramadan (Eid al-Fitr), fixed_date: [3, 22], year: 2026}
+  - {name: یومِ پاکستان, fixed_date: [3, 23]}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [4, 24], year: 2029}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [4, 25], year: 2029}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [4, 26], year: 2029}
+  - {name: Labour Day, fixed_date: [5, 1]}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 5], year: 2028}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 6], year: 2028}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 7], year: 2028}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 16], year: 2027}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 17], year: 2027}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 18], year: 2027}
+  - {name: عاشورہ, fixed_date: [5, 22], year: 2029}
+  - {name: عاشورہ, fixed_date: [5, 23], year: 2029}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 27], year: 2026}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 28], year: 2026}
+  - {name: یومِ تکبیر, fixed_date: [5, 28]}
+  - {name: Feast of the Sacrifice (Eid al-Adha), fixed_date: [5, 29], year: 2026}
+  - {name: عاشورہ, fixed_date: [6, 2], year: 2028}
+  - {name: عاشورہ, fixed_date: [6, 3], year: 2028}
+  - {name: عاشورہ, fixed_date: [6, 14], year: 2027}
+  - {name: عاشورہ, fixed_date: [6, 15], year: 2027}
+  - {name: عاشورہ, fixed_date: [6, 24], year: 2026}
+  - {name: عاشورہ, fixed_date: [6, 25], year: 2026}
+  - {name: Birthday of Muhammad (Mawlid), fixed_date: [7, 24], year: 2029}
+  - {name: Birthday of Muhammad (Mawlid), fixed_date: [8, 3], year: 2028}
+  - {name: Birthday of Muhammad (Mawlid), fixed_date: [8, 14], year: 2027}
+  - {name: یومِ آزادی, fixed_date: [8, 14]}
+  - {name: Birthday of Muhammad (Mawlid), fixed_date: [8, 25], year: 2026}
+  - {name: یومِ اقبال, fixed_date: [11, 9]}
+  - {name: یومِ قائدِاعظم, fixed_date: [12, 25]}
