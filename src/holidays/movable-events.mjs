@@ -202,6 +202,7 @@ export function getMovableEventsForYear(year) {
         nextSaturday20Jun: getWeekdayOnOrAfter(6, new Date(year, 5, 20)),
         nextSaturday31Oct: getWeekdayOnOrAfter(6, new Date(year, 9, 31)),
         nextWednesday16Nov: getWeekdayOnOrAfter(3, new Date(year, 10, 16)),
+        mondayAfter27May: getWeekdayOnOrAfter(1, new Date(year, 4, 28)),
         naefelserFahrt: (() => {
             const thursday = getWeekdayOnOrAfter(4, new Date(year, 3, 2));
             const maundyThursday = new Date(year, 2, 28 + daysToSundayBeforeFullMoon - 3);
