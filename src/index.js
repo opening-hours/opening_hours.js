@@ -1788,7 +1788,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                             throw formatWarnErrorMessage(nrule, tokenOrLastIndex(tokens, fromBoundary.end),
                                 t('point in time', {
                                     'calc': (fromBoundary.kind === 'calculated' ? t('calculation') + ' ' : ''),
-                                    'libraryname': library_name
+                                    'libraryName': library_name
                                 }));
                         } else {
                             is_point_in_time = true;
@@ -1841,7 +1841,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     // Check at this later state in the if condition to get the correct position.
                     if (oh_mode === 0) {
                         throw formatWarnErrorMessage(nrule, at - 1,
-                            t('time range mode', {'libraryname': library_name}));
+                            t('time range mode', {'libraryName': library_name}));
                     }
 
                     is_point_in_time = true;
@@ -1850,7 +1850,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     at++;
                 } else if (oh_mode === 1 && !is_point_in_time) {
                     throw formatWarnErrorMessage(nrule, at_end_time,
-                        t('point in time mode', {'libraryname': library_name}));
+                        t('point in time mode', {'libraryName': library_name}));
                 }
 
                 if (typeof lat === 'string') { // lon will also be defined (see above)
@@ -2361,7 +2361,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
         }
         if (daysToken[0] > maxDifference) {
             throw formatWarnErrorMessage(nrule, at+2,
-                t('max differ', {'maxdiffer': maxDifference, 'name': t(nameKey)}));
+                t('max differ', {'maxDifference': maxDifference, 'name': t(nameKey)}));
         }
 
         const days = direction * daysToken[0];
@@ -2790,10 +2790,10 @@ export default function(value, nominatim_object, optional_conf_parm) {
                         tokens[at+4][4] = 'positive_number';
                         if (period < 2) {
                             throw formatWarnErrorMessage(nrule, at+4, t('week period less than 2', {
-                                'weekfrom': weekFrom, 'weekto': weekTo, 'period': period}));
+                                'weekFrom': weekFrom, 'weekTo': weekTo, 'period': period}));
                         } else if (period > 26) {
                             throw formatWarnErrorMessage(nrule, at+4, t('week period greater than 26', {
-                                'weekfrom': weekFrom
+                                'weekFrom': weekFrom
                             }));
                         }
                     }

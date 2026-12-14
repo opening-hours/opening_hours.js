@@ -68,12 +68,12 @@ en:
     month 31: "The day for {{month}} must be between 1 and 31."
     month 30: "Month {{month}} doesn’t have 31 days. The last day of {{month}} is day 30."
     month feb: "Month {{month}} either has 28 or 29 days (leap years)."
-    point in time: "hyphen (-) or open end (+) in time range {{calc}}expected. For working with points in time, the mode for {{libraryname}} has to be altered. Maybe wrong tag?"
+    point in time: "hyphen (-) or open end (+) in time range {{calc}}expected. For working with points in time, the mode for {{libraryName}} has to be altered. Maybe wrong tag?"
     calculation: calculation
     time range continue: Time range does not continue as expected
     period continue: 'Time period does not continue as expected. Example "/01:30".'
-    time range mode: '{{libraryname}} is running in "time range mode". Found point in time.'
-    point in time mode: '{{libraryname}} is running in "points in time mode". Found time range.'
+    time range mode: '{{libraryName}} is running in "time range mode". Found point in time.'
+    point in time mode: '{{libraryName}} is running in "points in time mode". Found time range.'
     outside current day: Time range starts outside of the current day
     two midnights: Time spanning more than two midnights not supported
     without minutes: 'Time range without minutes specified. Not very explicit! Please use this syntax instead "{{syntax}}".'
@@ -88,7 +88,7 @@ en:
     "] or more numbers": '"]" or more numbers expected.'
     additional rule no sense: 'An additional rule does not make sense here. Just use a ";" as rule separator. See https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification#explain:additional_rule_separator'
     unexpected token weekday range: "Unexpected token in weekday range: {{token}}"
-    max differ: "There should be no reason to differ more than {{maxdiffer}} days from a {{name}}. If so tell us …"
+    max differ: "There should be no reason to differ more than {{maxDifference}} days from a {{name}}. If so tell us …"
     max differ name constrained weekdays: constrained weekdays
     max differ name event like easter: event like Easter
     max differ name public holiday: public holiday
@@ -109,8 +109,8 @@ en:
     week range reverse: You have specified a week range in reverse order or leaping over a year. This is (currently) not supported.
     week negative: You have specified a week date less then one. A valid week date range is 1-53.
     week exceed: You have specified a week date greater then 53. A valid week date range is 1-53.
-    week period less than 2: 'You have specified a week period which is less than two. If you want to select the whole range from week {{weekfrom}} to week {{weekto}} then just omit the "/{{period}}".'
-    week period greater than 26: 'You have specified a week period which is greater than 26. 26.5 is the half of the maximum 53 week dates per year so a week date period greater than 26 would only apply once per year. Please specify the week selector as "week {{weekfrom}}" if that is what you want to express.'
+    week period less than 2: 'You have specified a week period which is less than two. If you want to select the whole range from week {{weekFrom}} to week {{weekTo}} then just omit the "/{{period}}".'
+    week period greater than 26: 'You have specified a week period which is greater than 26. 26.5 is the half of the maximum 53 week dates per year so a week date period greater than 26 would only apply once per year. Please specify the week selector as "week {{weekFrom}}" if that is what you want to express.'
     unexpected token week range: "Unexpected token in week range: {{token}}"
     unexpected token month range: "Unexpected token in month range: {{token}}"
     day range reverse: Range in wrong order. From day is greater than to day.
@@ -211,15 +211,15 @@ de:
     month 31: "Die Tagesangabe für {{month}} muss zwischen 1 und 31 liegen."
     month 30: "Der Monat {{month}} hat keine 31 Tage. Der letzte Tag von {{month}} ist Tag 30."
     month feb: '"Der Monat {{month}} hat entweder 28 oder 29 Tage (Schaltjahre)."'
-    point in time: "Erwarte Bindestrich (-) oder offenes Ende (+) in der Zeitspanne {{calc}}. Um mit Zeitpunkten zu arbeiten, muss der Modus für  {{libraryname}} umgestellt werden. Vielleicht falsches OSM-tag verwendet?"
+    point in time: "Erwarte Bindestrich (-) oder offenes Ende (+) in der Zeitspanne {{calc}}. Um mit Zeitpunkten zu arbeiten, muss der Modus für  {{libraryName}} umgestellt werden. Vielleicht falsches OSM-tag verwendet?"
     calculation: Berechnung
     time range continue: Die Zeitspanne geht nicht wie erwartet weiter
     period continue: 'Die Zeitspannen-Periode geht nicht wie erwartet weiter. Beispiel "/01:30".'
-    time range mode: '{{libraryname}} wurde im "Zeitspannen-Modus" aufgerufen. Zeitpunkt gefunden.'
+    time range mode: '{{libraryName}} wurde im "Zeitspannen-Modus" aufgerufen. Zeitpunkt gefunden.'
     time ranges: Zeitspannen
     week ranges: Wochen-Spannen
     holiday ranges: Feiertagen
-    point in time mode: '{{libraryname}} wurde im "Zeitpunkt-Modus" aufgerufen. Zeitspanne gefunden.'
+    point in time mode: '{{libraryName}} wurde im "Zeitpunkt-Modus" aufgerufen. Zeitspanne gefunden.'
     outside current day: Zeitspanne beginnt außerhalb des aktuellen Tages
     two midnights: Zeitspanne welche mehrmals Mitternacht beinhaltet wird nicht unterstützt
     without minutes: 'Zeitspanne ohne Minutenangabe angegeben. Das ist nicht sehr eindeutig! Bitte verwende stattdessen folgende Syntax "{{syntax}}".'
@@ -237,7 +237,7 @@ de:
       Benutze einfach ";" als Trenner für Regeln.
       Siehe https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification#explain:additional_rule_separator
     unexpected token weekday range: "Unerwartes Token in Tages-Spanne: {{token}}"
-    max differ: "Es sollte keinen Grund geben, mehr als {{maxdiffer}} Tage von einem {{name}} abzuweichen. Wenn nötig, teile uns dies bitte mit …"
+    max differ: "Es sollte keinen Grund geben, mehr als {{maxDifference}} Tage von einem {{name}} abzuweichen. Wenn nötig, teile uns dies bitte mit …"
     max differ name constrained weekdays: Wochentag mit Monatsbeschränkung
     max differ name event like easter: beweglichen Feiertag
     max differ name public holiday: Feiertag
@@ -258,12 +258,12 @@ de:
     week range reverse: Du hast eine Wochen-Spanne in umgekehrter Reihenfolge oder mehrere Jahre umfassende angegeben. Dies ist aktuell nicht unterstützt.
     week negative: Du hast eine Kalenderwoche kleiner 1 angegeben. Korrekte Angaben sind 1-53.
     week exceed: Du hast eine Kalenderwoche größer als 53 angegeben. Korrekte Angaben sind 1-53.
-    week period less than 2: 'Du hast eine Wochenperiode kleiner 2 angegeben. Wenn du die gesamte Spanne von {{weekfrom}} bis {{weekto}} angeben willst, lasse "/{{period}}" einfach weg.'
+    week period less than 2: 'Du hast eine Wochenperiode kleiner 2 angegeben. Wenn du die gesamte Spanne von {{weekFrom}} bis {{weekTo}} angeben willst, lasse "/{{period}}" einfach weg.'
     week period greater than 26: >-
       Du hast eine Wochen-Periode größer als 26 angegeben.
       26,5 ist die Hälfte des Maximums von 53 Wochen pro Jahr.
       Damit würde eine Periode größer als 26 nur einmal pro Jahr auftreten.
-      Bitte gibt den Wochen-Selektor als "week {{weekfrom}}" an, wenn es das ist, was du ausdrücken möchtest.
+      Bitte gibt den Wochen-Selektor als "week {{weekFrom}}" an, wenn es das ist, was du ausdrücken möchtest.
     unexpected token week range: "Unerwartetes Token in Wochen-Spanne: {{token}}"
     unexpected token month range: "Unerwartetes Token in Monats-Spanne: {{token}}"
     day range reverse: Zeitspanne in falscher Reihenfolge. Beginn ist größer als Ende.
@@ -380,15 +380,15 @@ fr:
     month 31: "Le numéro de jour pour {{month}} doit être compris entre 1 et 31."
     month 30: "Le mois {{month}} n'a pas 31 jours. Le dernier jour de {{month}} est le jour 30."
     month feb: '"Le mois {{month}} a soit 28 soit 29 jours (années bissextiles)."'
-    point in time: "Tiret (-) ou fin ouverte (+) attendu dans la plage horaire {{calc}}. Pour travailler avec des points dans le temps, le mode de {{libraryname}} doit être modifié. Peut-être un mauvais tag ?"
+    point in time: "Tiret (-) ou fin ouverte (+) attendu dans la plage horaire {{calc}}. Pour travailler avec des points dans le temps, le mode de {{libraryName}} doit être modifié. Peut-être un mauvais tag ?"
     calculation: Calcul
     time range continue: La plage horaire ne continue pas comme prévu.
     period continue: 'La période de plage horaire ne continue pas comme prévu. Exemple "/01:30".'
-    time range mode: '{{libraryname}} a été appelé en mode "plage horaire". Point dans le temps trouvé.'
+    time range mode: '{{libraryName}} a été appelé en mode "plage horaire". Point dans le temps trouvé.'
     time ranges: Plages horaires
     week ranges: Plages de semaines
     holiday ranges: Jours fériés
-    point in time mode: '{{libraryname}} a été appelé en mode "point dans le temps". Plage horaire trouvée.'
+    point in time mode: '{{libraryName}} a été appelé en mode "point dans le temps". Plage horaire trouvée.'
     outside current day: La plage horaire commence en dehors du jour actuel.
     two midnights: "La plage horaire couvrant plusieurs fois minuit n'est pas prise en charge."
     without minutes: 'Plage horaire spécifiée sans minutes. Ce n''est pas très précis ! Veuillez utiliser la syntaxe "{{syntax}}" à la place.'
@@ -406,7 +406,7 @@ fr:
       Utilisez simplement ";" comme séparateur de règles.
       Voir https://wiki.openstreetmap.org/wiki/Key:opening_hours/specification#explain:additional_rule_separator
     unexpected token weekday range: "Token inattendu dans la plage de jours : {{token}}"
-    max differ: "Il ne devrait pas y avoir de raison de s'écarter de plus de {{maxdiffer}} jours d'un {{name}}. Si nécessaire, veuillez nous en informer…"
+    max differ: "Il ne devrait pas y avoir de raison de s'écarter de plus de {{maxDifference}} jours d'un {{name}}. Si nécessaire, veuillez nous en informer…"
     max differ name constrained weekdays: jour de semaine contraint
     max differ name event like easter: événement comme Pâques
     max differ name public holiday: jour férié
@@ -427,12 +427,12 @@ fr:
     week range reverse: "Vous avez spécifié une plage de semaines en ordre inverse ou couvrant plusieurs années. Ceci n'est actuellement pas pris en charge."
     week negative: Vous avez spécifié un numéro de semaine inférieur à 1. Les valeurs valides sont 1-53.
     week exceed: Vous avez spécifié un numéro de semaine supérieur à 53. Les valeurs valides sont 1-53.
-    week period less than 2: 'Vous avez spécifié une période de semaine inférieure à 2. Si vous voulez sélectionner toute la plage de la semaine {{weekfrom}} à la semaine {{weekto}}, omettez simplement "/{{period}}".'
+    week period less than 2: 'Vous avez spécifié une période de semaine inférieure à 2. Si vous voulez sélectionner toute la plage de la semaine {{weekFrom}} à la semaine {{weekTo}}, omettez simplement "/{{period}}".'
     week period greater than 26: >-
       Vous avez spécifié une période de semaine supérieure à 26.
       26,5 est la moitié du maximum de 53 semaines par an,
       donc une période supérieure à 26 ne se produirait qu'une fois par an.
-      Veuillez spécifier le sélecteur de semaine comme "week {{weekfrom}}" si c'est ce que vous souhaitez exprimer.
+      Veuillez spécifier le sélecteur de semaine comme "week {{weekFrom}}" si c'est ce que vous souhaitez exprimer.
     unexpected token week range: "Token inattendu dans la plage de semaines : {{token}}"
     unexpected token month range: "Token inattendu dans la plage de mois : {{token}}"
     day range reverse: Plage dans le mauvais ordre. Le jour de début est supérieur au jour de fin.
