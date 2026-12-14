@@ -469,6 +469,10 @@ nl:
     off: gesloten
     SH: schoolvakantie
     PH: feestdagen
+pl:
+  pretty:
+    off: zamknięte
+    closed: zamknięte
 ru:
   pretty:
     off: закрыто
