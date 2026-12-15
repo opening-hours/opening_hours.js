@@ -1619,7 +1619,7 @@ var OpeningHoursBuilder = function() {};
 	 */
 	OpeningHoursBuilder.prototype.build = function(dateRanges) {
 		var rules = [];
-		var dateRange, ohrules, ohrule, ohruleAdded, ruleId, rangeGeneral, rangeGeneralFor;
+		var dateRange, ohRules, ohRule, ohRuleAdded, ruleId, rangeGeneral, rangeGeneralFor;
 
 		//Read each date range
 		for(var rangeId=0, l=dateRanges.length; rangeId < l; rangeId++) {
@@ -1653,51 +1653,51 @@ var OpeningHoursBuilder = function() {};
 					//Get rules for this date range
 					if(dateRange.definesTypicalWeek()) {
 						if(rangeGeneralFor != null) {
-							ohrules = this._buildWeekDiff(dateRange, dateRanges[rangeGeneralFor]);
+							ohRules = this._buildWeekDiff(dateRange, dateRanges[rangeGeneralFor]);
 						}
 						else {
-							ohrules = this._buildWeek(dateRange);
+							ohRules = this._buildWeek(dateRange);
 						}
 					}
 					else {
-						ohrules = this._buildDay(dateRange);
+						ohRules = this._buildDay(dateRange);
 					}
 
 					//Process each rule
-					for(var ohruleId=0, orl=ohrules.length; ohruleId < orl; ohruleId++) {
-						ohrule = ohrules[ohruleId];
-						ohruleAdded = false;
+					for(var ohRuleId=0, orl=ohRules.length; ohRuleId < orl; ohRuleId++) {
+						ohRule = ohRules[ohRuleId];
+						ohRuleAdded = false;
 						ruleId = 0;
 
 						//Try to add them to previously defined ones
-						while(!ohruleAdded && ruleId < rules.length) {
+						while(!ohRuleAdded && ruleId < rules.length) {
 							//Identical one
-							if(rules[ruleId].sameTime(ohrule)) {
+							if(rules[ruleId].sameTime(ohRule)) {
 								try {
-									for(var dateId=0, dl=ohrule.getDate().length; dateId < dl; dateId++) {
-										rules[ruleId].addDate(ohrule.getDate()[dateId]);
+									for(var dateId=0, dl=ohRule.getDate().length; dateId < dl; dateId++) {
+										rules[ruleId].addDate(ohRule.getDate()[dateId]);
 									}
-									ohruleAdded = true;
+									ohRuleAdded = true;
 								}
 								//If first date not same kind as in found rule, continue
 								catch(e) {
 									//But before, try to merge PH with always weekdays
 									if(
-										ohrule.getDate()[0].getWideType() == "holiday"
-										&& ohrule.getDate()[0].getWideValue() == "PH"
+										ohRule.getDate()[0].getWideType() == "holiday"
+										&& ohRule.getDate()[0].getWideValue() == "PH"
 										&& rules[ruleId].getDate()[0].getWideType() == "always"
 									) {
 										rules[ruleId].addPhWeekday();
-										ohruleAdded = true;
+										ohRuleAdded = true;
 									}
 									else if(
 										rules[ruleId].getDate()[0].getWideType() == "holiday"
 										&& rules[ruleId].getDate()[0].getWideValue() == "PH"
-										&& ohrule.getDate()[0].getWideType() == "always"
+										&& ohRule.getDate()[0].getWideType() == "always"
 									) {
-										ohrule.addPhWeekday();
-										rules[ruleId] = ohrule;
-										ohruleAdded = true;
+										ohRule.addPhWeekday();
+										rules[ruleId] = ohRule;
+										ohRuleAdded = true;
 									}
 									else {
 										ruleId++;
@@ -1710,24 +1710,24 @@ var OpeningHoursBuilder = function() {};
 						}
 
 						//If not, add as new rule
-						if(!ohruleAdded) {
-							rules.push(ohrule);
+						if(!ohRuleAdded) {
+							rules.push(ohRule);
 						}
 
 						//If some overwritten weekdays are still in last rule
-						if(ohruleId == orl - 1 && ohrule.hasOverwrittenWeekday()) {
+						if(ohRuleId == orl - 1 && ohRule.hasOverwrittenWeekday()) {
 							var ohruleOWD = new OhRule();
-							for(var ohruleDateId = 0; ohruleDateId < ohrule.getDate().length; ohruleDateId++) {
+							for(var ohruleDateId = 0; ohruleDateId < ohRule.getDate().length; ohruleDateId++) {
 								ohruleOWD.addDate(
 									new OhDate(
-										ohrule.getDate()[ohruleDateId].getWideValue(),
-										ohrule.getDate()[ohruleDateId].getWideType(),
-										ohrule.getDate()[ohruleDateId].getWdOver()
+										ohRule.getDate()[ohruleDateId].getWideValue(),
+										ohRule.getDate()[ohruleDateId].getWideType(),
+										ohRule.getDate()[ohruleDateId].getWdOver()
 									)
 								);
 							}
 							ohruleOWD.addTime(new OhTime());
-							ohrules.push(ohruleOWD);
+							ohRules.push(ohruleOWD);
 							orl++;
 						}
 					}
@@ -1804,7 +1804,7 @@ var OpeningHoursBuilder = function() {};
 		// 0 means nothing done with this day yet
 		// 8 means the day is off
 		// -8 means the day is off and should be shown
-		// 0<x<8 means the day have the openinghours of day x
+		// 0<x<8 means the day has the opening hours of day x
 		// -8<x<0 means nothing done with this day yet, but it intersects a
 		// range of days with same opening_hours
 		var daysStatus = [];
@@ -1913,7 +1913,7 @@ var OpeningHoursBuilder = function() {};
 		// 0 means nothing done with this day yet
 		// 8 means the day is off
 		// -8 means the day is off and should be shown
-		// 0<x<8 means the day have the openinghours of day x
+		// 0<x<8 means the day has the opening hours of day x
 		// -8<x<0 means nothing done with this day yet, but it intersects a
 		// range of days with same opening_hours
 		var daysStatus = [];

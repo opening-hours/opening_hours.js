@@ -27,72 +27,72 @@ export const OpeningHoursTable = {
         return date.toLocaleString('en', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit' });
     },
 
-    formatdate (now, nextchange, from) {
-        const now_daystart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const nextdays = (nextchange.getTime() - now_daystart.getTime()) / 1000 / 60 / 60 / 24;
+    formatDate (now, nextChange, from) {
+        const nowDayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const nextDays = (nextChange.getTime() - nowDayStart.getTime()) / 1000 / 60 / 60 / 24;
 
-        let timediff = '';
+        let timeDiff = '';
 
-        let delta = Math.floor((nextchange.getTime() - now.getTime()) / 1000 / 60); // delta is minutes
+        let delta = Math.floor((nextChange.getTime() - now.getTime()) / 1000 / 60); // delta is minutes
         if (delta < 60) {
-            timediff = `${i18next.t('words.in duration')} ${delta} ${this.plural(delta, 'words.time.minute')}`;
+            timeDiff = `${i18next.t('words.in duration')} ${delta} ${this.plural(delta, 'words.time.minute')}`;
         }
 
-        const deltaminutes = delta % 60;
+        const deltaMinutes = delta % 60;
         delta = Math.floor(delta / 60); // delta is now hours
 
-        if (delta < 48 && timediff === '') {
-            timediff =
+        if (delta < 48 && timeDiff === '') {
+            timeDiff =
                 `${i18next.t('words.in duration')} `
                 + `${delta} `
                 + `${this.plural(delta, 'words.time.hour')} `
                 + `${i18next.t('words.time.hours minutes sep')}`
-                + `${this.pad(deltaminutes)} `
-                + `${this.plural(deltaminutes, 'words.time.minute')}`;
+                + `${this.pad(deltaMinutes)} `
+                + `${this.plural(deltaMinutes, 'words.time.minute')}`;
         }
 
-        const deltahours = delta % 24;
+        const deltaHours = delta % 24;
         delta = Math.floor(delta / 24); // delta is now days
 
-        if (delta < 14 && timediff === '') {
-            timediff = `${i18next.t('words.in duration')} ${delta} ${this.plural(delta, 'words.time.day')
-            } ${deltahours} ${this.plural(deltahours, 'words.time.hour')}`;
-        } else if (timediff === '') {
-            timediff = `${i18next.t('words.in duration')} ${delta} ${this.plural(delta, 'words.time.day')}`;
+        if (delta < 14 && timeDiff === '') {
+            timeDiff = `${i18next.t('words.in duration')} ${delta} ${this.plural(delta, 'words.time.day')
+            } ${deltaHours} ${this.plural(deltaHours, 'words.time.hour')}`;
+        } else if (timeDiff === '') {
+            timeDiff = `${i18next.t('words.in duration')} ${delta} ${this.plural(delta, 'words.time.day')}`;
         }
-        let atday = '';
-        if (from ? (nextdays < 1) : (nextdays <= 1)) {
-            atday = i18next.t('words.today');
-        } else if (from ? (nextdays < 2) : (nextdays <= 2)) {
-            atday = i18next.t('words.tomorrow');
-        } else if (from ? (nextdays < 7) : (nextdays <= 7)) {
-            if (i18next.exists(`weekdays.days next week.${this.weekdays[nextchange.getDay()]}`)) {
-                atday = i18next.t(`weekdays.days next week.${this.weekdays[nextchange.getDay()]}`, {
-                    day: nextchange.toLocaleString(i18next.language, {weekday: 'long'})
+        let atDay = '';
+        if (from ? (nextDays < 1) : (nextDays <= 1)) {
+            atDay = i18next.t('words.today');
+        } else if (from ? (nextDays < 2) : (nextDays <= 2)) {
+            atDay = i18next.t('words.tomorrow');
+        } else if (from ? (nextDays < 7) : (nextDays <= 7)) {
+            if (i18next.exists(`weekdays.days next week.${this.weekdays[nextChange.getDay()]}`)) {
+                atDay = i18next.t(`weekdays.days next week.${this.weekdays[nextChange.getDay()]}`, {
+                    day: nextChange.toLocaleString(i18next.language, {weekday: 'long'})
                 });
             } else {
-                atday = i18next.t('weekdays.day next week', {
-                    day: nextchange.toLocaleString(i18next.language, {weekday: 'long'})
+                atDay = i18next.t('weekdays.day next week', {
+                    day: nextChange.toLocaleString(i18next.language, {weekday: 'long'})
                 });
             }
         }
 
-        let month_name = nextchange.toLocaleString(i18next.language, {month: 'long'});
-        const month_name_match = month_name.match(/\(([^|]+?)\|.*\)/);
-        if (month_name_match && typeof month_name_match[1] === 'string') {
+        let monthName = nextChange.toLocaleString(i18next.language, {month: 'long'});
+        const monthNameMatch = monthName.match(/\(([^|]+?)\|.*\)/);
+        if (monthNameMatch && typeof monthNameMatch[1] === 'string') {
             /* The language has multiple words for the month (nominative, subjective).
              * Use the first one.
              * https://github.com/opening-hours/opening_hours_map/issues/41
              */
-            month_name = month_name_match[1];
+            monthName = monthNameMatch[1];
         }
 
-        const atdate = `${nextchange.getDate()} ${month_name}`;
+        const atDate = `${nextChange.getDate()} ${monthName}`;
         const res = [];
 
-        if (atday !== '') res.push(atday);
-        if (atdate !== '') res.push(atdate);
-        if (timediff !== '') res.push(timediff);
+        if (atDay !== '') res.push(atDay);
+        if (atDate !== '') res.push(atDate);
+        if (timeDiff !== '') res.push(timeDiff);
 
         return res.join(', ');
     },
@@ -139,8 +139,8 @@ export const OpeningHoursTable = {
             let is_open      = it.getState();
             let unknown      = it.getUnknown();
             let state_string = it.getStateString(true);
-            let prevdate = date;
-            let curdate  = date;
+            let prevDate = date;
+            let curDate  = date;
 
             const rowData = {
                 date: new Date(date),
@@ -149,19 +149,19 @@ export const OpeningHoursTable = {
                 isToday: date.getDay() === date_today.getDay()
             };
 
-            while (has_next_change && it.advance() && curdate.getTime() - date.getTime() < 24 * 60 * 60 * 1000) {
-                curdate = it.getDate();
+            while (has_next_change && it.advance() && curDate.getTime() - date.getTime() < 24 * 60 * 60 * 1000) {
+                curDate = it.getDate();
 
                 // Use local clock time (not elapsed ms) so bars stay aligned
                 // with labels on DST transition days.
-                const crossesMidnight = prevdate.getDay() !== curdate.getDay();
+                const crossesMidnight = prevDate.getDay() !== curDate.getDay();
 
-                const from = this.dayPercent(prevdate);
-                const to = crossesMidnight ? 100 : this.dayPercent(curdate);
+                const from = this.dayPercent(prevDate);
+                const to = crossesMidnight ? 100 : this.dayPercent(curDate);
 
                 const stateClass = is_open ? 'open' : (unknown ? 'unknown' : 'closed');
-                const timeFrom = this.formatHM(prevdate);
-                const timeTo = crossesMidnight ? '24:00' : this.formatHM(curdate);
+                const timeFrom = this.formatHM(prevDate);
+                const timeTo = crossesMidnight ? '24:00' : this.formatHM(curDate);
 
                 // Use current state_string for this period (before advancing)
                 const currentStateString = state_string;
@@ -176,7 +176,7 @@ export const OpeningHoursTable = {
                     rowData.text.push(text);
                 }
 
-                prevdate = curdate;
+                prevDate = curDate;
                 is_open      = it.getState();
                 unknown      = it.getUnknown();
                 state_string = it.getStateString(true);
@@ -215,7 +215,7 @@ export const OpeningHoursTable = {
         const rows = tableData.map(row => {
             const isToday = row.date.getDay() === date_today.getDay();
             const isEndWeek = (row.date.getDay() + 1) % 7 === date_today.getDay();
-            const rowClass = isToday ? ' class="today"' : (isEndWeek ? ' class="endweek"' : '');
+            const rowClass = isToday ? ' class="today"' : (isEndWeek ? ' class="end-week"' : '');
             const dayClass = row.date.getDay() % 6 === 0 ? 'weekend' : 'workday';
             const weekdayName = this.getLocalizedWeekday(row.date);
 
@@ -241,7 +241,7 @@ export const OpeningHoursTable = {
     },
 
     drawTableAndComments (oh, it, evalDate, warnings = [], publicHolidayContext = {}) {
-        const prevdate          = it.getDate();
+        const prevDate          = it.getDate();
         const unknown           = it.getUnknown();
         const currentState      = it.getState();
         const state_string_past = it.getStateString(true);
@@ -280,7 +280,7 @@ export const OpeningHoursTable = {
             if (it.getState() !== currentState) {
                 nextRealChangeDate = it.getDate();
                 nextRealStateString = it.getStateString(false);
-                time_diff = (nextRealChangeDate.getTime() - prevdate.getTime()) / 1000 + 60;
+                time_diff = (nextRealChangeDate.getTime() - prevDate.getTime()) / 1000 + 60;
             } else {
                 // Keep advancing until we find a real state change
                 // Limit iterations to prevent infinite loops with complex values
@@ -291,14 +291,14 @@ export const OpeningHoursTable = {
                     if (it.getState() !== currentState) {
                         nextRealChangeDate = it.getDate();
                         nextRealStateString = it.getStateString(false);
-                        time_diff = (nextRealChangeDate.getTime() - prevdate.getTime()) / 1000 + 60;
+                        time_diff = (nextRealChangeDate.getTime() - prevDate.getTime()) / 1000 + 60;
                         break;
                     }
                 }
             }
 
             if (nextRealChangeDate) {
-                const timeString = this.formatdate(prevdate, nextRealChangeDate, true);
+                const timeString = this.formatDate(prevDate, nextRealChangeDate, true);
                 // Use "opens again" or "closes again" based on what will happen
                 const translationKey = nextRealStateString === 'open' ? 'texts.opens again' : 'texts.closes again';
                 const statusText = i18next.t(translationKey);
@@ -318,7 +318,7 @@ export const OpeningHoursTable = {
         const upcomingChanges = this.generateUpcomingChanges(oh, evalDate, 5);
         output += this.generateUpcomingChangesHTML(upcomingChanges, evalDate);
 
-        output += this.drawTable(it, prevdate, has_next_change, evalDate);
+        output += this.drawTable(it, prevDate, has_next_change, evalDate);
 
         if (oh.isWeekStable()) {
             output += `<p><b>${i18next.t('texts.week stable')}</b></p>`;
@@ -360,9 +360,9 @@ export const OpeningHoursTable = {
     },
 
     formatUpcomingChangeTime(currentDate, changeDate) {
-        const now_daystart = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
-        const change_daystart = new Date(changeDate.getFullYear(), changeDate.getMonth(), changeDate.getDate());
-        const daysDiff = Math.round((change_daystart.getTime() - now_daystart.getTime()) / (1000 * 60 * 60 * 24));
+        const nowDayStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), currentDate.getDate());
+        const changeDayStart = new Date(changeDate.getFullYear(), changeDate.getMonth(), changeDate.getDate());
+        const daysDiff = Math.round((changeDayStart.getTime() - nowDayStart.getTime()) / (1000 * 60 * 60 * 24));
 
         const timeStr = this.formatHM(changeDate);
 
