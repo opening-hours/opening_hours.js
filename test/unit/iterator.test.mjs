@@ -225,6 +225,55 @@ test('movable event selectors consume optional day offsets', () => {
     }
 });
 
+const publicHolidayLocation = {
+    address: {
+        country_code: 'de',
+        state: 'Baden-Württemberg',
+    },
+};
+
+test('public holiday selectors support long weekends around holidays (#750)', () => {
+    const oh = new opening_hours(
+        'Sa 09:00-12:00; Su,PH off; PH -2 days Sa off; PH +1 day Sa off',
+        publicHolidayLocation
+    );
+
+    // Saturday before Easter Monday (2026-04-06).
+    assert.equal(oh.getState(new Date(2026, 3, 4, 10)), false);
+    // Saturday after Labour Day on Friday (2026-05-01).
+    assert.equal(oh.getState(new Date(2026, 4, 2, 10)), false);
+    // Ordinary Saturday.
+    assert.equal(oh.getState(new Date(2026, 2, 28, 10)), true);
+});
+
+test('public holiday selectors accept offsets up to seven days across year boundaries', () => {
+    const sevenDaysBefore = new opening_hours('PH -7 days', publicHolidayLocation);
+    const twoDaysAfter = new opening_hours('PH +2 days', publicHolidayLocation);
+
+    // 2027-01-01 is New Year's Day.
+    assert.equal(sevenDaysBefore.getState(new Date(2026, 11, 25, 12)), true);
+    assert.equal(sevenDaysBefore.getState(new Date(2026, 11, 24, 12)), false);
+    // 2026-12-25 and 2026-12-26 are Christmas Day and Boxing Day.
+    assert.equal(twoDaysAfter.getState(new Date(2026, 11, 27, 12)), true);
+    assert.equal(twoDaysAfter.getState(new Date(2026, 11, 29, 12)), false);
+
+    assert.throws(
+        () => new opening_hours('PH -8 days', publicHolidayLocation),
+        /differ more than 7 days/
+    );
+});
+
+test('public holiday iterator skips internal year boundaries', () => {
+    const oh = new opening_hours('PH +1 day', publicHolidayLocation);
+    const start = new Date(2026, 11, 30, 12);
+    const holiday = new Date(2027, 0, 2);
+    const iterator = oh.getIterator(start);
+
+    assert.equal(iterator.advance(new Date(2027, 0, 4)), true);
+    assert.deepEqual(iterator.getDate(), holiday);
+    assert.equal(iterator.getState(), true);
+});
+
 test('time range errors mark the whole time, including calculated variable times', () => {
     for (const marked of [
         '10:00',

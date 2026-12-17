@@ -4,91 +4,88 @@
 /** @typedef {Array<[Date, string]>} DatedPublicHolidays */
 
 /**
- * @param {Date} date Date to convert.
- * @param {boolean} [includeYear] Whether to include the year.
- * @returns {number} Numeric value for comparison without the time.
+ * @param {Date} date Date to normalize.
+ * @returns {Date} Midnight of the same calendar day.
  */
-function getDateNumber(date, includeYear) {
-    return (includeYear ? (date.getFullYear() * 10000) : 0)
-        + (date.getMonth() * 100)
-        + date.getDate();
+function startOfDay(date) {
+    return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+/**
+ * Find the earliest public holiday on or after a day.
+ *
+ * A shift and a substitute can each move a holiday by up to seven days.
+ * The day offset can move it further across a year boundary.
+ * @param {Date} day Start of the day to search from.
+ * @param {number} dayOffset Day offset from the public holiday.
+ * @param {(year: number) => DatedPublicHolidays} getHolidaysForYear Resolves holidays for one year.
+ * @returns {[Date, string]|undefined} Holiday date and name, if one is known.
+ */
+function findNextHoliday(day, dayOffset, getHolidaysForYear) {
+    const year = day.getFullYear();
+    const maxShift = 14 + Math.abs(dayOffset);
+    const lastPreviousYearDay = new Date(year, 0, maxShift);
+    const firstNextYearDay = new Date(year + 1, 0, 1 - maxShift);
+    const firstYear = day <= lastPreviousYearDay ? year - 1 : year;
+    /** @type {[Date, string]|undefined} */
+    let earliest;
+
+    for (let searchYear = firstYear; searchYear <= year + 1; searchYear++) {
+        if (searchYear > year && earliest && startOfDay(earliest[0]) < firstNextYearDay) {
+            break;
+        }
+
+        const holiday = getHolidaysForYear(searchYear)
+            .find(([holidayDate]) => startOfDay(holidayDate) >= day);
+        if (holiday && (!earliest || holiday[0] < earliest[0])) {
+            earliest = holiday;
+        }
+    }
+    return earliest;
+}
+
+/**
+ * @param {number} dayOffset Offset from the public holiday.
+ * @param {string} holidayName Public holiday name.
+ * @returns {string} Display name for the offset holiday.
+ */
+function formatOffsetName(dayOffset, holidayName) {
+    if (dayOffset === 0) {
+        return holidayName;
+    }
+
+    const amount = Math.abs(dayOffset);
+    const days = amount === 1 ? 'Day' : `${amount} days`;
+    const direction = dayOffset > 0 ? 'after' : 'before';
+    return `${days} ${direction} ${holidayName}`;
 }
 
 /**
  * @param {Date} date Date to inspect.
- * @param {[number, number]} addDays Day offset and parser-token count.
+ * @param {number} dayOffset Day offset from the public holiday.
  * @param {(year: number) => DatedPublicHolidays} getHolidaysForYear Resolves holidays for one year.
  * @returns {{isHoliday: true, name: string, next: Date}|{isHoliday: false, next: Date}}
- *     Holiday state and the next state transition.
+ *     Holiday state and next date to re-evaluate.
  */
-export function getPublicHolidayState(date, addDays, getHolidaysForYear) {
-    const year = date.getFullYear();
-    const holidays = getHolidaysForYear(year);
-    const dateNumber = getDateNumber(date, true);
+export function getPublicHolidayState(date, dayOffset, getHolidaysForYear) {
+    const day = startOfDay(date);
+    const nextHoliday = findNextHoliday(day, dayOffset, getHolidaysForYear);
+    const nextYear = new Date(day.getFullYear() + 1, 0, 1);
 
-    for (const holiday of holidays) {
-        const holidayDate = holiday[0];
-        const holidayDateNumber = getDateNumber(holidayDate, true);
-        if (dateNumber < holidayDateNumber) {
-            if (addDays[0] > 0) {
-                const lastYearHolidays = getHolidaysForYear(year - 1);
-                const lastHoliday = lastYearHolidays[lastYearHolidays.length - 1];
-                const lastHolidayDateNumber = getDateNumber(lastHoliday[0], true);
-                if (dateNumber < lastHolidayDateNumber) {
-                    return {
-                        isHoliday: false,
-                        next: lastHoliday[0],
-                    };
-                }
-                if (dateNumber === lastHolidayDateNumber) {
-                    return {
-                        isHoliday: true,
-                        name: 'Day after ' + lastHoliday[1],
-                        next: new Date(
-                            lastHoliday[0].getFullYear(),
-                            lastHoliday[0].getMonth(),
-                            lastHoliday[0].getDate() + 1
-                        ),
-                    };
-                }
-            }
-            return {
-                isHoliday: false,
-                next: holidayDate,
-            };
-        }
-        if (dateNumber === holidayDateNumber) {
-            return {
-                isHoliday: true,
-                name: (addDays[0] > 0 ? 'Day after ' : (addDays[0] < 0 ? 'Day before ' : ''))
-                    + holiday[1],
-                next: new Date(year, date.getMonth(), date.getDate() + 1),
-            };
-        }
+    // A holiday from a later nominal year might precede a candidate in the next year.
+    if (nextHoliday === undefined || nextHoliday[0] >= nextYear) {
+        return { isHoliday: false, next: nextYear };
     }
 
-    if (addDays[0] < 0) {
-        const nextYearHolidays = getHolidaysForYear(year + 1);
-        const firstHoliday = nextYearHolidays[0];
-        if (dateNumber === getDateNumber(firstHoliday[0], true)) {
-            return {
-                isHoliday: true,
-                name: 'Day before ' + firstHoliday[1],
-                next: new Date(
-                    firstHoliday[0].getFullYear(),
-                    firstHoliday[0].getMonth(),
-                    firstHoliday[0].getDate() + 1
-                ),
-            };
-        }
+    const [holidayDate, holidayName] = nextHoliday;
+    const holidayDay = startOfDay(holidayDate);
+    if (holidayDay.getTime() !== day.getTime()) {
+        return { isHoliday: false, next: holidayDay };
     }
 
     return {
-        isHoliday: false,
-        next: new Date(
-            holidays[0][0].getFullYear() + 1,
-            holidays[0][0].getMonth(),
-            holidays[0][0].getDate()
-        ),
+        isHoliday: true,
+        name: formatOffsetName(dayOffset, holidayName),
+        next: new Date(day.getFullYear(), day.getMonth(), day.getDate() + 1),
     };
 }

@@ -2387,7 +2387,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
             throw formatLibraryBugMessage('Invalid holiday token.');
         }
         if (holidayType === 'PH') {
-            const addDays = getMoveDays(tokens, at + 1, 1, 'max differ name public holiday');
+            const addDays = getMoveDays(tokens, at + 1, 7, 'max differ name public holiday');
             const selector = createPublicHolidaySelector(getMatchingPublicHolidays(), addDays);
             targetArray.push(selector);
             return at + 1 + addDays[1];
@@ -2509,7 +2509,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
      */
     function createPublicHolidaySelector(applyingHolidays, addDays) {
         return function(date) {
-            const state = getPublicHolidayState(date, addDays, function(year) {
+            const state = getPublicHolidayState(date, addDays[0], function(year) {
                 return getApplyingHolidaysForYear(applyingHolidays, year, addDays);
             });
             return [state.isHoliday, state.next, state.isHoliday ? state.name : undefined];

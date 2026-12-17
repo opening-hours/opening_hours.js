@@ -5651,7 +5651,7 @@ test.addShouldFail('Incorrect syntax which should throw an error', [
         'Sa[1,3-6]' + value_suffix,
         'Sa[1,3-.]' + value_suffix,
         'Sa[1,3,.]' + value_suffix,
-        'PH + 2 day' + value_suffix, // Normally moving PH one day is everything you will need. Handling more than one move day would be harder to implement correctly.
+        'PH + 8 day' + value_suffix,
         'Su-PH' + value_suffix,      // not accepted syntax
         '2012, Jan' + value_suffix,
         'easter + 370 days' + value_suffix,
