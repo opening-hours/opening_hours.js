@@ -634,7 +634,7 @@ Almost everything from opening_hours definition is supported, as well as some ex
     - [United states][ph-us] (Some special cases are [currently not handled](https://github.com/opening-hours/opening_hours.js/issues/69#issuecomment-74103181))
     - [Vietnam][ph-vn] (Lunar calendar-based public holidays cannot currently be calculated by the library and are missing. See https://github.com/opening-hours/opening_hours.js/pull/388)
 
-  - **EXT:** Supports limited calculations based on public holidays (e.g. `Sa,PH -1 day open`). The only two possibilities are currently +1 and -1. All other cases are not handled. This seems to be enough because the only thing which is really used is -1.
+  - **EXT:** Supports limited calculations based on public holidays (e.g. `Sa,PH -1 day open`). Offsets of up to 7 days before or after a public holiday are supported (e.g. `PH -2 days`, `PH +1 day`).
 
 - Support for school holidays (`SH 10:00-14:00`).
 

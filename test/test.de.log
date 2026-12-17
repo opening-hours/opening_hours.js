@@ -2342,8 +2342,8 @@ Sa[1,3- <--- ("]" oder weitere Zahlen erwartet.)
 "Incorrect syntax which should throw an error" for "Sa[1,3,.]; 00:23-00:42 unknown "warning at correct position?"": [32m[1mPASSED[22m[39m
 Sa[1,3,. <--- (Unexpected token in number range: timesep)
 
-"Incorrect syntax which should throw an error" for "PH + 2 day; 00:23-00:42 unknown "warning at correct position?"": [32m[1mPASSED[22m[39m
-PH + 2 day <--- (Es sollte keinen Grund geben, mehr als 1 Tage von einem Feiertag abzuweichen. Wenn nötig, teile uns dies bitte mit …)
+"Incorrect syntax which should throw an error" for "PH + 8 day; 00:23-00:42 unknown "warning at correct position?"": [32m[1mPASSED[22m[39m
+PH + 8 day <--- (Es sollte keinen Grund geben, mehr als 7 Tage von einem Feiertag abzuweichen. Wenn nötig, teile uns dies bitte mit …)
 
 "Incorrect syntax which should throw an error" for "Su-PH; 00:23-00:42 unknown "warning at correct position?"": [32m[1mPASSED[22m[39m
 Su- <--- (Unerwartetes Zeichen: "-" Das bedeutet, dass die Syntax an dieser Stelle nicht erkannt werden konnte.) 
