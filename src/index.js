@@ -737,13 +737,12 @@ export default function(value, nominatim_object, optional_conf_parm) {
              */
 
             const wide_range_selector_order = [ 'year', 'month', 'week', 'holiday' ];
-            const small_range_selector_order = [ 'weekday', 'time', '24/7', 'state', 'comment'];
 
             // How many times was a selector_type used per rule? {{{
             /** @type {Array<Record<string, number[]>>} */
             const used_selectors = [];
-            /** @type {string[][]} */
-            const used_selectors_types_array = [];
+            /** @type {Array<Array<{type: string, end: number}>>} */
+            const selectorSequences = [];
             /** @type {Record<string, boolean>} */
             const has_token = {};
 
@@ -757,7 +756,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 // console.log(rule_tokens);
 
                 used_selectors[nrule] = {};
-                used_selectors_types_array[nrule] = [];
+                selectorSequences[nrule] = [];
 
                 do {
                     selector_start_end_type = getSelectorRange(rule_tokens, selector_start_end_type[1]);
@@ -780,13 +779,16 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     } else {
                         used_selectors[nrule][selector_start_end_type[2]].push(selector_start_end_type[1]);
                     }
-                    used_selectors_types_array[nrule].push(selector_start_end_type[2]);
+                    selectorSequences[nrule].push({
+                        type: selector_start_end_type[2],
+                        end: selector_start_end_type[1],
+                    });
 
                     selector_start_end_type[1]++;
                 } while (selector_start_end_type[1] < rule_tokens.length);
             }
             // console.log('used_selectors: ' + JSON.stringify(used_selectors, null, '    '));
-            // console.log('used_selectors_types_array: ' + JSON.stringify(used_selectors_types_array, null, '    '));
+            // console.log('selectorSequences: ' + JSON.stringify(selectorSequences, null, '    '));
             /* }}} */
 
             for (let nrule = 0; nrule < used_selectors.length; nrule++) {
@@ -847,22 +849,20 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 }
                 /* }}} */
                 /* Check for valid use of <separator_for_readability> {{{ */
-                for (let i = 0; i < used_selectors_types_array[nrule].length - 1; i++) {
-                    const selector_type = used_selectors_types_array[nrule][i];
-                    const next_selector_type = used_selectors_types_array[nrule][i+1];
-                    if (   (   wide_range_selector_order.includes(selector_type)
-                            && wide_range_selector_order.includes(next_selector_type)
-                        ) || ( small_range_selector_order.includes(selector_type)
-                            && small_range_selector_order.includes(next_selector_type))
-                        ) {
-
-                        if (matchTokens(rule_tokens, used_selectors[nrule][selector_type][0], 'timesep')) {
-                            parsing_warnings.push([nrule, used_selectors[nrule][selector_type][0],
-                                'separator_for_readability',
-                                t('separator_for_readability'),
-                                new_tokens
-                            ]);
-                        }
+                const selectorSequence = selectorSequences[nrule];
+                for (let i = 1; i < selectorSequence.length; i++) {
+                    const previous = selectorSequence[i - 1];
+                    const current = selectorSequence[i];
+                    const hasColon = matchTokens(rule_tokens, previous.end, 'timesep');
+                    const previousIsWideRange = wide_range_selector_order.includes(previous.type)
+                        || (previous.type === 'comment' && hasColon);
+                    const currentIsWideRange = wide_range_selector_order.includes(current.type);
+                    if (hasColon && previousIsWideRange === currentIsWideRange) {
+                        parsing_warnings.push([nrule, previous.end,
+                            'separator_for_readability',
+                            t('separator_for_readability'),
+                            new_tokens
+                        ]);
                     }
                 }
                 /* }}} */
@@ -971,9 +971,9 @@ export default function(value, nominatim_object, optional_conf_parm) {
             /* }}} */
 
             /* Check if value consists of multiple rules each only using a time selector {{{ */
-            if (used_selectors_types_array.length > 1
-                    &&  used_selectors_types_array.every(function (el){
-                            return el.length === 1 && el[0] === 'time';
+            if (selectorSequences.length > 1
+                    && selectorSequences.every(function (sequence) {
+                            return sequence.length === 1 && sequence[0].type === 'time';
                         })
                     ) {
                 parsing_warnings.push([ -1, 0,
