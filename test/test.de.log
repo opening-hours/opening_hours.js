@@ -2547,10 +2547,10 @@ We 12:00-18:00,, <--- (Unerwartetes Zeichen: "," Das bedeutet, dass die Syntax a
 Mo[2] - 7 days <--- (Es sollte keinen Grund geben, mehr als 6 Tage von einem Wochentag mit Monatsbeschränkung abzuweichen. Wenn nötig, teile uns dies bitte mit …)
 
 "Missing information (e.g. country or holidays not known to opening_hours.js)" for "PH": [32m[1mPASSED[22m[39m
-Der Ländercode fehlt. Dieser wird benötigt um die korrekten Feiertage zu bestimmen (siehe in der README wie dieser anzugeben ist)
+Der Ländercode fehlt. Dieser wird benötigt, um die korrekten Kalenderdaten zu bestimmen (siehe README, wie er anzugeben ist).
 
 "Missing information (e.g. country or holidays not known to opening_hours.js)" for "SH": [32m[1mPASSED[22m[39m
-Der Ländercode fehlt. Dieser wird benötigt um die korrekten Feiertage zu bestimmen (siehe in der README wie dieser anzugeben ist)
+Der Ländercode fehlt. Dieser wird benötigt, um die korrekten Kalenderdaten zu bestimmen (siehe README, wie er anzugeben ist).
 
 "opening_hours.js is in the wrong mode." for "Mo sunrise,sunset": [32m[1mPASSED[22m[39m
 Mo sunrise, <--- (Erwarte Bindestrich (-) oder offenes Ende (+) in der Zeitspanne . Um mit Zeitpunkten zu arbeiten, muss der Modus für  opening_hours.js umgestellt werden. Vielleicht falsches OSM-tag verwendet?)
@@ -2606,13 +2606,11 @@ sunrise-( <--- (Die Zeitspanne geht nicht wie erwartet weiter)
 "Time range does not continue as expected for mode === 2." for "sunrise-sunset,(; 00:23-00:42 unknown "warning at correct position?"": [32m[1mPASSED[22m[39m
 sunrise-sunset,( <--- (Missing variable time (e.g. sunrise) after: "(")
 
-Bei der Auswertung des Wertes "Mo-Fr 10:00-20:00; PH off" ist ein Fehler aufgetreten. Du kannst dies korrigieren, indem du das Problem löst und in Form eines Pull Requests oder Patches zum Projekt beiträgst: https://github.com/opening-hours/opening_hours.js. PH ist für das Land none nicht definiert.
 "PH with non-existing address." for "Mo-Fr 10:00-20:00; PH off": [32m[1mPASSED[22m[39m
-Bei der Auswertung des Wertes "Mo-Fr 10:00-20:00; PH off" ist ein Fehler aufgetreten. Du kannst dies korrigieren, indem du das Problem löst und in Form eines Pull Requests oder Patches zum Projekt beiträgst: https://github.com/opening-hours/opening_hours.js. PH ist für das Land none nicht definiert.
+Der Ländercode fehlt. Dieser wird benötigt, um die korrekten Kalenderdaten zu bestimmen (siehe README, wie er anzugeben ist).
 
-Bei der Auswertung des Wertes "Mo-Fr 10:00-20:00; SH off" ist ein Fehler aufgetreten. Du kannst dies korrigieren, indem du das Problem löst und in Form eines Pull Requests oder Patches zum Projekt beiträgst: https://github.com/opening-hours/opening_hours.js. SH ist für das Land none nicht definiert.
 "SH with non-existing address." for "Mo-Fr 10:00-20:00; SH off": [32m[1mPASSED[22m[39m
-Bei der Auswertung des Wertes "Mo-Fr 10:00-20:00; SH off" ist ein Fehler aufgetreten. Du kannst dies korrigieren, indem du das Problem löst und in Form eines Pull Requests oder Patches zum Projekt beiträgst: https://github.com/opening-hours/opening_hours.js. SH ist für das Land none nicht definiert.
+Der Ländercode fehlt. Dieser wird benötigt, um die korrekten Kalenderdaten zu bestimmen (siehe README, wie er anzugeben ist).
 
 "Trying to trigger "Missing minutes in time range after" for mode === 0." for "Mon-Sun 14-": [32m[1mPASSED[22m[39m
 Mon-Sun 14- <--- (Missing time separator in time range after: "number")

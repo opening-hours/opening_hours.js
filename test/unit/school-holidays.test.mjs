@@ -51,6 +51,62 @@ test('public API evaluates stable synthetic school holidays', () => {
     assert.equal(value.getState(new Date(2050, 2, 21, 12)), false);
 });
 
+function assertError(evaluate, expected, unexpected = []) {
+    assert.throws(evaluate, error => typeof error === 'string'
+        && expected.every(part => error.includes(part))
+        && unexpected.every(part => !error.includes(part)));
+}
+
+test('missing calendar data names its source and configured location', () => {
+    const cases = [
+        ['SH', { country_code: 'us', state: 'Indiana' },
+            ['opening-hours/opening_hours.js/blob/HEAD/src/holidays/README.md', 'for country us and state Indiana.']],
+        ['PH', { country_code: 'xx' },
+            ['opening-hours/opening_hours.js/blob/HEAD/src/holidays/README.md', 'for country xx.']],
+        ['SH', { country_code: 'xx', state: 'Example' },
+            ['for country xx and state Example.']],
+        ['PH', { country_code: 'ad', state: 'Andorra la Vella' },
+            ['for country ad and state Andorra la Vella.']],
+        ['SH', { country_code: 'de' }, ['for country de.']],
+    ];
+    for (const [type, address, expected] of cases) {
+        assertError(
+            () => new opening_hours(type, { address }),
+            [...expected, 'See https://'],
+            ['undefined', 'submit a pull request'],
+        );
+    }
+});
+
+test('missing calendar data explains bundled and upstream updates', () => {
+    assertError(
+        () => new opening_hours('SH', xa).getState(new Date(2052, 4, 1, 12)),
+        [
+            'needed to evaluate 2052',
+            'See https://',
+        ],
+    );
+});
+
+test('missing calendar data is localized', () => {
+    for (const [locale, location] of [['de', 'für us'], ['fr', 'pour le pays us']]) {
+        assertError(
+            () => new opening_hours('SH', { address: { country_code: 'us' } }, { locale }),
+            [location, 'https://github.com/opening-hours/opening_hours.js/blob/HEAD/src/holidays/README.md'],
+            ['undefined'],
+        );
+    }
+});
+
+test('missing country codes include placeholder values', () => {
+    const addresses = [{}, { country_code: 'none', state: 'None' }, { country_code: 'null', state: 'null' }];
+    for (const type of ['PH', 'SH']) {
+        for (const address of addresses) {
+            assertError(() => new opening_hours(type, { address }), ['Country code missing']);
+        }
+    }
+});
+
 test('public API combines synthetic school holidays with other selectors', () => {
     const value = new opening_hours('SH Mo-We; 2050 Jun 21 off', xa);
     const start = new Date(2050, 5, 19, 0);
