@@ -5,9 +5,9 @@
 
 This library supports both **Public Holidays (PH)** and **School Holidays (SH)** for various countries:
 
-- **Total**: 52 countries with holiday data (PH and/or SH)
+- **Total**: 67 countries with holiday data (PH and/or SH)
 - **School Holidays**: 33 countries (all via [OpenHolidays API](https://openholidaysapi.org))
-- **Public Holidays**: 37 countries (defined in YAML files)
+- **Public Holidays**: 65 countries (defined in YAML files, compared with [date-holidays](https://github.com/commenthol/date-holidays))
 
 School holiday data is generated from the local OpenHolidays data submodule and merged with YAML holiday definitions using:
 ```bash
@@ -15,6 +15,18 @@ node scripts/generate-holiday-definitions.mjs
 ```
 
 This generates `src/holidays/generated-openholidays.mjs` which consolidates all holiday definitions.
+
+## Contributing calendar data
+
+Check the original data source before opening an issue in this repository:
+
+- **Public Holidays (`PH`)**: contribute missing or incorrect data to [date-holidays](https://github.com/commenthol/date-holidays). Once it is available upstream, it must still be synchronized with the local YAML definition.
+- **School Holidays (`SH`)**: contribute missing or incorrect data to [OpenHolidays API data](https://github.com/openpotato/openholidaysapi.data). Regenerate `src/holidays/generated-openholidays.mjs` after updating the submodule.
+
+If the upstream repository already contains the required data, opening_hours.js needs a data update rather than a new upstream contribution.
+
+For the background and broader discussion about consolidating holiday data, see [issue #300](https://github.com/opening-hours/opening_hours.js/issues/300).
+
 ## Deciding which holidays do apply
 
 Because each country/culture has it‘s own important dates/events, holidays are defined on a country level. The country wide definition can be overwritten as needed by more specific definitions. Because this library works with the OSM ecosystem, those boundaries are based on OSM.
