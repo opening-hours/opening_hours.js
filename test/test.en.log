@@ -2547,10 +2547,10 @@ We 12:00-18:00,, <--- (Unexpected token: "," This means that the syntax is not v
 Mo[2] - 7 days <--- (There should be no reason to differ more than 6 days from a constrained weekdays. If so tell us …)
 
 "Missing information (e.g. country or holidays not known to opening_hours.js)" for "PH": [32m[1mPASSED[22m[39m
-Country code missing which is needed to select the correct holidays (see README how to provide it)
+Country code missing which is needed to select the correct calendar data (see README how to provide it)
 
 "Missing information (e.g. country or holidays not known to opening_hours.js)" for "SH": [32m[1mPASSED[22m[39m
-Country code missing which is needed to select the correct holidays (see README how to provide it)
+Country code missing which is needed to select the correct calendar data (see README how to provide it)
 
 "opening_hours.js is in the wrong mode." for "Mo sunrise,sunset": [32m[1mPASSED[22m[39m
 Mo sunrise, <--- (hyphen (-) or open end (+) in time range expected. For working with points in time, the mode for opening_hours.js has to be altered. Maybe wrong tag?)
@@ -2606,13 +2606,11 @@ sunrise-( <--- (Time range does not continue as expected)
 "Time range does not continue as expected for mode === 2." for "sunrise-sunset,(; 00:23-00:42 unknown "warning at correct position?"": [32m[1mPASSED[22m[39m
 sunrise-sunset,( <--- (Missing variable time (e.g. sunrise) after: "(")
 
-An error occurred during evaluation of the value "Mo-Fr 10:00-20:00; PH off". Please submit a pull request: https://github.com/opening-hours/opening_hours.js. There are no holidays (PH) defined for country none.
 "PH with non-existing address." for "Mo-Fr 10:00-20:00; PH off": [32m[1mPASSED[22m[39m
-An error occurred during evaluation of the value "Mo-Fr 10:00-20:00; PH off". Please submit a pull request: https://github.com/opening-hours/opening_hours.js. There are no holidays (PH) defined for country none.
+Country code missing which is needed to select the correct calendar data (see README how to provide it)
 
-An error occurred during evaluation of the value "Mo-Fr 10:00-20:00; SH off". Please submit a pull request: https://github.com/opening-hours/opening_hours.js. There are no holidays (SH) defined for country none.
 "SH with non-existing address." for "Mo-Fr 10:00-20:00; SH off": [32m[1mPASSED[22m[39m
-An error occurred during evaluation of the value "Mo-Fr 10:00-20:00; SH off". Please submit a pull request: https://github.com/opening-hours/opening_hours.js. There are no holidays (SH) defined for country none.
+Country code missing which is needed to select the correct calendar data (see README how to provide it)
 
 "Trying to trigger "Missing minutes in time range after" for mode === 0." for "Mon-Sun 14-": [32m[1mPASSED[22m[39m
 Mon-Sun 14- <--- (Missing time separator in time range after: "number")

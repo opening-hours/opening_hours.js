@@ -61,6 +61,18 @@ const holidayDefinitions = holiday_definitions;
 /** @typedef {import('opening_hours').nominatim_object} NominatimObject */
 
 /**
+ * @param {unknown} value Nominatim address value.
+ * @returns {string|undefined} Usable value without placeholder sentinels.
+ */
+function getAddressString(value) {
+    if (typeof value !== 'string') {
+        return undefined;
+    }
+    const trimmed = value.trim();
+    return trimmed && !/^(none|null)$/i.test(trimmed) ? trimmed : undefined;
+}
+
+/**
  * @typedef {{matching_rule: number|undefined, matching_rule_other: number|undefined,
  *     deviation_for_time: Record<string, ('getState'|'getUnknown'|'getComment')[]>}} OpeningHoursEqualityDifference
  */
@@ -129,14 +141,7 @@ function getStateFromAddress(address, countryCode) {
         }
     }
 
-    if (typeof address.state === 'string') {
-        return address.state;
-    }
-    if (typeof address.county === 'string') {
-        return address.county;
-    }
-
-    return undefined;
+    return getAddressString(address.state) ?? getAddressString(address.county);
 }
 
 /**
@@ -211,9 +216,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
     let lon;
     if (typeof nominatim_object === 'object' && nominatim_object !== null) {
         if (typeof nominatim_object.address === 'object') {
-            if (typeof nominatim_object.address.country_code === 'string') {
-                location_cc = nominatim_object.address.country_code;
-            }
+            location_cc = getAddressString(nominatim_object.address.country_code);
             location_state = getStateFromAddress(nominatim_object.address, location_cc);
         }
 
@@ -706,6 +709,30 @@ export default function(value, nominatim_object, optional_conf_parm) {
         message = t(text_template, { 'value': value, 'url': repository_url, 'message': message });
         console.error(message);
         return message;
+    } /* }}} */
+
+    /**
+     * Format an error caused by missing calendar data. {{{
+     * @param {HolidayType} type Holiday type whose source data is missing.
+     * @param {string} [message] Details about the missing data; defaults to the configured location.
+     * @returns {string} Formatted error message.
+     */
+    function formatMissingCalendarDataMessage(type, message) {
+        if (message === undefined) {
+            const key = location_state ? 'no holiday definition state' : 'no holiday definition';
+            message = t(key, {
+                'name': type,
+                'cc': location_cc,
+                'state': location_state,
+            });
+        }
+        const error = t('calendar data missing', {
+            'value': value,
+            'url': repository_url + '/blob/HEAD/src/holidays/README.md',
+            'message': ' ' + message,
+        });
+        console.error(error);
+        return error;
     } /* }}} */
 
     /**
@@ -2490,10 +2517,9 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 return [state.isHoliday, state.next, state.isHoliday ? state.name : undefined];
             }
 
-            throw formatLibraryBugMessage(t('no SH definition', {
-                'name': '',
+            throw formatMissingCalendarDataMessage('SH', t('no SH definition', {
                 'year': date.getFullYear(),
-            }), 'library bug PR only');
+            }));
         };
     }
     /* }}} */
@@ -2542,10 +2568,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
 
         const countryDefinitions = holidayDefinitions[location_cc];
         if (!countryDefinitions) {
-            throw formatLibraryBugMessage(t('no holiday definition', {
-                'name': type,
-                'cc': location_cc,
-            }), 'library bug PR only');
+            throw formatMissingCalendarDataMessage(type);
         }
 
         const stateDefinition = typeof location_state === 'string'
@@ -2568,18 +2591,8 @@ export default function(value, nominatim_object, optional_conf_parm) {
     function getMatchingPublicHolidays() {
         const definitions = getHolidayDefinitionsAtLocation('PH');
         const holidays = selectPublicHolidays(definitions.country, definitions.state, location_state);
-        if (!holidays) {
-            throw formatLibraryBugMessage(t('no holiday definition state', {
-                'name': 'PH',
-                'cc': location_cc,
-                'state': location_state,
-            }), 'library bug PR only');
-        }
-        if (holidays.length === 0) {
-            throw formatLibraryBugMessage(t('no holiday definition', {
-                'name': 'PH',
-                'cc': location_cc,
-            }), 'library bug PR only');
+        if (!holidays || holidays.length === 0) {
+            throw formatMissingCalendarDataMessage('PH');
         }
         return holidays;
     }
@@ -2600,11 +2613,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
             throw formatLibraryBugMessage('Missing school holiday dates.');
         }
         if (holidays.length === 0) {
-            throw formatLibraryBugMessage(t('no holiday definition state', {
-                'name': 'SH',
-                'cc': location_cc,
-                'state': location_state,
-            }), 'library bug PR only');
+            throw formatMissingCalendarDataMessage('SH');
         }
         return holidays;
     }

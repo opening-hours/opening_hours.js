@@ -22,7 +22,7 @@ en:
     conf param mode invalid: 'The optional_conf_parm["mode"] parameter is a invalid number. Gave {{given}}, expected one of the following numbers: {{allowed}}.'
     conf param unknown type: 'The optional_conf_parm["{{key}}"] parameter is of unknown type. Given {{given}}, expected {{expected}}.'
     library bug: 'An error occurred during evaluation of the value "{{value}}". Please file a bug report or pull request: {{url}}.{{message}}'
-    library bug PR only: 'An error occurred during evaluation of the value "{{value}}". Please submit a pull request: {{url}}.{{message}}'
+    calendar data missing: 'Cannot evaluate "{{value}}":{{message}} See {{url}} for details.'
     use multi: 'You have used {{count}} {{part2}} Rules can be separated by ";".'
     selector multi 2a: "{{what}} in one rule. You may only use one in one rule."
     selector multi 2b: 'not connected {{what}} in one rule. This is probably an error. Equal selector types can (and should) always be written in conjunction separated by comma. Example for time ranges "12:00-13:00,15:00-18:00". Example for weekdays "Mo-We,Fr".'
@@ -94,10 +94,10 @@ en:
     max differ name public holiday: public holiday
     adding 0: Adding 0 does not change the date. Please omit this.
     unexpected token holiday: "Unexpected token (holiday parser): {{token}}"
-    no holiday definition: "There are no holidays ({{name}}) defined for country {{cc}}."
-    no holiday definition state: "There are no holidays ({{name}}) defined for country {{cc}} and state {{state}}."
-    no country code: Country code missing which is needed to select the correct holidays (see README how to provide it)
-    no SH definition: "School holiday {{name}}not defined for the year {{year}}."
+    no holiday definition: "No {{name}} calendar data for country {{cc}}."
+    no holiday definition state: "No {{name}} calendar data for country {{cc}} and state {{state}}."
+    no country code: Country code missing which is needed to select the correct calendar data (see README how to provide it)
+    no SH definition: "School holiday data needed to evaluate {{year}} is unavailable."
     movable no formula: "Movable day {{name}} can not not be calculated. Please add the formula how to calculate it."
     movable not in year: "The movable day {{name}} plus {{days}} days is not in the year of the movable day anymore. Currently not supported."
     year range one year: 'A year range in which the start year is equal to the end year does not make sense. Please remove the end year. E.g. "{{year}} May 23"'
@@ -168,7 +168,7 @@ de:
     conf param mode invalid: 'Der optional_conf_parm["mode"]-Parameter ist eine ungültige Zahl. Gegeben: {{given}}, erwartet: Eine der Zahlen: {{allowed}}.'
     conf param unknown type: 'Der optional_conf_parm["{{key}}"] Parameter hat einen unbekannten Typ. Gegeben: {{given}}, erwartet: {{expected}}.'
     library bug: 'Bei der Auswertung des Wertes "{{value}}" ist ein Fehler aufgetreten. Bitte melde diesen Fehler oder korrigiere diesen mittels eines Pull Requests oder Patches: {{url}}.{{message}}'
-    library bug PR only: 'Bei der Auswertung des Wertes "{{value}}" ist ein Fehler aufgetreten. Du kannst dies korrigieren, indem du das Problem löst und in Form eines Pull Requests oder Patches zum Projekt beiträgst: {{url}}.{{message}}'
+    calendar data missing: '"{{value}}" kann nicht ausgewertet werden:{{message}} Details: {{url}}'
     use multi: 'Du hast {{count}} {{part2}} Einzelne Regeln können mit ";" getrennt werden.'
     selector multi 2a: "{{what}} in einer Regel benutzt. Du kannst nur einen davon je Regel verwenden"
     selector multi 2b: 'nicht verbundene {{what}} in einer Regel benutzt. Das ist vermutlich ein Fehler. Gleiche Selektoren können (und sollten) immer zusammen und durch Kommas getrennt geschrieben werden. Beispiel für Zeitspannen "12:00-13:00,15:00-18:00". Beispiel für Wochentage "Mo-We,Fr".'
@@ -243,10 +243,10 @@ de:
     max differ name public holiday: Feiertag
     adding 0: Addition von 0 verändert das Datum nicht. Bitte weglassen.
     unexpected token holiday: "Unerwarteter Token (in Feiertags-Auswertung): {{token}}"
-    no holiday definition: "{{name}} ist für das Land {{cc}} nicht definiert."
-    no holiday definition state: "{{name}} ist für das Land {{cc}} und Bundesland {{state}} nicht definiert."
-    no country code: Der Ländercode fehlt. Dieser wird benötigt um die korrekten Feiertage zu bestimmen (siehe in der README wie dieser anzugeben ist)
-    no SH definition: "Die Schulferien {{name}}sind für das Jahr {{year}} nicht definiert"
+    no holiday definition: "Keine {{name}}-Kalenderdaten für {{cc}}."
+    no holiday definition state: "Keine {{name}}-Kalenderdaten für Land {{cc}} und Bundesland {{state}}."
+    no country code: Der Ländercode fehlt. Dieser wird benötigt, um die korrekten Kalenderdaten zu bestimmen (siehe README, wie er anzugeben ist).
+    no SH definition: "Für die Auswertung von {{year}} benötigte Schulferiendaten sind nicht verfügbar."
     movable no formula: "Der bewegliche Feiertag {{name}} kann nicht berechnet werden. Bitte füge eine entsprechende Formel hinzu."
     movable not in year: "Der bewegliche Feiertag {{name}} plus {{days}} Tage befindet sich nicht mehr im selben Jahr. Aktuell nicht unterstützt."
     year range one year: 'Eine Jahres-Spanne mit gleichem Jahr als Beginn und Ende ergibt keinen Sinn. Bitte entferne das Ende-Jahr. zum Beispiel: "{{year}} May 23"'
@@ -335,7 +335,7 @@ fr:
     conf param mode invalid: 'Le paramètre optional_conf_parm["mode"] est un nombre invalide. Donné : {{given}}, attendu : l''un des nombres : {{allowed}}.'
     conf param unknown type: 'Le paramètre optional_conf_parm["{{key}}"] a un type inconnu. Donné : {{given}}, attendu : {{expected}}.'
     library bug: 'Une erreur s''est produite lors de l''évaluation de la valeur "{{value}}". Veuillez signaler ce bug ou le corriger via une pull request ou un patch : {{-url}}.{{message}}'
-    library bug PR only: 'Une erreur s''est produite lors de l''évaluation de la valeur "{{value}}". Vous pouvez corriger cela en résolvant le problème et en contribuant sous forme de pull request ou de patch : {{-url}}.{{message}}'
+    calendar data missing: 'Impossible d''évaluer "{{value}}" :{{message}} Détails : {{-url}}'
     use multi: 'Vous avez utilisé {{count}} {{-part2}} Les règles séparées peuvent être séparées par ";".'
     selector multi 2a: "{{what}} utilisé dans une règle. Vous ne pouvez en utiliser qu'un par règle."
     selector multi 2b: '{{what}} non connectés utilisés dans une règle. C''est probablement une erreur. Les sélecteurs identiques peuvent (et doivent) toujours être écrits ensemble, séparés par des virgules. Exemple pour les plages horaires "12:00-13:00,15:00-18:00". Exemple pour les jours de la semaine "Mo-We,Fr".'
@@ -412,10 +412,10 @@ fr:
     max differ name public holiday: jour férié
     adding 0: "L'addition de 0 ne modifie pas la date. Veuillez l'omettre."
     unexpected token holiday: "Token inattendu (dans l'évaluation des jours fériés) : {{token}}"
-    no holiday definition: "{{name}} n'est pas défini pour le pays {{cc}}."
-    no holiday definition state: "{{name}} n'est pas défini pour le pays {{cc}} et la région {{state}}."
-    no country code: Le code pays est manquant. Il est nécessaire pour déterminer les jours fériés corrects (voir le README pour savoir comment le spécifier).
-    no SH definition: "Les vacances scolaires {{name}} ne sont pas définies pour l'année {{year}}."
+    no holiday definition: "Aucune donnée de calendrier {{name}} pour le pays {{cc}}."
+    no holiday definition state: "Aucune donnée de calendrier {{name}} pour le pays {{cc}} et la région {{state}}."
+    no country code: Le code pays est manquant. Il est nécessaire pour déterminer les données de calendrier correctes (voir le README pour savoir comment le spécifier).
+    no SH definition: "Les données de vacances scolaires nécessaires pour évaluer l'année {{year}} ne sont pas disponibles."
     movable no formula: "Le jour férié mobile {{name}} ne peut pas être calculé. Veuillez ajouter une formule correspondante."
     movable not in year: "Le jour férié mobile {{name}} plus {{days}} jours ne se trouve plus dans la même année. Actuellement non pris en charge."
     year range one year: 'Une plage d''années avec la même année comme début et fin n''a pas de sens. Veuillez supprimer l''année de fin. Par exemple : "{{year}} May 23".'
