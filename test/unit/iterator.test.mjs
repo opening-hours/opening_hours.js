@@ -52,6 +52,27 @@ test('a colon comment is not treated as a time separator', () => {
     assert.deepEqual(oh.getStructuredWarnings(), []);
 });
 
+test('a comment followed by a colon can replace wide range selectors', () => {
+    for (const value of [
+        '"days announced by owner": Mo 09:00-17:00',
+        '"days announced by owner": 09:00-17:00',
+        '"days announced by owner": open',
+    ]) {
+        const oh = new opening_hours(value);
+        const iterator = oh.getIterator(localDate(10));
+
+        assert.equal(iterator.getUnknown(), true, value);
+        assert.equal(iterator.getComment(), 'days announced by owner', value);
+        assert.deepEqual(oh.getStructuredWarnings(), [], value);
+    }
+
+    const invalidCombination = new opening_hours('"days announced by owner": Jan 09:00-17:00');
+    assert.deepEqual(
+        invalidCombination.getStructuredWarnings().map(warning => warning.type),
+        ['separator_for_readability']
+    );
+});
+
 test('a comma comment is not treated as an additional rule', () => {
     const iterator = new opening_hours('Mo open "," 09:00-17:00').getIterator(localDate(10));
 
@@ -67,7 +88,12 @@ test('readability colons are tolerated only away from rule boundaries and time r
     assert.equal(iterator.getState(), true);
     assert.equal(iterator.getUnknown(), false);
 
-    for (const value of [': Mo 09:00-17:00', 'Mo:', 'Mo 09:00-17:00: open']) {
+    for (const value of [
+        ': Mo 09:00-17:00',
+        'Mo:',
+        'Mo 09:00-17:00: open',
+        '"days announced by owner":',
+    ]) {
         assert.throws(() => new opening_hours(value), /Unexpected token/);
     }
 });
