@@ -34,20 +34,52 @@ const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
+const lines = rl[Symbol.asyncIterator]();
+let inputClosed = false;
+rl.once('close', () => {
+    inputClosed = true;
+});
 
-fs.readFile(jsonFile, 'utf8', function (error, jsonText) {
-    if (error) {
-        console.error(styleText('red', `Error: ${error.message}`));
-        process.exit(1);
+/**
+ * Ask a question in the interactive terminal.
+ * @param {string} prompt - Text to display before reading input.
+ * @returns {Promise<string | null>} User response, or null on end of input.
+ */
+async function ask(prompt) {
+    if (inputClosed) {
+        process.stdout.write(prompt);
+    } else {
+        rl.setPrompt(prompt);
+        rl.prompt();
     }
-    const tagInfoExport = JSON.parse(jsonText);
+    const { value, done } = await lines.next();
+    return done ? null : value;
+}
 
-    rl.setPrompt('regex search> ');
-    rl.prompt();
+let jsonText;
+try {
+    jsonText = await fs.promises.readFile(jsonFile, 'utf8');
+} catch (error) {
+    console.error(styleText('red', `Error: ${error instanceof Error ? error.message : error}`));
+    process.exit(1);
+}
+const tagInfoExport = JSON.parse(jsonText);
 
-    rl.on('line', function(regexInput) {
-        if (regexInput.match(/^\s*$/)) {
-            process.exit(0);
+try {
+    await runInteractiveSearch();
+} finally {
+    rl.close();
+}
+
+async function runInteractiveSearch() {
+    while (true) {
+        const regexInput = await ask('regex search> ');
+        if (regexInput === null) {
+            console.log('\n\nBye');
+            return;
+        }
+        if (regexInput.trim() === '') {
+            return;
         }
 
         /** @type {RegExp | false} */
@@ -81,23 +113,15 @@ fs.readFile(jsonFile, 'utf8', function (error, jsonText) {
                 if (matches.length < pageWidth) {
                     printMatches(matches);
                 } else {
-                    rl.question('Print values? ', function(answer) {
-                        if (answer.match(/^y/i))
-                            printMatches(matches);
-                        console.log();
-                        rl.prompt();
-                    });
-                    return;
+                    const answer = await ask('Print values? ');
+                    if (answer !== null && answer.match(/^y/i))
+                        printMatches(matches);
                 }
             }
         }
         console.log();
-        rl.prompt();
-    }).on('close', function() {
-        console.log('\n\nBye');
-        process.exit(0);
-    });
-});
+    }
+}
 
 /**
  * Print the matched tag values.
