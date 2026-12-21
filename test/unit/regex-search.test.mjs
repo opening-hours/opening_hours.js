@@ -35,6 +35,20 @@ function runSearch(input) {
     }
 }
 
+test('regex search suggests full and limited downloads when the default export is missing', () => {
+    const directory = mkdtempSync(path.join(tmpdir(), 'opening-hours-regex-search-'));
+
+    try {
+        const result = spawnSync(process.execPath, [script], { cwd: directory, encoding: 'utf8' });
+        assert.ifError(result.error);
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /Download all values:\n {2}make export\.opening_hours\.json\b/);
+        assert.match(result.stderr, /Download a limited number \(example; adjust MAX_VALUES\):\n {2}make export\.opening_hours\.json MAX_VALUES=10000/);
+    } finally {
+        rmSync(directory, { recursive: true, force: true });
+    }
+});
+
 test('regex search preserves buffered input for follow-up questions', () => {
     const output = runSearch('Mo-Fr\ny\n\n');
 

@@ -27,6 +27,10 @@ if (args.length === 0) {
 
 if (!fs.existsSync(jsonFile)) {
     console.error(styleText('red', `JSON file not found: ${jsonFile}`));
+    if (args.length === 0) {
+        console.error(`Download all values:\n  make ${defaultJsonFile}`);
+        console.error(`Download a limited number (example; adjust MAX_VALUES):\n  make ${defaultJsonFile} MAX_VALUES=10000`);
+    }
     process.exit(1);
 }
 
@@ -82,6 +86,7 @@ try {
     rl.close();
 }
 
+/** Run the interactive search until input is blank or ends. */
 async function runInteractiveSearch() {
     while (true) {
         const regexInput = await ask('regex search> ');
