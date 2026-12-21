@@ -207,6 +207,8 @@ test('single-month day ranges respect explicit years', () => {
     assert.equal(oh.getState(new Date(2099, 0, 1, 12)), false);
     assert.equal(oh.getState(new Date(2099, 0, 3, 12)), true);
     assert.equal(oh.getState(new Date(2099, 0, 5, 12)), false);
+    assert.deepEqual(oh.getStatePair(new Date(2099, 0, 5)).slice(0, 2), [false, undefined]);
+    assert.equal(oh.getNextChange(new Date(2099, 0, 5), new Date(2101, 0, 1)), undefined);
     assert.equal(oh.getState(new Date(2100, 0, 3, 12)), false);
 });
 
