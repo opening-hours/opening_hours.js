@@ -17,37 +17,85 @@ import { styleText } from 'node:util';
  */
 
 const pageWidth = 20;
+const defaultJsonFile = 'export.opening_hours.json';
+const args = process.argv.slice(2);
+const jsonFile = args[0] || defaultJsonFile;
 
-const args = process.argv.splice(2);
-let jsonFile = args[0];
-if (typeof jsonFile === 'undefined') {
-    jsonFile = 'export.opening_hours:kitchen.json';
+if (args.length === 0) {
     console.info(styleText('blue', `No JSON file specified; using default: ${jsonFile}`));
 }
 
 if (!fs.existsSync(jsonFile)) {
     console.error(styleText('red', `JSON file not found: ${jsonFile}`));
+    if (args.length === 0) {
+        console.error(`Download all values:\n  make ${defaultJsonFile}`);
+        console.error(`Download a limited number (example; adjust MAX_VALUES):\n  make ${defaultJsonFile} MAX_VALUES=10000`);
+    }
     process.exit(1);
 }
+
+/** @typedef {{ value: string, count: number }} TagInfoEntry */
+/** @typedef {{ data: TagInfoEntry[] }} TagInfoExport */
+
+/** @type {TagInfoExport} */
+let tagInfoExport;
+try {
+    tagInfoExport = JSON.parse(fs.readFileSync(jsonFile, 'utf8'));
+} catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(styleText('red', `Could not read ${jsonFile}: ${message}`));
+    process.exit(1);
+}
+
+if (!Array.isArray(tagInfoExport?.data)) {
+    console.error(styleText('red', `Invalid Taginfo export: ${jsonFile} has no data array`));
+    process.exit(1);
+}
+
+console.info(`Loaded ${jsonFile}.`);
 
 const rl = readline.createInterface({
     input: process.stdin,
     output: process.stdout
 });
+const lines = rl[Symbol.asyncIterator]();
+let inputClosed = false;
+rl.once('close', () => {
+    inputClosed = true;
+});
 
-fs.readFile(jsonFile, 'utf8', function (error, jsonText) {
-    if (error) {
-        console.error(styleText('red', `Error: ${error.message}`));
-        process.exit(1);
+/**
+ * Ask a question in the interactive terminal.
+ * @param {string} prompt - Text to display before reading input.
+ * @returns {Promise<string | null>} User response, or null on end of input.
+ */
+async function ask(prompt) {
+    if (inputClosed) {
+        process.stdout.write(prompt);
+    } else {
+        rl.setPrompt(prompt);
+        rl.prompt();
     }
-    const tagInfoExport = JSON.parse(jsonText);
+    const { value, done } = await lines.next();
+    return done ? null : value;
+}
 
-    rl.setPrompt('regex search> ');
-    rl.prompt();
+try {
+    await runInteractiveSearch();
+} finally {
+    rl.close();
+}
 
-    rl.on('line', function(regexInput) {
-        if (regexInput.match(/^\s*$/)) {
-            process.exit(0);
+/** Run the interactive search until input is blank or ends. */
+async function runInteractiveSearch() {
+    while (true) {
+        const regexInput = await ask('regex search> ');
+        if (regexInput === null) {
+            console.log('\n\nBye');
+            return;
+        }
+        if (regexInput.trim() === '') {
+            return;
         }
 
         /** @type {RegExp | false} */
@@ -81,23 +129,15 @@ fs.readFile(jsonFile, 'utf8', function (error, jsonText) {
                 if (matches.length < pageWidth) {
                     printMatches(matches);
                 } else {
-                    rl.question('Print values? ', function(answer) {
-                        if (answer.match(/^y/i))
-                            printMatches(matches);
-                        console.log();
-                        rl.prompt();
-                    });
-                    return;
+                    const answer = await ask('Print values? ');
+                    if (answer !== null && answer.match(/^y/i))
+                        printMatches(matches);
                 }
             }
         }
         console.log();
-        rl.prompt();
-    }).on('close', function() {
-        console.log('\n\nBye');
-        process.exit(0);
-    });
-});
+    }
+}
 
 /**
  * Print the matched tag values.
