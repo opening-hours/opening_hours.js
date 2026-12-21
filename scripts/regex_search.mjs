@@ -17,11 +17,11 @@ import { styleText } from 'node:util';
  */
 
 const pageWidth = 20;
+const defaultJsonFile = 'export.opening_hours.json';
+const args = process.argv.slice(2);
+const jsonFile = args[0] || defaultJsonFile;
 
-const args = process.argv.splice(2);
-let jsonFile = args[0];
-if (typeof jsonFile === 'undefined') {
-    jsonFile = 'export.opening_hours:kitchen.json';
+if (args.length === 0) {
     console.info(styleText('blue', `No JSON file specified; using default: ${jsonFile}`));
 }
 
@@ -29,6 +29,26 @@ if (!fs.existsSync(jsonFile)) {
     console.error(styleText('red', `JSON file not found: ${jsonFile}`));
     process.exit(1);
 }
+
+/** @typedef {{ value: string, count: number }} TagInfoEntry */
+/** @typedef {{ data: TagInfoEntry[] }} TagInfoExport */
+
+/** @type {TagInfoExport} */
+let tagInfoExport;
+try {
+    tagInfoExport = JSON.parse(fs.readFileSync(jsonFile, 'utf8'));
+} catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(styleText('red', `Could not read ${jsonFile}: ${message}`));
+    process.exit(1);
+}
+
+if (!Array.isArray(tagInfoExport?.data)) {
+    console.error(styleText('red', `Invalid Taginfo export: ${jsonFile} has no data array`));
+    process.exit(1);
+}
+
+console.info(`Loaded ${jsonFile}.`);
 
 const rl = readline.createInterface({
     input: process.stdin,
@@ -55,15 +75,6 @@ async function ask(prompt) {
     const { value, done } = await lines.next();
     return done ? null : value;
 }
-
-let jsonText;
-try {
-    jsonText = await fs.promises.readFile(jsonFile, 'utf8');
-} catch (error) {
-    console.error(styleText('red', `Error: ${error instanceof Error ? error.message : error}`));
-    process.exit(1);
-}
-const tagInfoExport = JSON.parse(jsonText);
 
 try {
     await runInteractiveSearch();
