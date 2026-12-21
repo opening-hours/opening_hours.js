@@ -65,13 +65,15 @@ test('regex search honors a buffered negative follow-up response', () => {
 test('regex search exits on end of input', () => {
     const output = runSearch('');
 
-    assert.match(output, /Bye/);
+    assert.match(output, /regex search> $/);
 });
 
-test('regex search exits on whitespace-only input', () => {
-    const output = runSearch(' \t \n');
+test('regex search continues after whitespace-only input', () => {
+    const output = runSearch(' \t \nMo-Fr\nn\n');
 
-    assert.doesNotMatch(output, /Bye|Matched|Did not match/);
+    assert.match(output, /Send SIGINT/);
+    assert.match(output, /Print values\? /);
+    assert.doesNotMatch(output, /Matched \(count:/);
 });
 
 test('regex search reads the final buffered answer before end of input', () => {
@@ -79,13 +81,12 @@ test('regex search reads the final buffered answer before end of input', () => {
 
     assert.match(output, /Print values\? /);
     assert.match(output, /Matched \(count: 20\):/);
-    assert.match(output, /Bye/);
+    assert.match(output, /regex search> $/);
 });
 
 test('regex search exits when input ends at a follow-up question', () => {
     const output = runSearch('Mo-Fr\n');
 
-    assert.match(output, /Print values\? /);
+    assert.match(output, /Print values\? \(y\/n\) $/);
     assert.doesNotMatch(output, /Matched \(count:/);
-    assert.match(output, /Bye/);
 });
