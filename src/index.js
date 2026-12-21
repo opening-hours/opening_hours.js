@@ -3026,6 +3026,15 @@ export default function(value, nominatim_object, optional_conf_parm) {
     function dateAtNextMonth(date, month) {
         return new Date(date.getFullYear(), month < date.getMonth() ? month + 12 : month);
     }
+
+    /**
+     * @param {Date} date Current date.
+     * @param {boolean} hasExplicitYear Whether the year was specified.
+     * @returns {Date|undefined} First day of the next year, or undefined for an explicit year.
+     */
+    function dateAtNextYear(date, hasExplicitYear) {
+        return hasExplicitYear ? undefined : new Date(date.getFullYear() + 1, 0, 1);
+    }
     /* }}} */
 
     /**
@@ -3040,7 +3049,6 @@ export default function(value, nominatim_object, optional_conf_parm) {
      */
     function createMonthdaySelector(year, hasExplicitYear, month, rangeFrom, rangeTo, period, isRange) {
         return function(date) {
-            const startOfNextYear = new Date(date.getFullYear() + 1, 0, 1);
             const fromDate = new Date(hasExplicitYear ? year : date.getFullYear(), month, rangeFrom);
             if (month === 1 && rangeFrom !== fromDate.getDate())
                 return [false];
@@ -3053,7 +3061,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
             if (date.getTime() < fromDate.getTime())
                 return [false, fromDate];
             else if (date.getTime() >= toDate.getTime())
-                return [false, startOfNextYear];
+                return [false, dateAtNextYear(date, hasExplicitYear)];
             else if (!period)
                 return [true, toDate];
 
@@ -3094,10 +3102,10 @@ export default function(value, nominatim_object, optional_conf_parm) {
 
             if (date.getTime() < eventDate.getTime())
                 return [false, eventDate];
-            else if (eventDate.getMonth() * 100 + eventDate.getDate() === date.getMonth() * 100 + date.getDate())
+            else if (getValueForDate(eventDate, true) === getValueForDate(date, true))
                 return [true, new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1)];
             else
-                return [false, new Date(date.getFullYear() + 1, 0, 1)];
+                return [false, dateAtNextYear(date, hasExplicitYear)];
         };
     }
 
@@ -3267,8 +3275,6 @@ export default function(value, nominatim_object, optional_conf_parm) {
 
                 /** @type {RuleSelector} */
                 const selector = function(tokens, at, nrule, has_year, has_event, has_calc, at_sec_event_or_month, has_constrained_weekday) { return function(date) {
-                    const start_of_next_year = new Date(date.getFullYear() + 1, 0, 1);
-
                     let from_date;
                     if (has_event[0]) {
                         from_date = requireMovableEvent(getMovableEventsForYear(has_year[0]
@@ -3355,11 +3361,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     } else if (date.getTime() < to_date.getTime()) {
                         return [inside, to_date];
                     } else {
-                        if (has_year[0]) {
-                            return [!inside];
-                        } else {
-                            return [!inside, start_of_next_year];
-                        }
+                        return [!inside, dateAtNextYear(date, has_year[0])];
                     }
                 }}(tokens, at, nrule, has_year, has_event, has_calc, endPosition, has_constrained_weekday);
 
