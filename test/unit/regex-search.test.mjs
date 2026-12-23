@@ -112,6 +112,42 @@ test('regex search suggests full and limited downloads when the default export i
     }
 });
 
+test('missing export is reported before loading the build', () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'opening-hours-regex-search-build-'));
+    fs.mkdirSync(path.join(directory, 'scripts'));
+    fs.copyFileSync(scriptPath, path.join(directory, 'scripts/regex_search.mjs'));
+
+    try {
+        const result = spawnSync(process.execPath, [path.join(directory, 'scripts/regex_search.mjs')], {
+            cwd: directory,
+            encoding: 'utf8'
+        });
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /JSON file not found/);
+        assert.doesNotMatch(result.stderr, /Could not load opening_hours build/);
+    } finally {
+        fs.rmSync(directory, { recursive: true, force: true });
+    }
+});
+
+test('regex search explains how to create a missing build', () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'opening-hours-regex-search-build-'));
+    fs.mkdirSync(path.join(directory, 'scripts'));
+    fs.copyFileSync(scriptPath, path.join(directory, 'scripts/regex_search.mjs'));
+    fs.writeFileSync(path.join(directory, 'export.opening_hours.json'), JSON.stringify({ data: [] }));
+
+    try {
+        const result = spawnSync(process.execPath, [path.join(directory, 'scripts/regex_search.mjs')], {
+            cwd: directory,
+            encoding: 'utf8'
+        });
+        assert.equal(result.status, 1);
+        assert.match(result.stderr, /Create it with: make build/);
+    } finally {
+        fs.rmSync(directory, { recursive: true, force: true });
+    }
+});
+
 test('regex search preserves buffered input for follow-up questions', () => {
     const output = runBufferedSearch('Mo-Fr\ny\n\n');
 
@@ -175,6 +211,25 @@ test('known tag keys select their parser mode and value mapping', async t => {
 
 test('tag-specific values are mapped before parsing', async t => {
     const result = await runSearch(t, 'export.lit.json', [{ value: 'yes', count: 1 }], ['.', 'yes']);
+
+    assert.equal(result.status, 0, result.stderr);
+    assert.match(stripColors(result.stdout), /Matched 1 \(1 passed\)/);
+});
+
+test('an explicit tag key supports exports with arbitrary filenames', async t => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'regex-search-tag-key-'));
+    t.after(() => fs.rmSync(directory, { recursive: true, force: true }));
+    const jsonFile = path.join(directory, 'values.json');
+    fs.writeFileSync(jsonFile, JSON.stringify({ data: [{ value: 'yes', count: 1 }] }));
+    const result = spawnSync(process.execPath, [scriptPath, jsonFile, 'lit'], {
+        encoding: 'utf8',
+        input: '.\nyes\n',
+        env: {
+            ...process.env,
+            OPENING_HOURS_REGEX_HISTORY_FILE: path.join(directory, 'history'),
+            OPENING_HOURS_REGEX_NO_REPEAT_FILE: path.join(directory, 'no-repeat')
+        }
+    });
 
     assert.equal(result.status, 0, result.stderr);
     assert.match(stripColors(result.stdout), /Matched 1 \(1 passed\)/);

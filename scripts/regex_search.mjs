@@ -12,13 +12,11 @@ import readline from 'node:readline';
 import { styleText } from 'node:util';
 
 const openingHoursModulePath = '../build/opening_hours.esm.mjs';
-/** @type {typeof import('opening_hours').default} */
-const opening_hours = (await import(openingHoursModulePath)).default;
-
 const pageWidth = 20;
 const defaultJsonFile = 'export.opening_hours.json';
 const args = process.argv.slice(2);
 const jsonFile = args[0] || defaultJsonFile;
+const explicitTagKey = args[1];
 
 if (args.length === 0) {
     console.info(styleText('blue', `No JSON file specified; using default: ${jsonFile}`));
@@ -53,7 +51,19 @@ if (!Array.isArray(tagInfoExport?.data)) {
     process.exit(1);
 }
 
-const tagKey = /^export\.(.*)\.json$/.exec(path.basename(jsonFile))?.[1] || '';
+/** @type {typeof import('opening_hours').default} */
+let opening_hours;
+try {
+    opening_hours = (await import(openingHoursModulePath)).default;
+} catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(styleText('red', `Could not load opening_hours build: ${message}`));
+    console.error('Create it with: make build');
+    process.exit(1);
+}
+
+const inferredTagKey = /^export\.(.*)\.json$/.exec(path.basename(jsonFile))?.[1];
+const tagKey = explicitTagKey || inferredTagKey || '';
 console.info(`Loaded ${jsonFile}.`);
 
 const standardRegexes = [
