@@ -3263,6 +3263,13 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 if (at_sec_event_or_month === undefined)
                     throw formatLibraryBugMessage();
                 const endPosition = at_sec_event_or_month;
+                // Last endpoint token: day number, event name, or closing bracket.
+                const endpointTokenPosition = has_constrained_weekday[1]
+                    ? has_constrained_weekday[1][1] - 1
+                    : endPosition + (has_event[1] ? 0 : 1);
+                // Include an optional offset, e.g. "+1 day".
+                const calculationTokenCount = has_calc[1]?.[1] || 0;
+                const endTokenPosition = endpointTokenPosition + calculationTokenCount;
 
                 if (has_month[0]) {
                     const otherEndpoint = has_month[1] ? tokens[endPosition+1] : undefined;
@@ -3347,6 +3354,21 @@ export default function(value, nominatim_object, optional_conf_parm) {
                             asNumericParserToken(tokens[at_sec_event_or_month+1])[0] + 1);
                     }
 
+                    // Reject reversed date ranges when both endpoints use explicit years.
+                    const hasExplicitYears = has_year[0] && has_year[1];
+                    if (hasExplicitYears) {
+                        const endDateForRangeCheck = new Date(to_date);
+                        const endBoundaryIsExclusive = !has_event[1];
+                        if (endBoundaryIsExclusive) {
+                            // The exclusive boundary is the day after the specified end date.
+                            endDateForRangeCheck.setDate(endDateForRangeCheck.getDate() - 1);
+                        }
+
+                        if (endDateForRangeCheck < from_date) {
+                            throw formatWarnErrorMessage(nrule, endTokenPosition, t('day range reverse'));
+                        }
+                    }
+
                     let inside = true;
 
                     if (to_date < from_date) {
@@ -3385,10 +3407,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 if (has_open_end) {
                     at = at_range_sep + 1;
                 } else {
-                    at = (has_constrained_weekday[1]
-                        ? has_constrained_weekday[1][1]
-                        : endPosition + (has_event[1] ? 1 : 2))
-                        + (typeof has_calc[1] === 'object' ? has_calc[1][1] : 0);
+                    at = endTokenPosition + 1;
                 }
 
                 /* }}} */
