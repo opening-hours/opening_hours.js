@@ -53,7 +53,7 @@ test('regex search preserves buffered input for follow-up questions', () => {
     const output = runSearch('Mo-Fr\ny\n\n');
 
     assert.match(output, /Print values\? /);
-    assert.match(output, /Matched \(count: 20\):/);
+    assert.match(output, /Matched \(count: 20(?:, status:[^)]*)?\):/);
 });
 
 test('regex search honors a buffered negative follow-up response', () => {
@@ -80,7 +80,7 @@ test('regex search reads the final buffered answer before end of input', () => {
     const output = runSearch('Mo-Fr\ny');
 
     assert.match(output, /Print values\? /);
-    assert.match(output, /Matched \(count: 20\):/);
+    assert.match(output, /Matched \(count: 20, status:/);
     assert.match(output, /regex search> $/);
 });
 
