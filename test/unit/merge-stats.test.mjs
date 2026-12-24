@@ -12,18 +12,7 @@ import {
     mergeCsvFiles,
     writeCombinedCsv,
 } from '../../scripts/merge_all_stats_into_country.mjs';
-
-const CSV_FIELDS = [
-    'Time',
-    'Number of values',
-    'Number of different values',
-    'Number of values which could be parsed',
-    'Number of different values which could be parsed',
-    'Number of values which returned a warning',
-    'Number of different values which returned a warning',
-    'Number of values which are not prettified',
-    'Number of different values which are not prettified',
-];
+import { STATS_CSV_FIELDS } from '../../scripts/stats-csv.mjs';
 
 function createFixture(t) {
     const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'merge-stats-'));
@@ -36,8 +25,8 @@ test('merges complete timestamps across comma and semicolon CSV files', t => {
     const first = path.join(directory, 'first.csv');
     const second = path.join(directory, 'second.csv');
     const output = path.join(directory, 'output.csv');
-    fs.writeFileSync(first, `${CSV_FIELDS.join(',')}\n# comment\n2026-01-01,1,2,3,4,5,6,7,8\n2026-01-02,9,9,9,9,9,9,9,9\n`);
-    fs.writeFileSync(second, `${CSV_FIELDS.join(';')}\n2026-01-01;10;20;30;40;50;60;70;80\n`);
+    fs.writeFileSync(first, `${STATS_CSV_FIELDS.join(',')}\n# comment\n2026-01-01,1,2,3,4,5,6,7,8\n2026-01-02,9,9,9,9,9,9,9,9\n`);
+    fs.writeFileSync(second, `${STATS_CSV_FIELDS.join(';')}\n2026-01-01;10;20;30;40;50;60;70;80\n`);
 
     const rows = mergeCsvFiles([first, second]);
     assert.deepEqual(rows, [['2026-01-01', 11n, 22n, 33n, 44n, 55n, 66n, 77n, 88n]]);
@@ -45,14 +34,14 @@ test('merges complete timestamps across comma and semicolon CSV files', t => {
     writeCombinedCsv(output, rows);
     assert.equal(
         fs.readFileSync(output, 'utf8'),
-        `${CSV_FIELDS.join(',')}\r\n2026-01-01,11,22,33,44,55,66,77,88\r\n`,
+        `${STATS_CSV_FIELDS.join(',')}\r\n2026-01-01,11,22,33,44,55,66,77,88\r\n`,
     );
 });
 
 test('preserves integer precision while merging counts', t => {
     const directory = createFixture(t);
     const csvFile = path.join(directory, 'large.csv');
-    fs.writeFileSync(csvFile, `${CSV_FIELDS.join(',')}\n2026-01-01,9007199254740993,0,0,0,0,0,0,0\n2026-01-01,1,0,0,0,0,0,0,0\n`);
+    fs.writeFileSync(csvFile, `${STATS_CSV_FIELDS.join(',')}\n2026-01-01,9007199254740993,0,0,0,0,0,0,0\n2026-01-01,1,0,0,0,0,0,0,0\n`);
 
     assert.deepEqual(mergeCsvFiles([csvFile]), [[
         '2026-01-01', 9007199254740994n, 0n, 0n, 0n, 0n, 0n, 0n, 0n,
@@ -62,7 +51,7 @@ test('preserves integer precision while merging counts', t => {
 test('supports a quoted multiline CSV field', t => {
     const directory = createFixture(t);
     const csvFile = path.join(directory, 'multiline.csv');
-    fs.writeFileSync(csvFile, `${CSV_FIELDS.join(',')},Notes\n2026-01-01,1,2,3,4,5,6,7,8,"first\n#second ""quoted\nthird"\n`);
+    fs.writeFileSync(csvFile, `${STATS_CSV_FIELDS.join(',')},Notes\n2026-01-01,1,2,3,4,5,6,7,8,"first\n#second ""quoted\nthird"\n`);
 
     assert.deepEqual(mergeCsvFiles([csvFile]), [[
         '2026-01-01', 1n, 2n, 3n, 4n, 5n, 6n, 7n, 8n,
@@ -72,7 +61,7 @@ test('supports a quoted multiline CSV field', t => {
 test('ignores unmatched quotes in comment lines', t => {
     const directory = createFixture(t);
     const csvFile = path.join(directory, 'comments.csv');
-    fs.writeFileSync(csvFile, `${CSV_FIELDS.join(',')}\r\n# Generated from "archived data\r\n2026-01-01,1,2,3,4,5,6,7,8\r\n# Final "comment`);
+    fs.writeFileSync(csvFile, `${STATS_CSV_FIELDS.join(',')}\r\n# Generated from "archived data\r\n2026-01-01,1,2,3,4,5,6,7,8\r\n# Final "comment`);
 
     assert.deepEqual(mergeCsvFiles([csvFile]), [[
         '2026-01-01', 1n, 2n, 3n, 4n, 5n, 6n, 7n, 8n,
@@ -103,17 +92,17 @@ test('runs the CLI through a symbolic link', t => {
     const input = path.join(directory, 'input.csv');
     const output = path.join(directory, 'output.csv');
     fs.symlinkSync(script, link);
-    fs.writeFileSync(input, `${CSV_FIELDS.join(',')}\n2026-01-01,1,2,3,4,5,6,7,8\n`);
+    fs.writeFileSync(input, `${STATS_CSV_FIELDS.join(',')}\n2026-01-01,1,2,3,4,5,6,7,8\n`);
 
     const result = spawnSync(process.execPath, [link, '-o', output, input], { encoding: 'utf8' });
     assert.equal(result.status, 0, result.stderr);
-    assert.equal(fs.readFileSync(output, 'utf8'), `${CSV_FIELDS.join(',')}\r\n2026-01-01,1,2,3,4,5,6,7,8\r\n`);
+    assert.equal(fs.readFileSync(output, 'utf8'), `${STATS_CSV_FIELDS.join(',')}\r\n2026-01-01,1,2,3,4,5,6,7,8\r\n`);
 });
 
 test('rejects invalid statistic values', t => {
     const directory = createFixture(t);
     const csvFile = path.join(directory, 'invalid.csv');
-    fs.writeFileSync(csvFile, `${CSV_FIELDS.join(',')}\n2026-01-01,invalid,0,0,0,0,0,0,0\n`);
+    fs.writeFileSync(csvFile, `${STATS_CSV_FIELDS.join(',')}\n2026-01-01,invalid,0,0,0,0,0,0,0\n`);
 
     assert.throws(() => mergeCsvFiles([csvFile]), {
         message: 'Invalid integer value: "invalid"',

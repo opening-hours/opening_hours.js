@@ -40,6 +40,7 @@ import { resolveOsmTagDefault } from '../src/osm-tag-defaults.mjs';
 import fs from 'node:fs';
 import { styleText } from 'node:util';
 import assert from 'node:assert';
+import { STATS_CSV_FIELDS } from './stats-csv.mjs';
 /* }}} */
 
 /** @typedef {{ manually_ignored?: string[] }} TagOptions */
@@ -425,13 +426,7 @@ class OpeningHoursTest {
                     // Written synchronously so that the header always precedes the first data line.
                     fs.appendFileSync(
                         csv_filename,
-                        [
-                            'Time',
-                            'Number of values', 'Number of different values',
-                            'Number of values which could be parsed', 'Number of different values which could be parsed',
-                            'Number of values which returned a warning', 'Number of different values which returned a warning',
-                            'Number of values which are not prettified', 'Number of different values which are not prettified',
-                        ].join(', ') + '\n'
+                        STATS_CSV_FIELDS.join(', ') + '\n'
                     );
                 }
                 if (info.export_format === 'taginfo') {
