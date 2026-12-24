@@ -133,7 +133,6 @@ and install the required dependencies:
 
 ```sh
 npm install
-pip install -r requirements.txt
 ```
 
 and build the library:
