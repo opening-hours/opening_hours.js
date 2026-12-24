@@ -272,6 +272,27 @@ test('periodic monthday ranges count calendar days across DST changes', () => {
     assert.equal(new opening_hours('Oct 01-31/2').getState(new Date(2026, 9, 30, 23, 30)), false);
 });
 
+test('times past midnight use the calendar day before across DST changes', () => {
+    // The clocks change on Sunday, 2026-03-29 and on Sunday, 2026-10-25.
+    for (const [month, day] of [[2, 29], [9, 25]]) {
+        const from = new Date(2026, month, day - 1);
+        const to = new Date(2026, month, day + 2);
+        const intervals = value => new opening_hours(value).getOpenIntervals(from, to)
+            .map(([start, end]) => [start.getTime(), end.getTime()]);
+        const at = (offset, hour) => new Date(2026, month, day + offset, hour).getTime();
+
+        assert.deepEqual(intervals('Sa 18:00-01:00'), [[at(-1, 18), at(0, 1)]]);
+        assert.deepEqual(intervals('Su 18:00-05:00'), [[at(0, 18), at(1, 5)]]);
+        assert.deepEqual(intervals('Su 10:00-24:00; Sa 10:00-01:00'), [
+            [at(-1, 10), at(0, 1)],
+            [at(0, 10), at(1, 0)],
+        ]);
+    }
+
+    // Sunday has 25 hours, so 24 hours before 23:30 it is still Sunday.
+    assert.equal(new opening_hours('Su 23:45-23:40').getState(new Date(2026, 9, 25, 23, 30)), false);
+});
+
 test('movable event selectors consume optional day offsets', () => {
     for (const [value, date, expected] of [
         ['easter', new Date(2024, 2, 31, 12), true],

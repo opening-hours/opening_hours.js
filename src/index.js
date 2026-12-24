@@ -542,7 +542,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     wrappedRule.date.push([]);
                     for (let dateSelectorIndex = 0; dateSelectorIndex < rule.date[dateSelectorGroupIndex].length; dateSelectorIndex++) {
                         wrappedRule.date[wrappedRule.date.length-1].push(
-                                generateDateShifter(rule.date[dateSelectorGroupIndex][dateSelectorIndex], -msec_in_day)
+                                generateDateShifter(rule.date[dateSelectorGroupIndex][dateSelectorIndex], -1)
                             );
                     }
                 }
@@ -1295,18 +1295,23 @@ export default function(value, nominatim_object, optional_conf_parm) {
     /* }}} */
 
     /**
-     * Generate a selector wrapper with a time offset. {{{
+     * Generate a selector wrapper with a day offset. {{{
+     * Moves the calendar date because a day with a DST change does not have 24 hours.
      * @param {RuleSelector} func Generated selector code function.
-     * @param {number} shift Time to shift in milliseconds.
+     * @param {number} shift Number of days to shift.
      * @returns {RuleSelector} Selector function with the shifted date.
      */
     function generateDateShifter(func, shift) {
         return function(date) {
-            const res = func(new Date(date.getTime() + shift));
+            const shiftedDate = new Date(date.getTime());
+            shiftedDate.setDate(shiftedDate.getDate() + shift);
+            const res = func(shiftedDate);
 
             if (typeof res[1] === 'undefined')
                 return res;
-            return [ res[0], new Date(res[1].getTime() - shift) ];
+            const nextChange = new Date(res[1].getTime());
+            nextChange.setDate(nextChange.getDate() - shift);
+            return [ res[0], nextChange ];
         };
     }
     /* }}} */
