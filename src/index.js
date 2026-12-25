@@ -3040,6 +3040,31 @@ export default function(value, nominatim_object, optional_conf_parm) {
     function dateAtNextYear(date, hasExplicitYear) {
         return hasExplicitYear ? undefined : new Date(date.getFullYear() + 1, 0, 1);
     }
+
+    /**
+     * @param {number} year Calendar year.
+     * @param {number} month Zero-based month.
+     * @param {number} day Inclusive day of the month.
+     * @returns {Date} Day after the end of the range, clamped to the month.
+     */
+    function dateAfterMonthday(year, month, day) {
+        const lastDay = new Date(year, month + 1, 0).getDate();
+        return new Date(year, month, Math.min(day, lastDay) + 1);
+    }
+
+    /**
+     * Make a written month/day comparable without letting Date normalize invalid days.
+     * @param {ParserToken[]} tokens Parser tokens.
+     * @param {number} monthAt Position of the month token.
+     * @param {boolean} hasYear Whether the month is preceded by a year.
+     * @returns {number} Comparable calendar value.
+     */
+    function getWrittenMonthdayValue(tokens, monthAt, hasYear) {
+        const year = hasYear ? asNumericParserToken(tokens[monthAt-1])[0] : 0;
+        const month = asNumericParserToken(tokens[monthAt])[0];
+        const day = asNumericParserToken(tokens[monthAt+1])[0];
+        return year * 10000 + month * 100 + day;
+    }
     /* }}} */
 
     /**
@@ -3049,19 +3074,12 @@ export default function(value, nominatim_object, optional_conf_parm) {
      * @param {number} rangeFrom First day of the range.
      * @param {number} rangeTo Exclusive end day of the range.
      * @param {number|undefined} period Optional day interval.
-     * @param {boolean} isRange Whether an end day was specified.
      * @returns {RuleSelector} Date selector.
      */
-    function createMonthdaySelector(year, hasExplicitYear, month, rangeFrom, rangeTo, period, isRange) {
+    function createMonthdaySelector(year, hasExplicitYear, month, rangeFrom, rangeTo, period) {
         return function(date) {
             const fromDate = new Date(hasExplicitYear ? year : date.getFullYear(), month, rangeFrom);
-            if (month === 1 && rangeFrom !== fromDate.getDate())
-                return [false];
-
-            const toDate = new Date(fromDate.getFullYear(), month, rangeTo);
-            if (month === 1 && isRange
-                    && new Date(fromDate.getFullYear(), month, rangeTo - 1).getDate() !== rangeTo - 1)
-                return [false];
+            const toDate = dateAfterMonthday(fromDate.getFullYear(), month, rangeTo - 1);
 
             if (date.getTime() < fromDate.getTime())
                 return [false, fromDate];
@@ -3174,14 +3192,15 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 checkIfDateIsValid(month, rangeTo - 1, nrule, rangeToPosition, rangeFromToken);
             }
 
-            if (hasExplicitYear && new Date(year, month, rangeTo) < new Date()) {
+            const rangeEnd = dateAfterMonthday(year, month, rangeTo - 1);
+            if (hasExplicitYear && rangeEnd < new Date()) {
                 const warningType = isRange ? 'date_range_past' : 'date_past';
                 const warningMessage = isRange ? t('date range past') : t('date past');
                 parsing_warnings.push([nrule, rangeToPosition, warningType, warningMessage]);
             }
 
             const selector = createMonthdaySelector(
-                year, hasExplicitYear, month, rangeFrom, rangeTo, period, isRange
+                year, hasExplicitYear, month, rangeFrom, rangeTo, period
             );
             if (pushToMonth === true)
                 rule.month.push(selector);
@@ -3285,6 +3304,13 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     checkIfDateIsValid(asNumericParserToken(tokens[endPosition])[0], asNumericParserToken(tokens[endPosition+1])[0], nrule, endPosition+1, otherEndpoint);
                 }
 
+                const bothEndpointsAreFixedDates = has_month[0] && has_month[1];
+                // Undefined leaves calculated endpoints to the runtime Date comparison.
+                const writtenRangeIsReversed = bothEndpointsAreFixedDates
+                    ? getWrittenMonthdayValue(tokens, endPosition, has_year[1])
+                        < getWrittenMonthdayValue(tokens, at+startYearOffset, has_year[0])
+                    : undefined;
+
                 /** @type {RuleSelector} */
                 const selector = function(tokens, at, nrule, has_year, has_event, has_calc, at_sec_event_or_month, has_constrained_weekday) { return function(date) {
                     let from_date;
@@ -3352,12 +3378,15 @@ export default function(value, nominatim_object, optional_conf_parm) {
                         );
                         to_date.setDate(to_date.getDate() + 1);
                     } else {
-                        to_date = new Date((has_year[1]
+                        const endYear = has_year[1]
                             ? asNumericParserToken(tokens[at_sec_event_or_month-1])[0]
-                            : date.getFullYear()),
-                            asNumericParserToken(tokens[at_sec_event_or_month])[0],
-                            asNumericParserToken(tokens[at_sec_event_or_month+1])[0] + 1);
+                            : date.getFullYear();
+                        const endMonth = asNumericParserToken(tokens[at_sec_event_or_month])[0];
+                        const endDay = asNumericParserToken(tokens[at_sec_event_or_month+1])[0];
+                        to_date = dateAfterMonthday(endYear, endMonth, endDay);
                     }
+
+                    const isReversed = writtenRangeIsReversed ?? to_date < from_date;
 
                     // Reject reversed date ranges when both endpoints use explicit years.
                     const hasExplicitYears = has_year[0] && has_year[1];
@@ -3369,14 +3398,14 @@ export default function(value, nominatim_object, optional_conf_parm) {
                             endDateForRangeCheck.setDate(endDateForRangeCheck.getDate() - 1);
                         }
 
-                        if (endDateForRangeCheck < from_date) {
+                        if (writtenRangeIsReversed ?? endDateForRangeCheck < from_date) {
                             throw formatWarnErrorMessage(nrule, endTokenPosition, t('day range reverse'));
                         }
                     }
 
                     let inside = true;
 
-                    if (to_date < from_date) {
+                    if (isReversed) {
                         const tmp = to_date;
                         to_date = from_date;
                         from_date = tmp;
