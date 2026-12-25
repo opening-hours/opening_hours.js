@@ -499,7 +499,7 @@ osm-tag-data-gen-stats-cron-overpass:
 osm-tag-data-gen-stats: real_test.opening_hours.stats.csv osm-tag-data-update-check
 
 .PHONY: osm-tag-data-gen-stats-overpass-merge
-osm-tag-data-gen-stats-overpass-merge: scripts/merge_all_stats_into_country.py $(OH_RELATED_TAGS)
+osm-tag-data-gen-stats-overpass-merge: scripts/merge_all_stats_into_country.mjs $(OH_RELATED_TAGS)
 	@shopt -s nullglob; \
 	expected_sources="$$(grep --count '^ISO3166-2♡DE-' $(STATS_FOR_BOUNDARIES))"; \
 	grep -v '^#' $(OH_RELATED_TAGS) | while read key; do \
@@ -512,7 +512,7 @@ osm-tag-data-gen-stats-overpass-merge: scripts/merge_all_stats_into_country.py $
 			echo "Skipping $$key: found $${#files[@]} of $$expected_sources state statistics." >&2; \
 			continue; \
 		fi; \
-		python3 "$<" --output-file "export♡$$key♡int_name♡Deutschland♡stats.csv" "$${files[@]}"; \
+		node "$<" --output-file "export♡$$key♡int_name♡Deutschland♡stats.csv" "$${files[@]}"; \
 	done
 
 .PHONY: osm-tag-data-gen-stats-overpass-daily
