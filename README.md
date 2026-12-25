@@ -670,6 +670,7 @@ Almost everything from opening_hours definition is supported, as well as some ex
 - Supports calculation based on constrained weekdays in monthday range (`Jan Su[1] +1 day-Feb 03 10:00-20:00`)
 - Supports movable events like Easter (`easter - Apr 20: open "Around Easter"`) Note that if Easter would be after the 20th of April for one year, this will be interpreted as spanning into the next year currently.
 - Supports calculations based on movable events (`2012 easter - 2 days - 2012 easter + 2 days: open "Around Easter"`)
+- In non-leap years, `Feb 29` is ignored within ranges; other existing dates in the range still match. A single `Feb 29` does not match.
 - Supports multiple monthday ranges separated by a comma (`Jan 23-31/3,Feb 1-12,Mar 1`)
 
 ### Week ranges
