@@ -401,6 +401,9 @@ test('movable event range endpoints include the event day', () => {
         ['2024 Jan 01-2024 easter', new Date(2024, 0, 1), new Date(2024, 3, 1)],
         ['easter-easter', new Date(2024, 2, 31), new Date(2024, 3, 1)],
         ['easter -1 day-easter +1 day', new Date(2024, 2, 30), new Date(2024, 3, 2)],
+        ['Mar Su[-1]-easter +1 day', new Date(2024, 2, 31), new Date(2024, 3, 2)],
+        ['easter-Mar Su[-1] +1 day', new Date(2024, 2, 31), new Date(2024, 3, 2)],
+        ['2024 easter-2024 Apr 01', new Date(2024, 2, 31), new Date(2024, 3, 2)],
     ]) {
         const oh = new opening_hours(value);
         const iterator = oh.getIterator(new Date(start.getFullYear(), start.getMonth(), start.getDate() - 1, 12));
@@ -419,6 +422,24 @@ test('movable event range endpoints include the event day', () => {
             assert.equal(new opening_hours(value).getState(date), true, value);
         }
     }
+});
+
+test('mixed date ranges retain their endpoints after parsing', () => {
+    const oh = new opening_hours('Feb 29-easter,Oct Su[-1]-Dec 31');
+
+    for (const [date, expected] of [
+        [new Date(2025, 1, 28, 12), false],
+        [new Date(2025, 2, 1, 12), true],
+        [new Date(2025, 3, 20, 12), true],
+        [new Date(2025, 3, 21, 12), false],
+        [new Date(2025, 9, 25, 12), false],
+        [new Date(2025, 9, 26, 12), true],
+        [new Date(2025, 11, 31, 12), true],
+    ]) {
+        assert.equal(oh.getState(date), expected, date.toString());
+    }
+    assert.equal(oh.getNextChange(new Date(2025, 9, 26), new Date(2026, 0, 2)).getTime(),
+        new Date(2026, 0, 1).getTime());
 });
 
 test('movable event offsets are checked against the event year', () => {
