@@ -157,6 +157,7 @@ test('explicit monthday ranges reject reversed endpoints', () => {
         '2024 Dec 08 - 2024 Jan 13',
         '2027 Jan 01-2026 Jan 03',
         '2024 easter +1 day-2024 Mar 01',
+        '2024 Apr 01-2024 easter',
         '2024 May 01-2024 easter +1 day',
         '2024 Apr 01-2024 Mar Su[-1]',
         '2024 Apr 02-2024 Mar Su[-1] +1 day',
@@ -176,6 +177,7 @@ test('explicit monthday ranges reject reversed endpoints', () => {
         ['2027 Dec 31-2028 Jan 01', new Date(2027, 11, 31, 12), true],
         ['2027 Dec 31-2028 Jan 01', new Date(2028, 0, 1, 12), true],
         ['2027 Dec 31-2028 Jan 01', new Date(2029, 0, 1, 12), false],
+        ['2024 Mar 31-2024 easter', new Date(2024, 2, 31, 12), true],
         ['2024 Apr 01-2024 Mar Su[-1] +1 day', new Date(2024, 3, 1, 12), true],
     ]) {
         assert.equal(new opening_hours(value).getState(date), expected, value);
@@ -391,6 +393,32 @@ test('public holiday iterator skips internal year boundaries', () => {
     assert.equal(iterator.advance(new Date(2027, 0, 4)), true);
     assert.deepEqual(iterator.getDate(), holiday);
     assert.equal(iterator.getState(), true);
+});
+
+test('movable event range endpoints include the event day', () => {
+    for (const [value, start, end] of [
+        ['Jan 01-easter', new Date(2024, 0, 1), new Date(2024, 3, 1)],
+        ['2024 Jan 01-2024 easter', new Date(2024, 0, 1), new Date(2024, 3, 1)],
+        ['easter-easter', new Date(2024, 2, 31), new Date(2024, 3, 1)],
+        ['easter -1 day-easter +1 day', new Date(2024, 2, 30), new Date(2024, 3, 2)],
+    ]) {
+        const oh = new opening_hours(value);
+        const iterator = oh.getIterator(new Date(start.getFullYear(), start.getMonth(), start.getDate() - 1, 12));
+
+        assert.equal(iterator.getState(), false, value);
+        assert.equal(iterator.advance(end), true, value);
+        assert.equal(iterator.getDate().getTime(), start.getTime(), value);
+        assert.equal(iterator.getState(), true, value);
+        assert.equal(oh.getState(new Date(end.getFullYear(), end.getMonth(), end.getDate() - 1, 12)), true, value);
+        assert.equal(oh.getState(end), false, value);
+        assert.equal(oh.getNextChange(start, new Date(2025, 0, 1)).getTime(), end.getTime(), value);
+    }
+
+    for (const value of ['easter +1 day-easter', 'Apr 01-Mar 31']) {
+        for (const date of [new Date(2024, 2, 31, 12), new Date(2024, 3, 1, 12)]) {
+            assert.equal(new opening_hours(value).getState(date), true, value);
+        }
+    }
 });
 
 test('movable event offsets are checked against the event year', () => {

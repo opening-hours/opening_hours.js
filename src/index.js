@@ -3362,6 +3362,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                                     t('movable not in year', {'name': tokens[at_sec_event_or_month][0], 'days':  has_calc[1][0] }));
                             }
                         }
+                        to_date.setDate(to_date.getDate() + 1);
                     } else if (has_constrained_weekday[1]) {
                         const to_year = has_year[1]
                             ? asNumericParserToken(tokens[at_sec_event_or_month-1])[0]
@@ -3386,17 +3387,14 @@ export default function(value, nominatim_object, optional_conf_parm) {
                         to_date = dateAfterMonthday(endYear, endMonth, endDay);
                     }
 
-                    const isReversed = writtenRangeIsReversed ?? to_date < from_date;
+                    const isReversed = writtenRangeIsReversed ?? to_date <= from_date;
 
                     // Reject reversed date ranges when both endpoints use explicit years.
                     const hasExplicitYears = has_year[0] && has_year[1];
                     if (hasExplicitYears) {
                         const endDateForRangeCheck = new Date(to_date);
-                        const endBoundaryIsExclusive = !has_event[1];
-                        if (endBoundaryIsExclusive) {
-                            // The exclusive boundary is the day after the specified end date.
-                            endDateForRangeCheck.setDate(endDateForRangeCheck.getDate() - 1);
-                        }
+                        // The exclusive boundary is the day after the specified end date.
+                        endDateForRangeCheck.setDate(endDateForRangeCheck.getDate() - 1);
 
                         if (writtenRangeIsReversed ?? endDateForRangeCheck < from_date) {
                             throw formatWarnErrorMessage(nrule, endTokenPosition, t('day range reverse'));
