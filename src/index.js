@@ -3966,12 +3966,26 @@ export default function(value, nominatim_object, optional_conf_parm) {
 
     // High-level API {{{
     /**
+     * @param {Date} from - Start date.
+     * @param {Date} to - End date.
+     */
+    function validateDateRange(from, to) {
+        if (!(from instanceof Date) || Number.isNaN(from.getTime())) {
+            throw new TypeError('from must be a valid Date');
+        }
+        if (!(to instanceof Date) || Number.isNaN(to.getTime())) {
+            throw new TypeError('to must be a valid Date');
+        }
+    }
+
+    /**
      * Get array of open intervals between two dates {{{
      * @param {Date} from - Start date.
      * @param {Date} to - End date.
      * @returns {Array<Array<Date|boolean|string|undefined>>} Open intervals.
      */
     this.getOpenIntervals = function(from, to) {
+        validateDateRange(from, to);
         const res = [];
 
         const it = this.getIterator(from);
@@ -4010,7 +4024,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
      * @returns {Array<number>} Open and unknown durations in milliseconds.
      */
     this.getOpenDuration = function(from, to) {
-
+        validateDateRange(from, to);
         let open    = 0;
         let unknown = 0;
 
