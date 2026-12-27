@@ -2625,18 +2625,27 @@ export default function(value, nominatim_object, optional_conf_parm) {
     /* }}} */
 
     /**
-     * Look up one movable event and require a supported date.
-     * @param {Record<string, Date|undefined>} movableEvents Events of one year.
-     * @param {unknown} eventName Movable event name.
+     * Resolve a movable event and apply its optional day offset.
+     * @param {number} year Event year.
+     * @param {unknown} name Movable event name.
+     * @param {TokenOffset|undefined} calculation Optional day offset and token count.
+     * @param {number} nrule Rule number starting with zero.
+     * @param {number} position Token position of the event name.
      * @returns {Date} Resolved event date.
      */
-    function requireMovableEvent(movableEvents, eventName) {
-        if (typeof eventName !== 'string') {
+    function resolveMovableEventDate(year, name, calculation, nrule, position) {
+        if (typeof name !== 'string')
             throw formatLibraryBugMessage('Invalid movable event name.');
-        }
-        const eventDate = movableEvents[eventName];
-        if (!eventDate) {
-            throw t('movable no formula', { 'name': eventName });
+        const eventDate = getMovableEventsForYear(year)[name];
+        if (!eventDate)
+            throw t('movable no formula', { 'name': name });
+        if (!calculation?.[1])
+            return eventDate;
+
+        eventDate.setDate(eventDate.getDate() + calculation[0]);
+        if (eventDate.getFullYear() !== year) {
+            throw formatWarnErrorMessage(nrule, position + calculation[1],
+                t('movable not in year', { 'name': name, 'days': calculation[0] }));
         }
         return eventDate;
     }
@@ -3110,18 +3119,13 @@ export default function(value, nominatim_object, optional_conf_parm) {
     function createMovableEventSelector(tokens, at, nrule, hasExplicitYear, addDays) {
         return function(date) {
             const yearOffset = Number(hasExplicitYear);
-            const eventDate = requireMovableEvent(
-                getMovableEventsForYear(hasExplicitYear ? asNumericParserToken(tokens[at])[0] : date.getFullYear()),
-                tokens[at+yearOffset][0]
+            const eventDate = resolveMovableEventDate(
+                hasExplicitYear ? asNumericParserToken(tokens[at])[0] : date.getFullYear(),
+                tokens[at + yearOffset][0],
+                addDays,
+                nrule,
+                at + yearOffset
             );
-
-            if (Array.isArray(addDays) && addDays[0]) {
-                const eventYear = eventDate.getFullYear();
-                eventDate.setDate(eventDate.getDate() + addDays[0]);
-                if (eventYear !== eventDate.getFullYear())
-                    throw formatWarnErrorMessage(nrule, at+yearOffset+addDays[1], t('movable not in year', {
-                        'name': tokens[at+yearOffset][0], 'days': addDays[0]}));
-            }
 
             if (date.getTime() < eventDate.getTime())
                 return [false, eventDate];
@@ -3286,6 +3290,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
             if (is_valid_monthday_range) {
                 if (at_sec_event_or_month === undefined)
                     throw formatLibraryBugMessage();
+                const startPosition = at + startYearOffset;
                 const endPosition = at_sec_event_or_month;
                 // Last endpoint token: day number, event name, or closing bracket.
                 const endpointTokenPosition = has_constrained_weekday[1]
@@ -3304,122 +3309,80 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     checkIfDateIsValid(asNumericParserToken(tokens[endPosition])[0], asNumericParserToken(tokens[endPosition+1])[0], nrule, endPosition+1, otherEndpoint);
                 }
 
+                const start = {
+                    position: startPosition,
+                    hasYear: has_year[0],
+                    isEvent: has_event[0],
+                    constraint: has_constrained_weekday[0],
+                    offset: has_calc[0],
+                    isEnd: false
+                };
+                const end = {
+                    position: endPosition,
+                    hasYear: has_year[1],
+                    isEvent: has_event[1],
+                    constraint: has_constrained_weekday[1],
+                    offset: has_calc[1],
+                    isEnd: true
+                };
                 const bothEndpointsAreFixedDates = has_month[0] && has_month[1];
                 // Undefined leaves calculated endpoints to the runtime Date comparison.
                 const writtenRangeIsReversed = bothEndpointsAreFixedDates
                     ? getWrittenMonthdayValue(tokens, endPosition, has_year[1])
-                        < getWrittenMonthdayValue(tokens, at+startYearOffset, has_year[0])
+                        < getWrittenMonthdayValue(tokens, startPosition, has_year[0])
                     : undefined;
 
+                /**
+                 * @param {typeof start} endpoint Start or end of the range.
+                 * @param {Date} currentDate Date being evaluated.
+                 * @returns {Date} Inclusive date of the endpoint.
+                 */
+                function resolveDate({ position, hasYear, isEvent, constraint, offset, isEnd }, currentDate) {
+                    const year = hasYear
+                        ? asNumericParserToken(tokens[position - 1])[0]
+                        : currentDate.getFullYear();
+                    if (isEvent)
+                        return resolveMovableEventDate(year, tokens[position][0], offset, nrule, position);
+
+                    const month = asNumericParserToken(tokens[position])[0];
+                    const dayOrWeekday = asNumericParserToken(tokens[position + 1])[0];
+                    if (constraint)
+                        return getDateForConstrainedWeekday(year, month, dayOrWeekday, constraint, offset);
+
+                    // A missing Feb 29 starts on Mar 01 but ends on Feb 28.
+                    const lastDay = new Date(year, month + 1, 0).getDate();
+                    return new Date(year, month, isEnd ? Math.min(dayOrWeekday, lastDay) : dayOrWeekday);
+                }
+
                 /** @type {RuleSelector} */
-                const selector = function(tokens, at, nrule, has_year, has_event, has_calc, at_sec_event_or_month, has_constrained_weekday) { return function(date) {
-                    let from_date;
-                    if (has_event[0]) {
-                        from_date = requireMovableEvent(getMovableEventsForYear(has_year[0]
-                            ? asNumericParserToken(tokens[at])[0]
-                            : date.getFullYear()), tokens[at+startYearOffset][0]);
-
-                        if (typeof has_calc[0] === 'object' && has_calc[0][1]) {
-                            const from_year_before_calc = from_date.getFullYear();
-                            from_date.setDate(from_date.getDate() + has_calc[0][0]);
-                            if (from_year_before_calc !== from_date.getFullYear())
-                                throw formatWarnErrorMessage(nrule, at+startYearOffset+has_calc[0][1],
-                                    t('movable not in year', {'name': tokens[at+startYearOffset][0], 'days': has_calc[0][0]}));
-                        }
-                    } else if (has_constrained_weekday[0]) {
-                        from_date = getDateForConstrainedWeekday((has_year[0]
-                            ? asNumericParserToken(tokens[at])[0]
-                            : date.getFullYear()), // year
-                            asNumericParserToken(tokens[at+startYearOffset])[0], // month
-                            asNumericParserToken(tokens[at+startYearOffset+1])[0], // weekday
-                            has_constrained_weekday[0],
-                            has_calc[0]);
-                    } else {
-                        from_date = new Date((has_year[0]
-                            ? asNumericParserToken(tokens[at])[0]
-                            : date.getFullYear()),
-                            asNumericParserToken(tokens[at+startYearOffset])[0],
-                            asNumericParserToken(tokens[at+startYearOffset+1])[0]);
-                    }
-
+                const selector = function(date) {
+                    const startDate = resolveDate(start, date);
                     if (has_open_end) {
-                        if (date.getTime() < from_date.getTime())
-                            return [false, from_date];
+                        if (date.getTime() < startDate.getTime())
+                            return [false, startDate];
                         return [true];
                     }
 
-                    let to_date;
-                    if (has_event[1]) {
-                        to_date = requireMovableEvent(getMovableEventsForYear(has_year[1]
-                            ? asNumericParserToken(tokens[at_sec_event_or_month-1])[0]
-                            : date.getFullYear()), tokens[at_sec_event_or_month][0]);
-
-                        if (typeof has_calc[1] === 'object' && has_calc[1][1]) {
-                            const to_year_before_calc = to_date.getFullYear();
-                            to_date.setDate(to_date.getDate() + has_calc[1][0]);
-                            if (to_year_before_calc !== to_date.getFullYear()) {
-                                throw formatWarnErrorMessage(nrule, at_sec_event_or_month+has_calc[1][1],
-                                    t('movable not in year', {'name': tokens[at_sec_event_or_month][0], 'days':  has_calc[1][0] }));
-                            }
-                        }
-                    } else if (has_constrained_weekday[1]) {
-                        const to_year = has_year[1]
-                            ? asNumericParserToken(tokens[at_sec_event_or_month-1])[0]
-                            : date.getFullYear();
-                        const to_month = asNumericParserToken(tokens[at_sec_event_or_month])[0];
-                        const to_weekday = asNumericParserToken(tokens[at_sec_event_or_month+1])[0];
-
-                        to_date = getDateForConstrainedWeekday(
-                            to_year,
-                            to_month,
-                            to_weekday,
-                            has_constrained_weekday[1],
-                            has_calc[1]
-                        );
-                        to_date.setDate(to_date.getDate() + 1);
-                    } else {
-                        const endYear = has_year[1]
-                            ? asNumericParserToken(tokens[at_sec_event_or_month-1])[0]
-                            : date.getFullYear();
-                        const endMonth = asNumericParserToken(tokens[at_sec_event_or_month])[0];
-                        const endDay = asNumericParserToken(tokens[at_sec_event_or_month+1])[0];
-                        to_date = dateAfterMonthday(endYear, endMonth, endDay);
+                    const endDate = resolveDate(end, date);
+                    const isReversed = writtenRangeIsReversed ?? endDate < startDate;
+                    if (isReversed && has_year[0] && has_year[1]) {
+                        throw formatWarnErrorMessage(nrule, endTokenPosition, t('day range reverse'));
                     }
 
-                    const isReversed = writtenRangeIsReversed ?? to_date < from_date;
+                    // The end date is inclusive, so its boundary is the following midnight.
+                    const endBoundary = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate() + 1);
+                    // A reversed range wraps around the year and is inactive between its boundaries.
+                    const [first, second] = isReversed ? [endBoundary, startDate] : [startDate, endBoundary];
+                    const inside = !isReversed;
 
-                    // Reject reversed date ranges when both endpoints use explicit years.
-                    const hasExplicitYears = has_year[0] && has_year[1];
-                    if (hasExplicitYears) {
-                        const endDateForRangeCheck = new Date(to_date);
-                        const endBoundaryIsExclusive = !has_event[1];
-                        if (endBoundaryIsExclusive) {
-                            // The exclusive boundary is the day after the specified end date.
-                            endDateForRangeCheck.setDate(endDateForRangeCheck.getDate() - 1);
-                        }
-
-                        if (writtenRangeIsReversed ?? endDateForRangeCheck < from_date) {
-                            throw formatWarnErrorMessage(nrule, endTokenPosition, t('day range reverse'));
-                        }
-                    }
-
-                    let inside = true;
-
-                    if (isReversed) {
-                        const tmp = to_date;
-                        to_date = from_date;
-                        from_date = tmp;
-                        inside = false;
-                    }
-
-                    if (date.getTime() < from_date.getTime()) {
-                        return [!inside, from_date];
-                    } else if (date.getTime() < to_date.getTime()) {
-                        return [inside, to_date];
+                    if (date.getTime() < first.getTime()) {
+                        return [!inside, first];
+                    } else if (date.getTime() < second.getTime()) {
+                        return [inside, second];
                     } else {
                         return [!inside, dateAtNextYear(date, has_year[0])];
                     }
-                }}(tokens, at, nrule, has_year, has_event, has_calc, endPosition, has_constrained_weekday);
+                };
 
                 // An explicit-year range that has already ended is permanently inactive.
                 const [, next_change] = selector(new Date());
