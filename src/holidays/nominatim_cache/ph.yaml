@@ -1,0 +1,33 @@
+---
+place_id: 259930603
+licence: Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright
+osm_type: relation
+osm_id: 452620
+lat: '14.5892957'
+lon: '120.9816411'
+display_name: Manila City Hall, Padre Burgos Avenue, 659, Ermita, Fifth District, Manila, Capital District, Metro Manila, 1000, Philippines
+address:
+  country: Philippines
+  country_code: ph
+addresstype: amenity
+  # ISO3166-2-lvl3: PH-00
+  # amenity: Manila City Hall
+  # city: Manila
+  # city_district: Fifth District
+  # neighbourhood: "659"
+  # postcode: "1000"
+  # region: Metro Manila
+  # road: Padre Burgos Avenue
+  # state_district: Capital District
+  # suburb: Ermita
+
+boundingbox:
+  - '14.5883809'
+  - '14.5902052'
+  - '120.9811942'
+  - '120.9820333'
+class: amenity
+importance: 0.3466613603637845
+name: Manila City Hall
+place_rank: 30
+type: townhall

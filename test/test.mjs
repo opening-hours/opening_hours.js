@@ -1202,6 +1202,51 @@ test.addTest('Variable days: French public holidays (metropolitan France)', [
     ], 1000 * 60 * 60 * 24 * 11, 0, false, nominatim_by_loc.fr, 'not last test');
 /* }}} */
 
+/* Philippine holidays {{{ */
+test.addTest('Variable days: Philippine public holidays', [
+        'PH',
+    ], '2026-01-01 0:00', '2028-01-01 0:00', [
+        [ '2026-01-01 00:00', '2026-01-02 00:00', false, 'New Year’s Day' ],
+        [ '2026-02-17 00:00', '2026-02-18 00:00', false, 'Chinese New Year' ],
+        [ '2026-03-20 00:00', '2026-03-21 00:00', false, 'Eidul Fitr' ],
+        [ '2026-04-02 00:00', '2026-04-03 00:00', false, 'Maundy Thursday' ],
+        [ '2026-04-03 00:00', '2026-04-04 00:00', false, 'Good Friday' ],
+        [ '2026-04-04 00:00', '2026-04-05 00:00', false, 'Black Saturday' ],
+        [ '2026-04-09 00:00', '2026-04-10 00:00', false, 'Araw ng Kagitingan' ],
+        [ '2026-05-01 00:00', '2026-05-02 00:00', false, 'Labor Day' ],
+        [ '2026-05-27 00:00', '2026-05-28 00:00', false, 'Eidul Adha' ],
+        [ '2026-06-12 00:00', '2026-06-13 00:00', false, 'Independence Day' ],
+        [ '2026-08-21 00:00', '2026-08-22 00:00', false, 'Ninoy Aquino Day' ],
+        [ '2026-08-31 00:00', '2026-09-01 00:00', false, 'National Heroes Day' ],
+        [ '2026-11-01 00:00', '2026-11-02 00:00', false, 'All Saints’ Day' ],
+        [ '2026-11-02 00:00', '2026-11-03 00:00', false, 'All Souls’ Day' ],
+        [ '2026-11-30 00:00', '2026-12-01 00:00', false, 'Bonifacio Day' ],
+        [ '2026-12-08 00:00', '2026-12-09 00:00', false, 'Feast of the Immaculate Conception of Mary' ],
+        [ '2026-12-24 00:00', '2026-12-25 00:00', false, 'Christmas Eve' ],
+        [ '2026-12-25 00:00', '2026-12-26 00:00', false, 'Christmas Day' ],
+        [ '2026-12-30 00:00', '2026-12-31 00:00', false, 'Rizal Day' ],
+        [ '2026-12-31 00:00', '2027-01-01 00:00', false, 'Last Day of the Year' ],
+        [ '2027-01-01 00:00', '2027-01-02 00:00', false, 'New Year’s Day' ],
+        [ '2027-02-06 00:00', '2027-02-07 00:00', false, 'Chinese New Year' ],
+        [ '2027-03-25 00:00', '2027-03-26 00:00', false, 'Maundy Thursday' ],
+        [ '2027-03-26 00:00', '2027-03-27 00:00', false, 'Good Friday' ],
+        [ '2027-03-27 00:00', '2027-03-28 00:00', false, 'Black Saturday' ],
+        [ '2027-04-09 00:00', '2027-04-10 00:00', false, 'Araw ng Kagitingan' ],
+        [ '2027-05-01 00:00', '2027-05-02 00:00', false, 'Labor Day' ],
+        [ '2027-06-12 00:00', '2027-06-13 00:00', false, 'Independence Day' ],
+        [ '2027-08-21 00:00', '2027-08-22 00:00', false, 'Ninoy Aquino Day' ],
+        [ '2027-08-30 00:00', '2027-08-31 00:00', false, 'National Heroes Day' ],
+        [ '2027-11-01 00:00', '2027-11-02 00:00', false, 'All Saints’ Day' ],
+        [ '2027-11-02 00:00', '2027-11-03 00:00', false, 'All Souls’ Day' ],
+        [ '2027-11-30 00:00', '2027-12-01 00:00', false, 'Bonifacio Day' ],
+        [ '2027-12-08 00:00', '2027-12-09 00:00', false, 'Feast of the Immaculate Conception of Mary' ],
+        [ '2027-12-24 00:00', '2027-12-25 00:00', false, 'Christmas Eve' ],
+        [ '2027-12-25 00:00', '2027-12-26 00:00', false, 'Christmas Day' ],
+        [ '2027-12-30 00:00', '2027-12-31 00:00', false, 'Rizal Day' ],
+        [ '2027-12-31 00:00', '2028-01-01 00:00', false, 'Last Day of the Year' ],
+    ], 1000 * 60 * 60 * 24 * 38, 0, false, nominatim_by_loc.ph, 'not last test');
+/* }}} */
+
 /* Russian holidays {{{ */
 test.addTest('Variable days: Russian common public holidays', [
     'PH',

@@ -1,0 +1,43 @@
+# SPDX-FileCopyrightText: date-holidays contributors
+# SPDX-FileCopyrightText: opening_hours.js contributors
+# SPDX-License-Identifier: CC-BY-SA-4.0
+---
+
+# @source https://github.com/commenthol/date-holidays/blob/master/data/countries/PH.yaml
+# @source https://lawphil.net/statutes/repacts/ra2009/ra_9849_2009.html
+# @source https://lawphil.net/statutes/repacts/ra2017/ra_10966_2017.html
+# @source https://lawphil.net/executive/proc/proc2025/proc_1006_2025.html (2026)
+# @source https://lawphil.net/executive/proc/proc2026/proc_1189_2026.html (Eidul Fitr 2026)
+# @source https://lawphil.net/executive/proc/proc2026/proc_1264_2026.html (Eidul Adha 2026)
+# @source https://www.officialgazette.gov.ph/downloads/2026/09sep/20260908-PROC-1427-FRM.pdf (2027)
+
+# The days with a `year` are proclaimed year by year. So is Black Saturday, but it has been on every yearly list since 2013.
+# The two Eid days of 2027 are not proclaimed yet.
+# RA 9849 moves some of the others to the nearest Monday, but the proclamations for 2026 and 2027 keep them on their own date.
+
+_nominatim_url: "https://nominatim.openstreetmap.org/reverse?format=json&lat=14.5896&lon=120.9817&zoom=18&addressdetails=1&accept-language=en"
+
+PH:
+  - {name: New Year’s Day, fixed_date: [1, 1]}
+  - {name: Chinese New Year, fixed_date: [2, 6], year: 2027}
+  - {name: Chinese New Year, fixed_date: [2, 17], year: 2026}
+  - {name: Eidul Fitr, fixed_date: [3, 20], year: 2026}
+  - {name: Maundy Thursday, variable_date: easter, offset: -3}
+  - {name: Good Friday, variable_date: easter, offset: -2}
+  - {name: Black Saturday, variable_date: easter, offset: -1}
+  - {name: Araw ng Kagitingan, fixed_date: [4, 9]}
+  - {name: Labor Day, fixed_date: [5, 1]}
+  - {name: Eidul Adha, fixed_date: [5, 27], year: 2026}
+  - {name: Independence Day, fixed_date: [6, 12]}
+  - {name: Ninoy Aquino Day, fixed_date: [8, 21]}
+  - {name: National Heroes Day, variable_date: lastAugustMonday}
+  - {name: All Saints’ Day, fixed_date: [11, 1]}
+  - {name: All Souls’ Day, fixed_date: [11, 2], year: 2026}
+  - {name: All Souls’ Day, fixed_date: [11, 2], year: 2027}
+  - {name: Bonifacio Day, fixed_date: [11, 30]}
+  - {name: Feast of the Immaculate Conception of Mary, fixed_date: [12, 8]}
+  - {name: Christmas Eve, fixed_date: [12, 24], year: 2026}
+  - {name: Christmas Eve, fixed_date: [12, 24], year: 2027}
+  - {name: Christmas Day, fixed_date: [12, 25]}
+  - {name: Rizal Day, fixed_date: [12, 30]}
+  - {name: Last Day of the Year, fixed_date: [12, 31]}
