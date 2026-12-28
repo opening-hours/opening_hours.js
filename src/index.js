@@ -2913,10 +2913,10 @@ export default function(value, nominatim_object, optional_conf_parm) {
         // Set to nearest Thursday: current date + 4 - current day number
         // Make Sunday's day number 7
         d.setDate(d.getDate() + 4 - (d.getDay()||7));
-        // Get first day of year
-        const yearStart = new Date(d.getFullYear(),0,1);
-        // Calculate full weeks to nearest Thursday
-        return Math.ceil(( ( (d.getTime() - yearStart.getTime()) / 86400000) + 1)/7)
+        // Count local calendar days. The two midnights may have different UTC offsets.
+        const thursday = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+        const yearStart = Date.UTC(d.getFullYear(), 0, 1);
+        return Math.ceil(((thursday - yearStart) / msec_in_day + 1) / 7);
     }
 
     /**

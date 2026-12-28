@@ -9,6 +9,20 @@ const { default: opening_hours } = await import('../../build/opening_hours.esm.m
 
 const localDate = (hour, minute = 0) => new Date(2026, 0, 5, hour, minute);
 
+test('ISO week numbers follow local calendar days after daylight saving ends', t => {
+    const previousTimezone = process.env.TZ;
+    t.after(() => { process.env.TZ = previousTimezone; });
+    process.env.TZ = 'Australia/Sydney';
+
+    const oh = new opening_hours('week 26');
+    const start = new Date(2021, 5, 28);
+    const end = new Date(2021, 6, 5);
+    assert.equal(oh.getState(start), true);
+    assert.equal(oh.getState(new Date(2021, 6, 4, 23, 59)), true);
+    assert.equal(oh.getState(end), false);
+    assert.deepEqual(oh.getNextChange(start), end);
+});
+
 test('getIterator exposes the initial state and advances to state changes', () => {
     const start = localDate(8);
     const iterator = new opening_hours('Mo 09:00-17:00').getIterator(start);
