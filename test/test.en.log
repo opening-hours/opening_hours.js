@@ -1006,6 +1006,18 @@ With [34m[1mwarnings[22m[39m:
 "Constrained weekday (complex real world example)" for "Apr-Oct: Su[2] 14:00-18:00; Aug Su[-1] -1 day 10:00-18:00; Aug: Su[-1] 10:00-18:00": [32m[1mPASSED[22m[39m
 "Calculations based on constrained weekdays: issue #444, no 5th Sunday in Feb 2020" for "Feb: Su[5] -1 day 12:00-22:00": [32m[1mPASSED[22m[39m
 "Calculations based on constrained weekdays: issue #444, 5th Sunday exists in Feb 2032" for "Feb: Su[5] -1 day 12:00-22:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: 5th Sunday is the last day of the month" for "Su[5] +1 day 10:00-12:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: two target days in one month, days subtracted" for "Su[1] -1 day 10:00-12:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: two target days in one month, days added" for "Su[-1] +2 days 10:00-12:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: 5th last Sunday" for "Su[-5] -1 day 10:00-12:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: a month only limits the target day" for "Aug Su[1] -1 day 10:00-12:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: a month only limits the target day" for "Aug: Su[1] -1 day 10:00-12:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: a month only limits the target day" for "Aug-Aug: Su[1] -1 day 10:00-12:00": [32m[1mPASSED[22m[39m
+"Calculations based on constrained weekdays: a week and a month in any order" for "week 35 Aug Su[1] -1 day 10:00-12:00": [32m[1mPASSED[22m[39m, [33m[1mexcept[22m[39m prettifyValue
+With [34m[1mwarnings[22m[39m:
+	*Aug <--- (The selector "month" was switched with the selector "week" for readability and compatibility reasons.)
+	*Aug week 35 <--- (The selector "week" was switched with the selector "month" for readability and compatibility reasons.)
+"Calculations based on constrained weekdays: a week and a month in any order" for "Aug week 35 Su[1] -1 day 10:00-12:00": [32m[1mPASSED[22m[39m
 "Additional rules" for "Mo-Fr 10:00-16:00, We 12:00-18:00": [32m[1mPASSED[22m[39m
 "Additional rules" for "Mo-Fr 08:00-12:00, We 14:00-18:00": [32m[1mPASSED[22m[39m
 "Additional rules" for "Mo-Fr 08:00-12:00, We 14:00-18:00; Su off": [32m[1mPASSED[22m[39m
@@ -2773,8 +2785,8 @@ The optional_conf_parm["tag_key"] is missing, required by optional_conf_parm["ma
 "getNextChange skips comment-only boundary at end of off "renovation" overlay (#523)" for "Mo-Sa 08:00-21:00; Su "some 08:00-16:00"; PH off; 2025 Jul 27 - 2025 Sep 24 off "renovacija"": [32m[1mPASSED[22m[39m
 "getNextChange skips PH comment inside contiguous open range (#489)" for "Jul-Aug Mo-Su,PH 00:00-24:00": [32m[1mPASSED[22m[39m
 "getNextChange returns undefined when state never changes" for "24/7": [32m[1mPASSED[22m[39m
-1079/1079 tests passed. 0 did not pass.
-40 tests where (partly) ignored, sorted by commonness:
-* 26: prettifyValue (most of the cases this is used to test if values with selectors in wrong order or wrong symbols (error tolerance) are evaluated correctly)
+1088/1088 tests passed. 0 did not pass.
+41 tests where (partly) ignored, sorted by commonness:
+* 27: prettifyValue (most of the cases this is used to test if values with selectors in wrong order or wrong symbols (error tolerance) are evaluated correctly)
 * 11: not implemented yet
 *  3: check for week stable not implemented

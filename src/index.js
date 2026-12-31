@@ -2220,86 +2220,30 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 for (let numberIndex = 0; numberIndex < numbers.length; numberIndex++) {
 
                     rule.weekday.push(function(weekday, number, add_days) { return function(date) {
-                        const date_num = getValueForDate(date, false); // Year not needed to distinguish.
-                        const start_of_this_month = new Date(date.getFullYear(), date.getMonth(), 1);
-                        const start_of_next_month = new Date(date.getFullYear(), date.getMonth() + 1, 1);
-
-                        const target_day_this_month = getDateForConstrainedWeekday(date.getFullYear(), date.getMonth(), weekday, [ number ]);
-
-                        let target_day_with_added_days_this_month = new Date(target_day_this_month.getFullYear(),
-                            target_day_this_month.getMonth(), target_day_this_month.getDate() + add_days);
-
-                        // The target day with added days can be before this month
-                        if (target_day_with_added_days_this_month.getTime() < start_of_this_month.getTime()) {
-                            // but in this case, the target day without the days added needs to be in this month
-                            if (target_day_this_month.getTime() >= start_of_this_month.getTime()) {
-                                // so we calculate it for the month
-                                // following this month and hope that the
-                                // target day will actually be this month.
-
-                                target_day_with_added_days_this_month = dateAtNextWeekday(
-                                    new Date(date.getFullYear(), date.getMonth() + (number > 0 ? 0 : 1) + 1, 1), weekday);
-                                target_day_this_month.setDate(target_day_with_added_days_this_month.getDate()
-                                    + (number + (number > 0 ? -1 : 0)) * 7 + add_days);
-                            } else {
-                                // Calculated target day is not inside this month
-                                // therefore the specified weekday (e.g. fifth Sunday)
-                                // does not exist this month. Try it next month.
-                                return [false, start_of_next_month];
-                            }
-                        } else if (target_day_with_added_days_this_month.getTime() >= start_of_next_month.getTime()) {
-                            // The target day is in the next month. If the target day without the added days is not in this month
-                            if (target_day_this_month.getTime() >= start_of_next_month.getTime())
-                                return [false, start_of_next_month];
-                        } else if (target_day_this_month.getTime() >= start_of_next_month.getTime()) {
-                            // The nth weekday overflows to next month (e.g. no 5th Sunday in February),
-                            // but negative add_days pulled the result back into this month.
-                            // The nth weekday still does not exist this month, so do not match.
-                            return [false, start_of_next_month];
-                        }
-
-                        let target_day_with_added_moved_days_this_month;
-                        if (add_days > 0) {
-                            target_day_with_added_moved_days_this_month = dateAtNextWeekday(
-                                new Date(date.getFullYear(), date.getMonth() + (number > 0 ? 0 : 1) -1, 1), weekday);
-                            target_day_with_added_moved_days_this_month.setDate(target_day_with_added_moved_days_this_month.getDate()
-                                + (number + (number > 0 ? -1 : 0)) * 7 + add_days);
-
-                            if (date_num === getValueForDate(target_day_with_added_moved_days_this_month, false))
-                                return [true, dateAtDayMinutes(date, minutes_in_day)];
-                        } else if (add_days < 0) {
-                            target_day_with_added_moved_days_this_month = dateAtNextWeekday(
-                                new Date(date.getFullYear(), date.getMonth() + (number > 0 ? 0 : 1) + 1, 1), weekday);
-                            target_day_with_added_moved_days_this_month.setDate(target_day_with_added_moved_days_this_month.getDate()
-                                + (number + (number > 0 ? -1 : 0)) * 7 + add_days);
-
-                            if (target_day_with_added_moved_days_this_month.getTime() >= start_of_next_month.getTime()) {
-                                if (target_day_with_added_days_this_month.getTime() >= start_of_next_month.getTime())
-                                    return [false, target_day_with_added_moved_days_this_month];
-                            } else {
-                                if (target_day_with_added_days_this_month.getTime() < start_of_next_month.getTime()
-                                    && getValueForDate(target_day_with_added_days_this_month, false) === date_num)
-                                    return [true, dateAtDayMinutes(date, minutes_in_day)];
-
-                                target_day_with_added_days_this_month = target_day_with_added_moved_days_this_month;
-                            }
-                        }
-
-                        // we hit the target day
                         const currentDateOnly = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-                        const targetDateOnly = new Date(target_day_with_added_days_this_month.getFullYear(), target_day_with_added_days_this_month.getMonth(), target_day_with_added_days_this_month.getDate());
 
-                        if (currentDateOnly.getTime() === targetDateOnly.getTime()) {
-                            return [true, dateAtDayMinutes(date, minutes_in_day)];
-                        }
+                        // With a day offset, the target day of the previous or next month can be in this month.
+                        for (let monthOffset = -1; monthOffset <= 1; monthOffset++) {
+                            const start_of_month = new Date(date.getFullYear(), date.getMonth() + monthOffset, 1);
+                            const nth_weekday = getDateForConstrainedWeekday(start_of_month.getFullYear(), start_of_month.getMonth(), weekday, [ number ]);
 
-                        // we're before target day
-                        if (currentDateOnly.getTime() < targetDateOnly.getTime()) {
-                            return [false, target_day_with_added_days_this_month];
+                            // The nth weekday (e.g. fifth Sunday) does not exist in that month.
+                            if (nth_weekday.getMonth() !== start_of_month.getMonth())
+                                continue;
+
+                            const target_day = new Date(nth_weekday.getFullYear(), nth_weekday.getMonth(), nth_weekday.getDate() + add_days);
+
+                            // we hit the target day
+                            if (currentDateOnly.getTime() === target_day.getTime())
+                                return [true, dateAtDayMinutes(date, minutes_in_day)];
+
+                            // we're before target day
+                            if (currentDateOnly.getTime() < target_day.getTime())
+                                return [false, target_day];
                         }
 
                         // we're after target day, set check date to next month
-                        return [false, start_of_next_month];
+                        return [false, new Date(date.getFullYear(), date.getMonth() + 1, 1)];
                     }}(asNumericParserToken(tokens[at])[0], numbers[numberIndex], add_days[0]));
                 }
 
