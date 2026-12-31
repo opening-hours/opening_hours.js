@@ -151,6 +151,20 @@ test('supports monthday ranges with an open end', () => {
     assert.deepEqual(oh.getWarnings(), []);
 });
 
+test('open-ended monthday ranges without a year reset on January 1', () => {
+    const start = new Date(2026, 11, 15);
+    const nextYear = new Date(2027, 0, 1);
+    const annual = new opening_hours('Dec 15+');
+    const explicit = new opening_hours('2026 Dec 15+');
+
+    assert.equal(annual.getState(nextYear), false);
+    assert.deepEqual(annual.getNextChange(start), nextYear);
+    assert.deepEqual(annual.getNextChange(nextYear), new Date(2027, 11, 15));
+
+    assert.equal(explicit.getState(nextYear), true);
+    assert.equal(explicit.getNextChange(start), undefined);
+});
+
 test('monthday ranges honor year and date boundaries', () => {
     for (const [value, date, expected] of [
         ['Jan 26-Feb 2', new Date(2027, 0, 25, 12), false],

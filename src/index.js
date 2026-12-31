@@ -3304,7 +3304,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     if (has_open_end) {
                         if (date.getTime() < startDate.getTime())
                             return [false, startDate];
-                        return [true];
+                        return [true, dateAtNextYear(date, has_year[0])];
                     }
 
                     const endDate = resolveDate(end, date);
