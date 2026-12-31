@@ -6,6 +6,7 @@
 # @source https://github.com/commenthol/date-holidays/blob/master/data/countries/GB.yaml
 
 PH:
+  - {name: New Year’s Day, fixed_date: [1, 1]}
   - {name: New Year’s Day, fixed_date: [1, 1], substitute_rule: "if saturday,sunday then next monday", only_states: [England, Northern Ireland, Wales]}
   - {name: New Year’s Day, fixed_date: [1, 1], substitute_rule: "if saturday,sunday then next tuesday", only_states: [Scotland]}
   - {name: January 2nd, fixed_date: [1, 2], substitute_rule: "if saturday,sunday then next monday", only_states: [Scotland]}

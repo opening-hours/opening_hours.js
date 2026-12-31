@@ -24,8 +24,8 @@ PH:
   - {name: Fiesta de Castilla y León, fixed_date: [4, 23], substitute_rule: if sunday then next monday, only_states: [Castilla y León]}
   - {name: Fiesta del Sacrificio-Eidul Adha, fixed_date: [4, 23], year: 2029, only_states: [Ceuta]}
   - {name: Fiesta del Sacrificio-Aid Al Adha, fixed_date: [4, 24], year: 2029, only_states: [Melilla]}
+  - {name: Día del Trabajador, fixed_date: [5, 1]}
   - {name: Día del Trabajador, fixed_date: [5, 1], substitute_rule: if sunday then next monday, only_states: [Andalucía, Aragón, Asturias, Castilla y León, Extremadura, Región de Murcia]}
-  - {name: Día del Trabajador, fixed_date: [5, 1], only_states: [Cantabria, Castilla-La Mancha, Ceuta, Comunidad de Madrid, Comunidad Foral de Navarra, Comunitat Valenciana, Galicia, Illes Balears, Islas Canarias, La Rioja, Melilla, País Vasco]}
   - {name: Día del Trabajador, fixed_date: [5, 1], substitute_rule: "if saturday, sunday then next monday", only_states: [Cataluña]}
   - {name: Día de la Comunidad de Madrid, fixed_date: [5, 2], shift_rule: if sunday then next monday, only_states: [Comunidad de Madrid]}
   - {name: Fiesta del Sacrificio-Eidul Adha, fixed_date: [5, 4], year: 2028, only_states: [Ceuta]}
@@ -44,8 +44,8 @@ PH:
   - {name: Santiago Apóstol, fixed_date: [7, 25], only_states: [País Vasco]}
   - {name: Día de las Instituciones de Cantabria, fixed_date: [7, 28], only_states: [Cantabria]}
   - {name: Nuestra Señora de África, fixed_date: [8, 5], substitute_rule: if sunday then next monday, only_states: [Ceuta]}
+  - {name: Asunción, fixed_date: [8, 15]}
   - {name: Asunción, fixed_date: [8, 15], substitute_rule: if sunday then next monday, only_states: [Andalucía, Aragón, Asturias, Castilla y León]}
-  - {name: Asunción, fixed_date: [8, 15], only_states: [Cantabria, Castilla-La Mancha, Cataluña, Ceuta, Comunidad de Madrid, Comunidad Foral de Navarra, Comunitat Valenciana, Extremadura, Galicia, Illes Balears, Islas Canarias, La Rioja, Melilla, País Vasco, Región de Murcia]}
   - {name: Día de Ceuta, fixed_date: [9, 2], substitute_rule: if sunday then next monday, only_states: [Ceuta]}
   - {name: Día de Asturias, fixed_date: [9, 8], substitute_rule: if sunday then next monday, only_states: [Asturias]}
   - {name: Día de Extremadura, fixed_date: [9, 8], substitute_rule: if sunday then next monday, only_states: [Extremadura]}
@@ -53,10 +53,10 @@ PH:
   - {name: La Bien Aparecida, fixed_date: [9, 15], substitute_rule: if sunday then next monday, only_states: [Cantabria]}
   - {name: Día de la Comunitat Valenciana, fixed_date: [10, 9], only_states: [Comunitat Valenciana]}
   - {name: Fiesta Nacional de España, fixed_date: [10, 12]}
+  - {name: Todos los Santos, fixed_date: [11, 1]}
   - {name: Todos los Santos, fixed_date: [11, 1], substitute_rule: if sunday then next monday, only_states: [Andalucía, Aragón, Asturias, Castilla y León, Castilla-La Mancha, Comunidad de Madrid, Comunidad Foral de Navarra, Extremadura]}
-  - {name: Todos los Santos, fixed_date: [11, 1], only_states: [Cantabria, Cataluña, Ceuta, Comunitat Valenciana, Galicia, Illes Balears, Islas Canarias, La Rioja, Melilla, País Vasco, Región de Murcia]}
+  - {name: Día de la Constitución Española, fixed_date: [12, 6]}
   - {name: Día de la Constitución Española, fixed_date: [12, 6], substitute_rule: if sunday then next monday, only_states: [Andalucía, Aragón, Asturias, Cantabria, Castilla y León, Comunidad de Madrid, Extremadura, La Rioja, Melilla, Región de Murcia]}
-  - {name: Día de la Constitución Española, fixed_date: [12, 6], only_states: [Castilla-La Mancha, Cataluña, Ceuta, Comunidad Foral de Navarra, Comunitat Valenciana, Galicia, Illes Balears, Islas Canarias, País Vasco]}
   - {name: La inmaculada concepción, fixed_date: [12, 8]}
   - {name: Navidad, fixed_date: [12, 25], substitute_rule: if sunday then next monday}
   - {name: San Esteban, fixed_date: [12, 26], only_states: [Cataluña]}
