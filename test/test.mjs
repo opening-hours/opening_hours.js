@@ -2974,6 +2974,56 @@ test.addTest('Calculations based on constrained weekdays: issue #444, 5th Sunday
     ], 1000 * 60 * 60 * 10, 0, false, {}, 'not last test');
 // }}}
 
+// target days of the previous or next month {{{
+test.addTest('Calculations based on constrained weekdays: 5th Sunday is the last day of the month', [
+        'Su[5] +1 day 10:00-12:00',
+    ], '2012-09-01 0:00', '2013-05-01 0:00', [
+        [ '2012-10-01 10:00', '2012-10-01 12:00' ],
+        [ '2012-12-31 10:00', '2012-12-31 12:00' ],
+        [ '2013-04-01 10:00', '2013-04-01 12:00' ],
+    ], 1000 * 60 * 60 * 2 * 3, 0, false, {}, 'not last test');
+
+test.addTest('Calculations based on constrained weekdays: two target days in one month, days subtracted', [
+        'Su[1] -1 day 10:00-12:00',
+    ], '2013-08-01 0:00', '2013-10-06 0:00', [
+        [ '2013-08-03 10:00', '2013-08-03 12:00' ],
+        [ '2013-08-31 10:00', '2013-08-31 12:00' ],
+        [ '2013-10-05 10:00', '2013-10-05 12:00' ],
+    ], 1000 * 60 * 60 * 2 * 3, 0, false, {}, 'not last test');
+
+test.addTest('Calculations based on constrained weekdays: two target days in one month, days added', [
+        'Su[-1] +2 days 10:00-12:00',
+    ], '2013-07-01 0:00', '2013-08-28 0:00', [
+        [ '2013-07-02 10:00', '2013-07-02 12:00' ],
+        [ '2013-07-30 10:00', '2013-07-30 12:00' ],
+        [ '2013-08-27 10:00', '2013-08-27 12:00' ],
+    ], 1000 * 60 * 60 * 2 * 3, 0, false, {}, 'not last test');
+
+test.addTest('Calculations based on constrained weekdays: 5th last Sunday', [
+        'Su[-5] -1 day 10:00-12:00',
+    ], '2013-03-01 0:00', '2013-07-01 0:00', [
+        [ '2013-03-02 10:00', '2013-03-02 12:00' ],
+        [ '2013-06-01 10:00', '2013-06-01 12:00' ],
+    ], 1000 * 60 * 60 * 2 * 2, 0, false, {}, 'not last test');
+
+test.addTest('Calculations based on constrained weekdays: a month only limits the target day', [
+        // August 31 is the day before the first Sunday in September.
+        'Aug Su[1] -1 day 10:00-12:00',
+        'Aug: Su[1] -1 day 10:00-12:00',
+        'Aug-Aug: Su[1] -1 day 10:00-12:00',
+    ], '2013-08-01 0:00', '2013-10-06 0:00', [
+        [ '2013-08-03 10:00', '2013-08-03 12:00' ],
+        [ '2013-08-31 10:00', '2013-08-31 12:00' ],
+    ], 1000 * 60 * 60 * 2 * 2, 0, false, {}, 'not last test');
+
+test.addTest('Calculations based on constrained weekdays: a week and a month in any order', [
+        ignored('week 35 Aug Su[1] -1 day 10:00-12:00', 'prettifyValue'),
+        'Aug week 35 Su[1] -1 day 10:00-12:00',
+    ], '2013-08-01 0:00', '2013-10-06 0:00', [
+        [ '2013-08-31 10:00', '2013-08-31 12:00' ],
+    ], 1000 * 60 * 60 * 2, 0, false, {}, 'not last test');
+// }}}
+
 // additional rules {{{
 test.addTest('Additional rules', [
         'Mo-Fr 10:00-16:00, We 12:00-18:00',
