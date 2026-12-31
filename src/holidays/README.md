@@ -5,9 +5,9 @@
 
 This library supports both **Public Holidays (PH)** and **School Holidays (SH)** for various countries:
 
-- **Total**: 67 countries with holiday data (PH and/or SH)
+- **Total**: 68 countries with holiday data (PH and/or SH)
 - **School Holidays**: 33 countries (all via [OpenHolidays API](https://openholidaysapi.org))
-- **Public Holidays**: 65 countries (defined in YAML files, compared with [date-holidays](https://github.com/commenthol/date-holidays))
+- **Public Holidays**: 66 countries (defined in YAML files, compared with [date-holidays](https://github.com/commenthol/date-holidays))
 
 School holiday data is generated from the local OpenHolidays data submodule and merged with YAML holiday definitions using:
 ```bash
