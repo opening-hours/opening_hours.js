@@ -1373,7 +1373,9 @@ export default function(value, nominatim_object, optional_conf_parm) {
                 week_stable = false;
             } else if (matchTokens(tokens, at, 'month', 'number')
                     || matchTokens(tokens, at, 'month', 'weekday')
-                    || matchTokens(tokens, at, 'year', 'month', 'number')
+                    // '<year> <month> <hour>:<minute>' is a year and a month, not a date.
+                    || (matchTokens(tokens, at, 'year', 'month', 'number')
+                        && !matchTokens(tokens, at+3, 'timesep', 'number'))
                     || matchTokens(tokens, at, 'year', 'event')
                     || matchTokens(tokens, at, 'event')) {
                 const isFullYearMonthdayRange = isPlainFullYearMonthdayRange(tokens, at);

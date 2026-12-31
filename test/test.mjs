@@ -3542,6 +3542,15 @@ test.addTest('Month ranges', [
         [ '2012-11-01 00:00', '2013-01-01 00:00' ],
     ], 1000 * 60 * 60 * 24 * (31 + 29 + 30 + 31), 0, false);
 
+test.addTest('Month with year and time', [
+        '2012 Nov 10:00-12:00',
+        '2012 Nov: 10:00-12:00',
+        '2012 Nov-Nov 10:00-12:00',
+    ], '2012-10-01 0:00', '2014-01-01 0:00', Array.from({ length: 30 }, (_, i) => {
+        const day = `2012-11-${String(i + 1).padStart(2, '0')}`;
+        return [ `${day} 10:00`, `${day} 12:00` ];
+    }), 1000 * 60 * 60 * 2 * 30, 0, false, {}, 'not last test');
+
 test.addTest('Month ranges', [
         'Nov-Nov 00:00-24:00',
         'Nov-Nov',
