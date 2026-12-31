@@ -308,6 +308,49 @@ export function tokenize(value, context) {
             curr_rule_range_raw = { weekday: [], month: [] };
         };
 
+        /**
+         * @param {string} candidate Four-digit time candidate.
+         * @returns {boolean} Whether the candidate can be read as a compact time.
+         */
+        const shouldTokenizeCompactTime = (candidate) => {
+            const separator = curr_rule_tokens[curr_rule_tokens.length - 1]?.[0];
+            return (curr_rule_tokens.length >= 4
+                && matchTokens(curr_rule_tokens, curr_rule_tokens.length - 4,
+                    'number', 'timesep', 'number')
+                && typeof separator === 'string'
+                && separator === '-')
+                || (Number(candidate) <= 1900 && /^\s*[-+/]/.test(value.slice(candidate.length)));
+        };
+
+        /**
+         * Consume `HHhMM` or a compact `HHMM` time.
+         * @returns {boolean} Whether an alternative time notation was consumed.
+         */
+        const tokenizeNonStandardTime = () => {
+            const hSeparated = value.match(/^(\d{1,2})[hH](\d{2})(?=\s|$|[-+,;/])/);
+            const compact = value.match(/^(\d{4})(?=\s|$|[-+,;/])/);
+            const matched = hSeparated ?? (compact && shouldTokenizeCompactTime(compact[0]) ? compact : null);
+            if (!matched) return false;
+
+            const [lexeme, hours, minutes] = hSeparated
+                ? [matched[0], matched[1], matched[2]]
+                : [matched[0], matched[0].slice(0, 2), matched[0].slice(2)];
+            const position = value.length;
+            /** @type {import('./parser-token-types.d.ts').NumberParserToken} */
+            const hoursToken = [Number(hours), 'number', position];
+            hoursToken.single_digit_lexeme = hours.length === 1;
+            curr_rule_tokens.push(hoursToken, [':', 'timesep', position - hours.length],
+                [Number(minutes), 'number', position - lexeme.length + hours.length]);
+            parsing_warnings.push([
+                -1,
+                position - lexeme.length + hours.length,
+                'hour_min_separator',
+                t('hour min separator')
+            ]);
+            value = value.slice(lexeme.length);
+            return true;
+        };
+
         let last_rule_fallback_terminated = false;
         while (value !== '') {
             /* Ordered after likelihood of input for performance reasons.
@@ -327,6 +370,8 @@ export function tokenize(value, context) {
                 curr_rule_tokens.push(createParserToken(token_from_map[0], token_from_map[1], value.length));
                 recordRangeTerm(tmp[1], token_from_map[1], curr_rule_tokens.length - 1);
                 value = value.slice(tmp[1].length);
+            } else if (tokenizeNonStandardTime()) {
+                continue;
             } else if ((tmp = value.match(/^\s+/))) {
                 // whitespace is ignored
                 value = value.slice(tmp[0].length);
