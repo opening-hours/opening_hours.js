@@ -47,3 +47,23 @@ test('prettifyValue still moves a year to the front if it applies to the whole m
     for (const [value, expected] of Object.entries(values))
         assert.equal(new opening_hours(value).prettifyValue(), expected);
 });
+
+test('prettifyValue keeps the space between a month and a weekday after a year', () => {
+    const values = [
+        '2026 Jun 01-2026 Oct Sa[-1]: 07:00-20:00',
+        '2026 easter-2026 Oct Sa[-1]: 10:00-12:00',
+        'Jun 01-Oct Sa[-1]: 07:00-20:00',
+    ];
+    const from = new Date(2026, 0, 1);
+    const to = new Date(2027, 0, 1);
+
+    for (const value of values) {
+        const prettified = new opening_hours(value).prettifyValue();
+        assert.equal(prettified, value);
+        assert.deepEqual(
+            new opening_hours(prettified).getOpenIntervals(from, to),
+            new opening_hours(value).getOpenIntervals(from, to),
+            value
+        );
+    }
+});

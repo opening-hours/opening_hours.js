@@ -289,6 +289,9 @@ export function formatPrettifySelectorToken(
             && token_value === (previous_token_value + 1) % 7) {
             value = value.substring(0, value.length - 1) + conf.sep_one_day_between;
         }
+        if (at > selector_start && matchTokens(tokens, at - 1, 'month')) {
+            value += ' ';
+        }
         value += translatePrettyToken(token_value, 'weekday', conf, canonicalWeekdays, canonicalMonths, translateFn);
     } else if (at - selector_start > 0 // e.g. '09:0' -> '09:00'
             && selector_type === 'time'
@@ -348,9 +351,6 @@ export function formatPrettifySelectorToken(
             advance = 1;
         } else {
             value += translatePrettyToken(token_value, 'month', conf, canonicalWeekdays, canonicalMonths, translateFn);
-            if (at + 1 <= selector_end && matchTokens(tokens, at + 1, 'weekday')) {
-                value += ' ';
-            }
         }
     } else if (at + 2 <= selector_end
             && (matchTokens(tokens, at, '-') || matchTokens(tokens, at, '+'))
