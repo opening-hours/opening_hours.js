@@ -34,7 +34,7 @@ import * as holiday_definitions from './holidays/generated-openholidays.mjs';
 import { tokenize, months, weekdays } from './tokenizer.mjs';
 
 import { translate } from './locales/i18n';
-import { compareSelectorOrder, formatPrettifySelectorToken, getRuleSeparator, matchTokens, normalizePrettifyConf, shouldSortPrettifiedGroup } from './prettify-helpers.mjs';
+import { formatPrettifySelectorToken, getRuleSeparator, matchTokens, normalizePrettifyConf, shouldSortPrettifiedGroup, sortPrettifiedGroup } from './prettify-helpers.mjs';
 import { VARIABLE_TIME_DEFAULTS, getVariableTimeMinutes } from './variable-times.mjs';
 import { selectPublicHolidays, selectSchoolHolidays } from './holidays/holiday-selection.mjs';
 import { getSchoolHolidayState } from './holidays/school-holiday-state.mjs';
@@ -1231,7 +1231,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
             // console.log('Prettified value: ' + JSON.stringify(prettified_group_value, null, '    '));
             const not_sorted_prettified_group_value = prettified_group_value.slice();
             if (shouldSortPrettifiedGroup(done_with_selector_reordering, rules_without_selector_reordering, nrule, prettified_group_value)) {
-                prettified_group_value.sort(compareSelectorOrder);
+                sortPrettifiedGroup(prettified_group_value, rule_tokens);
             }
             const old_prettified_value_length = prettified_value.length;
 
