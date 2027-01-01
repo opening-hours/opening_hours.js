@@ -1100,6 +1100,15 @@ With [34m[1mwarnings[22m[39m:
 "Month ranges" for "Jan,Feb,Nov,Dec 00:00-24:00": [32m[1mPASSED[22m[39m
 "Month ranges" for "00:00-24:00; Mar-Oct off": [32m[1mPASSED[22m[39m
 "Month ranges" for "open; Mar-Oct off": [32m[1mPASSED[22m[39m
+"Month with year and time" for "2012 Nov 10:00-12:00": [32m[1mPASSED[22m[39m
+With [34m[1mwarnings[22m[39m:
+	*2012  <--- (The year is in the past.)
+"Month with year and time" for "2012 Nov: 10:00-12:00": [32m[1mPASSED[22m[39m
+With [34m[1mwarnings[22m[39m:
+	*2012  <--- (The year is in the past.)
+"Month with year and time" for "2012 Nov-Nov 10:00-12:00": [32m[1mPASSED[22m[39m
+With [34m[1mwarnings[22m[39m:
+	*2012  <--- (The year is in the past.)
 "Month ranges" for "Nov-Nov 00:00-24:00": [32m[1mPASSED[22m[39m
 "Month ranges" for "Nov-Nov": [32m[1mPASSED[22m[39m
 With [34m[1mwarnings[22m[39m:
@@ -2785,7 +2794,7 @@ The optional_conf_parm["tag_key"] is missing, required by optional_conf_parm["ma
 "getNextChange skips comment-only boundary at end of off "renovation" overlay (#523)" for "Mo-Sa 08:00-21:00; Su "some 08:00-16:00"; PH off; 2025 Jul 27 - 2025 Sep 24 off "renovacija"": [32m[1mPASSED[22m[39m
 "getNextChange skips PH comment inside contiguous open range (#489)" for "Jul-Aug Mo-Su,PH 00:00-24:00": [32m[1mPASSED[22m[39m
 "getNextChange returns undefined when state never changes" for "24/7": [32m[1mPASSED[22m[39m
-1088/1088 tests passed. 0 did not pass.
+1091/1091 tests passed. 0 did not pass.
 41 tests where (partly) ignored, sorted by commonness:
 * 27: prettifyValue (most of the cases this is used to test if values with selectors in wrong order or wrong symbols (error tolerance) are evaluated correctly)
 * 11: not implemented yet
