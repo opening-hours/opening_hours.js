@@ -96,6 +96,52 @@ export function shouldSortPrettifiedGroup(doneWithSelectorReordering, rulesWitho
 }
 
 /**
+ * Check whether a year directly in front of a month selector would only apply to its first date.
+ * `2026 Jan 12-27` is unambiguous, but in `2026 Jan 12-27,Nov 01` the year belongs to the first
+ * range only, `2026 Jan 12+` continues after 2026, and `2026 Jan 12-Feb 27` is rejected.
+ * @param {ParserTokens} tokens - Parser token list of the rule
+ * @param {number} start - Index of the first token of the month selector
+ * @param {number} end - Index after the last token of the month selector
+ * @returns {boolean} Whether the year would not apply to the whole selector.
+ */
+function yearInFrontAppliesToFirstDateOnly(tokens, start, end) {
+    if (!matchTokens(tokens, start, 'month', 'number') && !matchTokens(tokens, start, 'event'))
+        return false;
+
+    for (let at = start + 1; at < end; at++) {
+        const isSeparator = matchTokens(tokens, at, ',') || matchTokens(tokens, at, '-');
+        if (isSeparator && (matchTokens(tokens, at + 1, 'month') || matchTokens(tokens, at + 1, 'event')))
+            return true;
+        const isOpenEnd = matchTokens(tokens, at, '+') && !matchTokens(tokens, at + 1, 'number', 'calcday');
+        if (isOpenEnd)
+            return true;
+    }
+    return false;
+}
+
+/**
+ * Sort the selectors of a group into the order of the specification. A single year stays behind
+ * the dates if it would no longer apply to all of them in front.
+ * @param {Array<PrettifyGroupEntry>} group - prettified_group_value array, sorted in place
+ * @param {ParserTokens} tokens - Parser token list of the rule
+ */
+export function sortPrettifiedGroup(group, tokens) {
+    group.sort(compareSelectorOrder);
+
+    const yearIndex = group.findIndex(([[, , type]]) => type === 'year');
+    if (yearIndex === -1 || group[yearIndex + 1]?.[0][2] !== 'month')
+        return;
+
+    // prettifyValue() stores the index after the last token as the end.
+    const [yearStart, yearEnd] = group[yearIndex][0];
+    const [monthStart, monthEnd] = group[yearIndex + 1][0];
+    if (yearEnd - yearStart === 1 && yearInFrontAppliesToFirstDateOnly(tokens, monthStart, monthEnd)) {
+        const [year] = group.splice(yearIndex, 1);
+        group.splice(yearIndex + 1, 0, year);
+    }
+}
+
+/**
  * Resolve localized month/weekday names, memoized by locale/date format.
  * @param {PrettifyConf} conf - Prettify configuration
  * @param {'weekday'|'month'} kind - Name kind to resolve
