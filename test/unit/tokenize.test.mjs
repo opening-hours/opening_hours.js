@@ -382,6 +382,52 @@ test('tokenizer preserves separator corrections and their positions', () => {
     ]);
 });
 
+test('tokenizer accepts compact and h-separated times', () => {
+    for (const [value, pretty, positions] of [
+        ['Mo-Fr 1000-2000', 'Mo-Fr 10:00-20:00', [8, 13]],
+        ['1000-2000', '10:00-20:00', [2, 7]],
+        ['1000 - 2000', '10:00-20:00', [2, 9]],
+        ['2027 Jan 01 1000-2000', '2027 Jan 01 10:00-20:00', [14, 19]],
+        ['Mo-Fr 10h00-20h00', 'Mo-Fr 10:00-20:00', [9, 15]],
+        ['10H00-20H00', '10:00-20:00', [3, 9]],
+        ['Mo 10:00-1200', 'Mo 10:00-12:00', [11]],
+        ['Mo 10h00-1200', 'Mo 10:00-12:00', [6, 11]],
+        ['Mo 10.00-1200', 'Mo 10:00-12:00', [6, 11]],
+        ['Mo 10 : 00-1200', 'Mo 10:00-12:00', [13]],
+        ['Mo 20:00-2100', 'Mo 20:00-21:00', [11]],
+        ['Mo-Fr 1000-1200,1300-1400', 'Mo-Fr 10:00-12:00,13:00-14:00', [8, 13, 18, 23]],
+        ['Mo 1000-1100; Tu 1200-1300', 'Mo 10:00-11:00; Tu 12:00-13:00', [5, 10, 19, 24]],
+    ]) {
+        const hours = new opening_hours(value, null);
+
+        assert.equal(hours.prettifyValue(), pretty, value);
+        assert.deepEqual(hours.getStructuredWarnings().map(({ type, position }) => ({
+            type,
+            position,
+        })), positions.map(position => ({ type: 'hour_min_separator', position })), value);
+    }
+
+    const hours = new opening_hours('Mo-Fr 1000-2000', null);
+    assert.equal(hours.getState(new Date(2026, 0, 5, 12)), true);
+    assert.equal(hours.getState(new Date(2026, 0, 5, 21)), false);
+    assert.equal(new opening_hours('2000-2001', null).prettifyValue(), '2000-2001');
+    assert.equal(new opening_hours('Mo 2027-2028', null).prettifyValue(), '2027-2028 Mo');
+    assert.equal(new opening_hours('Mo 2027+', null).prettifyValue(), '2027+ Mo');
+    assert.equal(new opening_hours('Mo 2027-2028; Tu 1000-2000', null).prettifyValue(),
+        '2027-2028 Mo; Tu 10:00-20:00');
+    assert.equal(new opening_hours('10:00-11:00,2027-2028; Tu 1000-2000', null).prettifyValue(),
+        '10:00-11:00, 2027-2028; Tu 10:00-20:00');
+    assert.throws(() => new opening_hours('Mo-Fr 1060-2000', null), /Minutes are greater than 59/);
+});
+
+test('compact times preserve later warnings', () => {
+    const hours = new opening_hours('Mo 1000+; Tu 09-18', null);
+    const expected = ['hour_min_separator', 'without_minutes'];
+
+    assert.deepEqual(hours.getStructuredWarnings().map(({ type }) => type), expected);
+    assert.deepEqual(hours.getStructuredWarnings().map(({ type }) => type), expected);
+});
+
 test('tokenizer converts superscript and subscript digits', () => {
     for (const value of ['Mo ⁰⁹:⁰⁰-¹⁷:⁰⁰', 'Mo ₉-₁₇']) {
         const hours = new opening_hours(value, null);
