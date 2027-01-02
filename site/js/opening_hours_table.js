@@ -28,8 +28,13 @@ export const OpeningHoursTable = {
     },
 
     formatDate (now, nextChange, from) {
-        const nowDayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const nextDays = (nextChange.getTime() - nowDayStart.getTime()) / 1000 / 60 / 60 / 24;
+        // Compare local calendar fields without DST offsets. Durations below use elapsed time.
+        const nowDayStart = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        const changeTime = Date.UTC(
+            nextChange.getFullYear(), nextChange.getMonth(), nextChange.getDate(),
+            nextChange.getHours(), nextChange.getMinutes(), nextChange.getSeconds(), nextChange.getMilliseconds()
+        );
+        const nextDays = (changeTime - nowDayStart) / (24 * 60 * 60 * 1000);
 
         let timeDiff = '';
 
@@ -120,10 +125,8 @@ export const OpeningHoursTable = {
 
     drawTable (it, date_today, has_next_change, evalDate) {
         date_today = new Date(date_today);
-        date_today.setHours(0, 0, 0, 0);
-
-        const date = new Date(date_today);
-        date.setDate(date.getDate() - date.getDay() - 1); // start at begin of the week
+        const sunday = date_today.getDate() - date_today.getDay();
+        const dayStart = row => new Date(date_today.getFullYear(), date_today.getMonth(), sunday + row);
 
         // Calculate current time position for "now" marker (percentage of day)
         // Use evalDate instead of new Date() to show the evaluation time, not browser time
@@ -133,14 +136,11 @@ export const OpeningHoursTable = {
         const tableData = [];
 
         for (let row = 0; row < 7; row++) {
-            date.setDate(date.getDate() + 1);
+            const date = dayStart(row);
+            const nextDay = dayStart(row + 1);
 
             it.setDate(date);
-            let is_open      = it.getState();
-            let unknown      = it.getUnknown();
-            let state_string = it.getStateString(true);
             let prevDate = date;
-            let curDate  = date;
 
             const rowData = {
                 date: new Date(date),
@@ -149,41 +149,43 @@ export const OpeningHoursTable = {
                 isToday: date.getDay() === date_today.getDay()
             };
 
-            while (has_next_change && it.advance() && curDate.getTime() - date.getTime() < 24 * 60 * 60 * 1000) {
-                curDate = it.getDate();
+            while (prevDate < nextDay) {
+                const stateClass = it.getStateString(true);
+                // advance() excludes its limit. Fill the rest of the day when there is no earlier change.
+                const crossesMidnight = !it.advance(nextDay);
+                // No change after the evaluation time still allows changes earlier in the day.
+                if (!has_next_change && crossesMidnight && prevDate === date) break;
 
-                // Use local clock time (not elapsed ms) so bars stay aligned
-                // with labels on DST transition days.
-                const crossesMidnight = prevDate.getDay() !== curDate.getDay();
-
+                const curDate = crossesMidnight ? nextDay : it.getDate();
                 const from = this.dayPercent(prevDate);
                 const to = crossesMidnight ? 100 : this.dayPercent(curDate);
+                if (to <= from) continue; // A repeated clock time has already been drawn.
 
-                const stateClass = is_open ? 'open' : (unknown ? 'unknown' : 'closed');
+                // Leave a gap on the clock scale if the day starts after midnight.
+                if (prevDate === date && from > 0) {
+                    rowData.times.push(`<div aria-hidden="true" style="width:${from}%"></div>`);
+                }
+
                 const timeFrom = this.formatHM(prevDate);
                 const timeTo = crossesMidnight ? '24:00' : this.formatHM(curDate);
-
-                // Use current state_string for this period (before advancing)
-                const currentStateString = state_string;
-                const tooltip = `${i18next.t(`words.${currentStateString}`)}: ${timeFrom} - ${timeTo}`;
+                const state = i18next.t(`words.${stateClass}`);
+                const tooltip = `${state}: ${timeFrom} - ${timeTo}`;
 
                 rowData.times.push(
                     `<div class="timebar ${stateClass}" style="width:${to - from}%" title="${tooltip}"></div>`
                 );
 
-                if (is_open || unknown) {
-                    const text = `${i18next.t(`words.${currentStateString}`)} ${i18next.t('words.from')} ${timeFrom} ${i18next.t('words.to')} ${timeTo}`;
+                if (stateClass !== 'closed') {
+                    const text = `${state} ${i18next.t('words.from')} ${timeFrom} ${i18next.t('words.to')} ${timeTo}`;
                     rowData.text.push(text);
                 }
 
                 prevDate = curDate;
-                is_open      = it.getState();
-                unknown      = it.getUnknown();
-                state_string = it.getStateString(true);
             }
 
-            if (!has_next_change && rowData.text.length === 0) { // 24/7
-                const stateClass = is_open ? 'open' : (unknown ? 'unknown' : 'closed');
+            if (rowData.times.length === 0) { // 24/7
+                const stateClass = it.getStateString(true);
+                const is_open = it.getState();
                 const tooltip = is_open ? `${i18next.t('words.open')}: 00:00 - 24:00` : '';
                 rowData.times.push(
                     `<div class="timebar ${stateClass}" style="width:100%" title="${tooltip}"></div>`
