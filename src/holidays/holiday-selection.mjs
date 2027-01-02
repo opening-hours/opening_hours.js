@@ -6,16 +6,46 @@
 
 /**
  * @param {unknown} value Value to check.
+ * @returns {value is Record<string, unknown>} Whether the value is a record.
+ */
+function isRecord(value) {
+    return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/**
+ * @param {unknown} value Value to check.
+ * @returns {value is HolidayItem} Whether the value is a public holiday item.
+ */
+function isHolidayItem(value) {
+    return isRecord(value)
+        && typeof value.name === 'string'
+        && (Array.isArray(value.fixed_date)
+            || typeof value.variable_date === 'string');
+}
+
+/**
+ * @param {unknown} value Value to check.
  * @returns {value is HolidayItem[]} Whether the value is a non-empty public holiday list.
  */
 export function isHolidayItemArray(value) {
     return Array.isArray(value)
         && value.length > 0
-        && value.every(item => typeof item === 'object'
-            && item !== null
-            && typeof item.name === 'string'
-            && (Array.isArray(item.fixed_date)
-                || typeof item.variable_date === 'string'));
+        && value.every(isHolidayItem);
+}
+
+/**
+ * @param {unknown} value Value to check.
+ * @returns {value is SchoolHolidayItem} Whether the value is a school holiday item.
+ */
+function isSchoolHolidayItem(value) {
+    return isRecord(value)
+        && typeof value.name === 'string'
+        && Object.entries(value).some(([key, dates]) =>
+            (key === 'default' || /^\d{4}$/.test(key))
+            && Array.isArray(dates)
+            && dates.length >= 4
+            && dates.length % 4 === 0
+            && dates.every(monthOrDay => typeof monthOrDay === 'number'));
 }
 
 /**
@@ -25,15 +55,7 @@ export function isHolidayItemArray(value) {
 export function isSchoolHolidayItemArray(value) {
     return Array.isArray(value)
         && value.length > 0
-        && value.every(item => typeof item === 'object'
-            && item !== null
-            && typeof item.name === 'string'
-            && Object.entries(item).some(([key, dates]) =>
-                (key === 'default' || /^\d{4}$/.test(key))
-                && Array.isArray(dates)
-                && dates.length >= 4
-                && dates.length % 4 === 0
-                && dates.every(monthOrDay => typeof monthOrDay === 'number')));
+        && value.every(isSchoolHolidayItem);
 }
 
 /**

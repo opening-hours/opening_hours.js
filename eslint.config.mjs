@@ -46,6 +46,28 @@ export default defineConfig([
       'jsdoc/convert-to-jsdoc-comments': ['error', { lineOrBlockStyle: 'block' }],
     },
   },
+  {
+    files: ['src/**/*.js', 'src/**/*.mjs', 'scripts/**/*.js', 'scripts/**/*.mjs'],
+    extends: [tseslint.configs.recommendedTypeChecked],
+    languageOptions: {
+      parser: tseslint.parser,
+      parserOptions: {
+        projectService: {
+          defaultProject: 'jsconfig.json',
+        },
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    plugins: { '@typescript-eslint': tseslint.plugin },
+    rules: {
+      '@typescript-eslint/only-throw-error': 'off', // 108
+      '@typescript-eslint/no-unsafe-argument': 'off', // 17
+      '@typescript-eslint/no-unsafe-assignment': 'off', // 30
+      '@typescript-eslint/no-unsafe-call': 'off', // 21
+      '@typescript-eslint/no-unsafe-member-access': 'off', // 62
+      '@typescript-eslint/no-unsafe-return': 'off' // 20
+    },
+  },
   { files: ['**/*.md'], plugins: { markdown }, language: 'markdown/gfm', extends: ['markdown/recommended'] },
   {
     files: ['**/*.ts'],

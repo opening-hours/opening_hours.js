@@ -51,6 +51,7 @@ import { resolveOsmTagDefault, getKeysWithWarnForPHMissing } from './osm-tag-def
 /** @typedef {import('./parser-token-types.d.ts').ParserTokenRule} ParserTokenRule */
 /** @typedef {import('./parser-token-types.d.ts').NumberParserToken | import('./parser-token-types.d.ts').NumericRangeParserToken} NumericParserTokenValue */
 /** @typedef {[number|string, number, string, string, ParserTokenRule[]?]} ParsingWarning */
+/** @typedef {{type: string, message: string, value: string, position: number|null}} StructuredWarning */
 
 /** @type {import('./holidays/holiday-definitions.d.ts').HolidayDefinitions} */
 const holidayDefinitions = holiday_definitions;
@@ -390,6 +391,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
     let done_with_selector_reordering_warnings = false;
     // Rule indices for which prettify must keep the original selector order,
     // because reordering time/state would change the meaning (#596).
+    /** @type {Set<number>} */
     const rules_without_selector_reordering = new Set();
     const tokens = tokenize(value, {
         location_cc: resolver_location_cc,
@@ -478,7 +480,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
             const ruleEnd = continue_at || ruleTokens.length;
             for (let tokenIndex = rule.build_from_token_rule[1]; tokenIndex < ruleEnd; tokenIndex++) {
                 const token = ruleTokens[tokenIndex];
-                if ('monthDayOrdinal' in token) {
+                if ('monthDayOrdinal' in token && token.monthDayOrdinal !== undefined) {
                     throw formatWarnErrorMessage(nrule, tokenIndex, t('unexpected token', { token: token.monthDayOrdinal }));
                 }
             }
@@ -736,16 +738,11 @@ export default function(value, nominatim_object, optional_conf_parm) {
     } /* }}} */
 
     /**
-     * Return warnings as list {{{
-     * @param {OpeningHoursIterator} [it] Optional iterator, if available.
-     * @param {boolean} [structured] If true, return structured warning objects; defaults to false.
-     *     ({ type, message, value, position }) instead of formatted message strings.
-     * @returns {Array<string|{type: string, message: string, value: string, position: number|null}>} Warnings as list. By default one formatted message string per element.
-     *     With structured === true: array of objects with `type`, `message`, `value`
-     *     (the string the offset refers to) and `position` (character offset of the
-     *     `<--- ` marker, or null) fields.
+     * Collect warnings as structured objects {{{
+     * @param {OpeningHoursIterator} [it] Optional iterator for extended checks.
+     * @returns {StructuredWarning[]} Structured warnings.
      */
-    function getWarnings(it, structured = false) {
+    function getStructuredWarnings(it) {
         if (warnings_severity < 4) {
             return [];
         }
@@ -1014,6 +1011,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
         }
         done_with_warnings = true;
 
+        /** @type {StructuredWarning[]} */
         const warnings = [];
         /* FIXME: Warnings come out in parse order, not sorted by position.
          * The character offset from resolveWarnErrorPosition() would be a good
@@ -1021,19 +1019,36 @@ export default function(value, nominatim_object, optional_conf_parm) {
          */
         for (let i = 0; i < parsing_warnings.length; i++) {
             const pw = parsing_warnings[i];
-            if (structured) {
-                const resolved = resolveWarnErrorPosition(pw[0], pw[1], pw[4]);
-                warnings.push({
-                    type: pw[2],
-                    message: pw[3],
-                    value: resolved.value,
-                    position: resolved.position,
-                });
-            } else {
-                warnings.push( formatWarnErrorMessage(pw[0], pw[1], pw[3], pw[4]) );
-            }
+            const resolved = resolveWarnErrorPosition(pw[0], pw[1], pw[4]);
+            warnings.push({
+                type: pw[2],
+                message: pw[3],
+                value: resolved.value,
+                position: resolved.position,
+            });
         }
         return warnings;
+    }
+
+    /**
+     * Format a structured warning for the string API.
+     * @param {StructuredWarning} warning Structured warning.
+     * @returns {string} Formatted warning.
+     */
+    function formatStructuredWarning(warning) {
+        if (warning.position === null) {
+            return warning.message;
+        }
+        return warning.value.substring(0, warning.position) + ' <--- (' + warning.message + ')';
+    }
+
+    /**
+     * Collect warnings as formatted strings.
+     * @param {OpeningHoursIterator} [it] Optional iterator for extended checks.
+     * @returns {string[]} Formatted warnings.
+     */
+    function getWarnings(it) {
+        return getStructuredWarnings(it).map(formatStructuredWarning);
     }
 
     /* Helpers for getWarnings {{{ */
@@ -1683,7 +1698,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     || !token.monthDayOrdinal.toLowerCase().endsWith(getMonthDayOrdinalSuffix(day))) {
                 throw formatWarnErrorMessage(nrule, at, t('unexpected token', { token: token.monthDayOrdinal }));
             }
-            delete token.monthDayOrdinal;
+            token.monthDayOrdinal = undefined;
         }
     }
 
@@ -3726,7 +3741,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
     /* Not available for iterator API {{{ */
     /**
      * Get warnings, empty list if none.
-     * @returns {Array<string|{type: string, message: string, value: string, position: number|null}>} Warning messages.
+     * @returns {string[]} Warning messages.
      */
     this.getWarnings = function() {
         const it = this.getIterator();
@@ -3741,11 +3756,11 @@ export default function(value, nominatim_object, optional_conf_parm) {
      * the warning refers to and the character `position` of the marker within it.
      * The formatted string from getWarnings() equals
      * `value.substring(0, position) + ' <--- (' + message + ')'`.
-     * @returns {Array<string|{type: string, message: string, value: string, position: number|null}>} Structured warnings.
+     * @returns {StructuredWarning[]} Structured warnings.
      */
     this.getStructuredWarnings = function() {
         const it = this.getIterator();
-        return getWarnings(it, true);
+        return getStructuredWarnings(it);
     };
     /* }}} */
 

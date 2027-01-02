@@ -53,8 +53,7 @@ console.log('Construction:');
 for (let t = 0; t < tests; t++) {
     const before = new Date();
     for (let i = 0; i < iterations; i++) {
-        // eslint-disable-next-line no-unused-vars
-        const oh = new opening_hours(test_value);
+        new opening_hours(test_value);
     }
     const delta = new Date().getTime() - before.getTime();
     console.log(`${iterations} iterations done in ${delta} ms (${(iterations / delta * 1000).toFixed(2)} n/sec)`);

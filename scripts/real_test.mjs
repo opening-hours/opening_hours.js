@@ -237,10 +237,6 @@ class OpeningHoursTest {
             const punchcard_data = [];
             /** @type {Record<string, string[]>} */
             const punchcard_data_out = {};
-            // eslint-disable-next-line no-unused-vars
-            const punchcard_debug = [];
-            // eslint-disable-next-line no-unused-vars
-            const punchcard_debug2 = [];
             const day_number_to_name = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];
             const cur_date = new Date();
             let punchcard_csv = '';
@@ -334,7 +330,7 @@ class OpeningHoursTest {
                 time_at_test_begin);
 
             if (important_and_failed.length > 0) {
-                important_and_failed = important_and_failed.sort(this.Comparator);
+                important_and_failed = important_and_failed.sort((a, b) => this.Comparator(a, b));
                 for (let i = 0; i < important_and_failed.length; i++) {
                     const value = important_and_failed[i][0];
                     const count = important_and_failed[i][1];
@@ -515,7 +511,7 @@ class OpeningHoursTest {
 
         fs.readFile(filename, 'utf8', (err, data) => {
             if (err) {
-                console.error('Error for tag "' + info.key + '": ' + err);
+                console.error('Error for tag "' + info.key + '": ' + err.message);
                 process.exitCode = 1;
                 return;
             }
