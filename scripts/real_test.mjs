@@ -237,10 +237,6 @@ class OpeningHoursTest {
             const punchcard_data = [];
             /** @type {Record<string, string[]>} */
             const punchcard_data_out = {};
-            // eslint-disable-next-line no-unused-vars
-            const punchcard_debug = [];
-            // eslint-disable-next-line no-unused-vars
-            const punchcard_debug2 = [];
             const day_number_to_name = [ 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ];
             const cur_date = new Date();
             let punchcard_csv = '';
