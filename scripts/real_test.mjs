@@ -330,7 +330,7 @@ class OpeningHoursTest {
                 time_at_test_begin);
 
             if (important_and_failed.length > 0) {
-                important_and_failed = important_and_failed.sort(this.Comparator);
+                important_and_failed = important_and_failed.sort((a, b) => this.Comparator(a, b));
                 for (let i = 0; i < important_and_failed.length; i++) {
                     const value = important_and_failed[i][0];
                     const count = important_and_failed[i][1];
