@@ -69,11 +69,11 @@ function readJson(filePath) {
 
 /**
  * Normalize a value for case-insensitive matching.
- * @param {unknown} term - Value to normalize.
+ * @param {string | undefined} term - Value to normalize.
  * @returns {string} Normalized term.
  */
 function normalizeTerm(term) {
-    return String(term || '').trim().toLowerCase();
+    return (term ?? '').trim().toLowerCase();
 }
 
 /**
