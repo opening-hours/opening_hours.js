@@ -19,8 +19,8 @@ const WEEKDAY_NUMBERS = {
     saturday: 6,
 };
 
-/** @type {Record<string, DateShifter>} */
-const shiftRuleCache = Object.create(null);
+/** @type {Map<string, DateShifter>} */
+const shiftRuleCache = new Map();
 
 /**
  * Parse the supported shift-rule subset into ordered clauses.
@@ -116,12 +116,13 @@ function applyShiftClauses(clauses, date) {
  * @returns {DateShifter} Date shifter.
  */
 export function compileShiftRule(rule) {
-    if (shiftRuleCache[rule]) {
-        return shiftRuleCache[rule];
+    const cached = shiftRuleCache.get(rule);
+    if (cached) {
+        return cached;
     }
     const clauses = parseShiftRule(rule);
     /** @type {DateShifter} */
     const shifter = (date) => applyShiftClauses(clauses, date);
-    shiftRuleCache[rule] = shifter;
+    shiftRuleCache.set(rule, shifter);
     return shifter;
 }

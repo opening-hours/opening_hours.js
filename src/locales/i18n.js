@@ -13,13 +13,13 @@ import resources from './translations.yaml';
  * @returns {string} The interpolated translation string.
  */
 function interpolate(str, vars) {
-    return str.replace(/{{-?([^{}]*)}}/g, function(match, varName) {
+    /** @type {(match: string, varName: string) => string} */
+    const replacePlaceholder = (match, varName) => {
         const name = varName.trim();
-        if (name in vars) {
-            return String(vars[name]);
-        }
-        return match;
-    });
+        return name in vars ? String(vars[name]) : match;
+    };
+
+    return str.replace(/{{-?([^{}]*)}}/g, replacePlaceholder);
 }
 
 /**
