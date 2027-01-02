@@ -217,7 +217,7 @@ function main() {
         });
         writeCombinedCsv(argv.outputFile, rows);
     } catch (error) {
-        console.error(`ERROR: ${error instanceof Error ? error.message : error}`);
+        console.error('ERROR:', error instanceof Error ? error.message : error);
         process.exitCode = 1;
     }
 }

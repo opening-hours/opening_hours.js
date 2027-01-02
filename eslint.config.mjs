@@ -65,8 +65,7 @@ export default defineConfig([
       '@typescript-eslint/no-unsafe-assignment': 'off', // 32
       '@typescript-eslint/no-unsafe-call': 'off', // 21
       '@typescript-eslint/no-unsafe-member-access': 'off', // 62
-      '@typescript-eslint/no-unsafe-return': 'off', // 20
-      '@typescript-eslint/restrict-template-expressions': 'off' // 1
+      '@typescript-eslint/no-unsafe-return': 'off' // 20
     },
   },
   { files: ['**/*.md'], plugins: { markdown }, language: 'markdown/gfm', extends: ['markdown/recommended'] },
