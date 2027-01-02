@@ -60,15 +60,14 @@ export default defineConfig([
     },
     plugins: { '@typescript-eslint': tseslint.plugin },
     rules: {
-      '@typescript-eslint/only-throw-error': 'off',
-      '@typescript-eslint/no-unsafe-argument': 'off',
-      '@typescript-eslint/no-unsafe-assignment': 'off',
-      '@typescript-eslint/no-unsafe-call': 'off',
-      '@typescript-eslint/no-unsafe-member-access': 'off',
-      '@typescript-eslint/no-unsafe-return': 'off',
-      '@typescript-eslint/restrict-plus-operands': 'off',
-      '@typescript-eslint/restrict-template-expressions': 'off',
-      '@typescript-eslint/unbound-method': 'off'
+      '@typescript-eslint/only-throw-error': 'off', // 108
+      '@typescript-eslint/no-unsafe-argument': 'off', // 19
+      '@typescript-eslint/no-unsafe-assignment': 'off', // 32
+      '@typescript-eslint/no-unsafe-call': 'off', // 21
+      '@typescript-eslint/no-unsafe-member-access': 'off', // 62
+      '@typescript-eslint/no-unsafe-return': 'off', // 20
+      '@typescript-eslint/restrict-template-expressions': 'off', // 1
+      '@typescript-eslint/unbound-method': 'off' // 2
     },
   },
   { files: ['**/*.md'], plugins: { markdown }, language: 'markdown/gfm', extends: ['markdown/recommended'] },

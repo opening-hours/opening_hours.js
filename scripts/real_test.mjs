@@ -511,7 +511,7 @@ class OpeningHoursTest {
 
         fs.readFile(filename, 'utf8', (err, data) => {
             if (err) {
-                console.error('Error for tag "' + info.key + '": ' + err);
+                console.error('Error for tag "' + info.key + '": ' + err.message);
                 process.exitCode = 1;
                 return;
             }
