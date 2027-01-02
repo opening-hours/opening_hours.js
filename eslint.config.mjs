@@ -61,7 +61,6 @@ export default defineConfig([
     plugins: { '@typescript-eslint': tseslint.plugin },
     rules: {
       '@typescript-eslint/only-throw-error': 'off',
-      '@typescript-eslint/no-array-delete': 'off',
       '@typescript-eslint/no-base-to-string': 'off',
       '@typescript-eslint/no-deprecated': 'off',
       '@typescript-eslint/no-unsafe-argument': 'off',

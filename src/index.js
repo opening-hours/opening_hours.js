@@ -1683,7 +1683,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
                     || !token.monthDayOrdinal.toLowerCase().endsWith(getMonthDayOrdinalSuffix(day))) {
                 throw formatWarnErrorMessage(nrule, at, t('unexpected token', { token: token.monthDayOrdinal }));
             }
-            delete token.monthDayOrdinal;
+            token.monthDayOrdinal = undefined;
         }
     }
 
