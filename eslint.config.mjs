@@ -61,7 +61,7 @@ export default defineConfig([
     plugins: { '@typescript-eslint': tseslint.plugin },
     rules: {
       '@typescript-eslint/only-throw-error': 'off', // 108
-      '@typescript-eslint/no-unsafe-argument': 'off', // 19
+      '@typescript-eslint/no-unsafe-argument': 'off', // 17
       '@typescript-eslint/no-unsafe-assignment': 'off', // 32
       '@typescript-eslint/no-unsafe-call': 'off', // 21
       '@typescript-eslint/no-unsafe-member-access': 'off', // 62

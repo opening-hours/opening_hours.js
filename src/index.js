@@ -391,6 +391,7 @@ export default function(value, nominatim_object, optional_conf_parm) {
     let done_with_selector_reordering_warnings = false;
     // Rule indices for which prettify must keep the original selector order,
     // because reordering time/state would change the meaning (#596).
+    /** @type {Set<number>} */
     const rules_without_selector_reordering = new Set();
     const tokens = tokenize(value, {
         location_cc: resolver_location_cc,
